@@ -11,12 +11,21 @@ importers:
       '@fractaldesign/fractalsvelte-ui':
         specifier: ^0.8.0
         version: 0.8.0(@fractaldesign/fractalstyler@1.2.0(sass@1.105.1)(svelte@5.57.2)(zod@4.6.7))(fractalicons@0.4.0(svelte@5.57.2))(svelte@5.57.2)
+      '@fractaldesign/icons':
+        specifier: ^0.1.0
+        version: 0.1.0(svelte@5.57.2)
+      '@fractaldesign/icons-animated':
+        specifier: ^0.1.0
+        version: 0.1.0(svelte@5.57.2)
       '@fractaldesign/machines-ui':
         specifier: ^0.1.0
         version: 0.1.0(svelte@5.57.2)
       '@fractaldesign/pop':
         specifier: ^0.1.0
         version: 0.1.0
+      '@fractaldesign/pop-svelte':
+        specifier: ^0.1.1
+        version: 0.1.1(svelte@5.57.2)
       fractalicons:
         specifier: ^0.4.0
         version: 0.4.0(svelte@5.57.2)
@@ -101,6 +110,18 @@ packages:
       fractalicons:
         optional: true
 
+  '@fractaldesign/icons-animated@0.1.0':
+    resolution: {integrity: sha512-v5oRtqVJbSx3vmoG0kQmcXHnw19icCUWO9M3Op1qNm7vcX8sNXJbjJOJqWYAbmKNVvxfSWreDoGRyX74ulplnQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      svelte: ^5.0.0
+
+  '@fractaldesign/icons@0.1.0':
+    resolution: {integrity: sha512-lNeQKb3dfVvHvfGND4+9F3dmM60h7Ni2JYPKrmIgzrUMCeQth4LsV1Rzt5q2daqjc1JIno6s/Er+RYpTzDckQg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      svelte: ^5.0.0
+
   '@fractaldesign/machines-ui@0.1.0':
     resolution: {integrity: sha512-xm3H2xyTQEuqghrH7lcuB8DR118uB4njSGel2OvmV1/t5ILikd6tUW1V/trnS7MOAG5Ii45xPBdkCs+8zl6dVg==}
     peerDependencies:
@@ -116,6 +137,11 @@ packages:
         optional: true
       svelte:
         optional: true
+
+  '@fractaldesign/pop-svelte@0.1.1':
+    resolution: {integrity: sha512-OjWaKEhB9YJxh+YU+AN2gfLMIVFHrq+2MI0w6FsaxH9Z1DY+ns8kQXqCWF71XYiwIM3VSNalASj65CuARWSQcg==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   '@fractaldesign/pop@0.1.0':
     resolution: {integrity: sha512-6UVFJwv/kW2Qna7+HYciSDqndkM4zQnsmOkzNGml1fxXvnvoHet/9COJhgEOlv0obS5gDiFm5KQeCe558QR/sQ==}
@@ -1387,6 +1413,14 @@ snapshots:
       '@fractaldesign/fractalstyler': 1.2.0(sass@1.105.1)(svelte@5.57.2)(zod@4.6.7)
       fractalicons: 0.4.0(svelte@5.57.2)
 
+  '@fractaldesign/icons-animated@0.1.0(svelte@5.57.2)':
+    dependencies:
+      svelte: 5.57.2
+
+  '@fractaldesign/icons@0.1.0(svelte@5.57.2)':
+    dependencies:
+      svelte: 5.57.2
+
   '@fractaldesign/machines-ui@0.1.0(svelte@5.57.2)':
     dependencies:
       clsx: 2.1.1
@@ -1398,6 +1432,13 @@ snapshots:
       '@fractaldesign/pop': 0.1.0
     optionalDependencies:
       mdsvex: 0.12.8(svelte@5.57.2)
+      svelte: 5.57.2
+    transitivePeerDependencies:
+      - gpu-lexer
+
+  '@fractaldesign/pop-svelte@0.1.1(svelte@5.57.2)':
+    dependencies:
+      '@fractaldesign/pop': 0.1.0
       svelte: 5.57.2
     transitivePeerDependencies:
       - gpu-lexer

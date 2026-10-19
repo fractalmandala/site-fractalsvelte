@@ -49,24 +49,17 @@
 				>
 			</div>
 		</section>
-
-		<section class="box gap-xl">
-			<div class="box">
-				<h2 class="text-3xl ls-tight-xl">The Svelte Collection</h2>
-				<p class="text-body text-secondary">Open Source | Tailwind Free | Dependency Light</p>
-			</div>
-			<div class="grid-2 fs-shelf">
-				{#each projects as project}
-					<a href="/{project.slug}" class="card box gap-sm pad-xl" data-variant="ghost">
-						<p class="text-xl weight-600">{project.name}</p>
-						<p class="text-bs lh15 text-secondary">{project.description}</p>
-						<footer class="card-footer text-theme">
-							<Icon icon={luArrowRight} size={24} />
-						</footer>
-					</a>
-				{/each}
-			</div>
-		</section>
+		<div class="grid-2 fs-shelf">
+			{#each projects as project}
+				<a href="/{project.slug}" class="card box gap-sm pad-xl" data-variant="ghost">
+					<p class="text-xl mozilla">{project.name}</p>
+					<p class="text-bs lh15 text-secondary">{project.description}</p>
+					<footer class="card-footer text-theme">
+						<Icon icon={luArrowRight} size={24} />
+					</footer>
+				</a>
+			{/each}
+		</div>
 
 	</section>
 </section>

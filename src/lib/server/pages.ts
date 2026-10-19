@@ -1,7 +1,9 @@
 // Every page on the site, with what its share image says. One list feeds the
 // share images, the sitemap and llms.txt, so none of them can drift from the routes.
 import { clamp } from '#lib/seo.js';
-import { guides, packageCount, packageHref, projects, type Package } from '#lib/site.js';
+import { guides, projects } from '#lib/site.js';
+import { families as iconFamilies } from '#lib/icons/catalog.js';
+import { FAMILIES as animatedFamilies } from '#lib/animated/catalog.js';
 import { docSets, groupLabel } from './docs/registry.js';
 
 export type Card = {
@@ -23,8 +25,6 @@ export type SitePage = {
 	card: Card;
 };
 
-const install = (p: Package) => `pnpm add ${p.dev ? '-D ' : ''}${p.name}`;
-
 /**
  * satori-html (inside sveltekit-og) doesn't decode HTML entities, so the `&` and
  * `<` Svelte escapes would print literally. Keep card text free of both.
@@ -42,74 +42,69 @@ function cardText<T extends Card>(card: T): T {
 	};
 }
 
+const iconTotal = iconFamilies.reduce((sum, family) => sum + family.count, 0);
+const animatedTotal = animatedFamilies.reduce((sum, family) => sum + family.count, 0);
+
 function build(): SitePage[] {
 	const pages: SitePage[] = [
 		{
 			path: '/',
 			name: 'fractalsvelte',
-			description: 'Svelte 5 and SvelteKit packages: components, styling and syntax highlighting.',
+			description: 'Svelte 5 and SvelteKit packages: components, styling, icons and highlighting.',
 			section: 'Overview',
 			card: {
 				caption: 'The suite',
-				eyebrow: `${projects.length} projects · ${packageCount} packages`,
+				eyebrow: `${projects.length} packages · ${docSets.length} live doc sets`,
 				mark: ['fractal', 'svelte'],
 				subtitle: 'Svelte 5 and SvelteKit components, styling and syntax highlighting.',
 				code: 'pnpm add @fractaldesign/fractalsvelte-ui'
 			}
+		},
+		{
+			path: '/fractalstyler',
+			name: 'fractalstyler',
+			description:
+				'Lean class-based styling system in SASS: tokens, dimensions, containers, shells and interaction classes.',
+			section: 'Styling',
+			card: {
+				caption: 'Styling system',
+				eyebrow: 'fractalstyler · CSS and SASS',
+				mark: ['fractal', 'styler'],
+				subtitle: 'One class registry of tokens, layouts and shells for Svelte apps.',
+				code: 'pnpm add @fractaldesign/fractalstyler'
+			}
 		}
 	];
 
-	for (const project of projects) {
-		const main = project.packages[0];
-		for (const pkg of project.packages) {
-			const isMain = pkg === main;
-			const short = pkg.name.replace('@fractaldesign/', '');
-			const cut = short.lastIndexOf('-') + 1;
-			pages.push({
-				path: packageHref(project, pkg),
-				name: pkg.name,
-				description: isMain ? project.summary : pkg.description,
-				section: project.slug,
-				modified: pkg.published,
-				card: {
-					caption: isMain ? project.kind : project.slug,
-					eyebrow: `v${pkg.version} · MIT · Svelte 5`,
-					mark: isMain ? project.mark : [short.slice(0, cut), short.slice(cut)],
-					subtitle: clamp(isMain ? project.summary : pkg.role, 120),
-					code: install(pkg)
-				}
-			});
-		}
-
-		for (const guide of guides[project.slug] ?? []) {
-			pages.push({
-				path: `/${project.slug}/docs/${guide.slug}`,
-				name: `${project.slug}: ${guide.title}`,
-				description: guide.description,
-				section: project.slug,
-				modified: main.published,
-				card: {
-					caption: 'Docs',
-					eyebrow: `${project.slug} documentation`,
-					title: guide.title,
-					subtitle: guide.description
-				}
-			});
-		}
+	// The fractalsvelte docs are markdown guides, not a doc set — one page each.
+	for (const guide of guides['fractalstyler'] ?? []) {
+		pages.push({
+			path: `/fractalstyler/docs/${guide.slug}`,
+			name: `fractalstyler: ${guide.title}`,
+			description: guide.description,
+			section: 'fractalstyler docs',
+			card: {
+				caption: 'Docs',
+				eyebrow: 'fractalstyler documentation',
+				title: guide.title,
+				subtitle: clamp(guide.description, 120)
+			}
+		});
 	}
 
 	// Live component docs: one index page and one page per component for every set in
 	// the docs registry, so a new library's pages appear here automatically.
 	for (const set of docSets) {
+		const count = set.components.length;
 		pages.push({
 			path: set.base,
 			name: `${set.title} components`,
-			description: `Live documentation for all ${set.components.length} ${set.title} components.`,
+			description: `Live documentation for all ${count} ${set.title} components.`,
 			section: 'Component docs',
 			card: {
 				caption: 'Live docs',
 				eyebrow: `${set.title} · Svelte 5`,
-				title: `${set.components.length} components`,
+				title: `${count} components`,
 				subtitle: set.groups.map((g) => g.label).join(' · '),
 				code: set.install
 			}
@@ -129,6 +124,62 @@ function build(): SitePage[] {
 				}
 			});
 		}
+	}
+
+	pages.push({
+		path: '/icons',
+		name: 'fractalicons',
+		description: `${iconTotal.toLocaleString()} tree-shakeable icons across ${iconFamilies.length} families, imported from short prefixes.`,
+		section: 'Icons',
+		card: {
+			caption: 'Icons',
+			eyebrow: `${iconTotal.toLocaleString()} icons · ${iconFamilies.length} families`,
+			mark: ['fractal', 'icons'],
+			subtitle: 'Tree-shakeable icons for Svelte 5, every family behind a short prefix.',
+			code: `import { luActivity } from '@fractaldesign/icons/lucide'`
+		}
+	});
+	for (const family of iconFamilies) {
+		pages.push({
+			path: `/icons/${family.id}`,
+			name: `${family.label} icons`,
+			description: `${family.count.toLocaleString()} ${family.label} icons, exported as ${family.prefix}* from @fractaldesign/icons/${family.id}.`,
+			section: 'Icon families',
+			card: {
+				caption: 'Icon family',
+				eyebrow: `${family.count.toLocaleString()} icons · prefix ${family.prefix}`,
+				title: family.label,
+				code: `@fractaldesign/icons/${family.id}`
+			}
+		});
+	}
+
+	pages.push({
+		path: '/icons-animated',
+		name: 'Animated icons',
+		description: `${animatedTotal.toLocaleString()} animated icons across ${animatedFamilies.length} families, each with 22 animation templates.`,
+		section: 'Icons',
+		card: {
+			caption: 'Animated icons',
+			eyebrow: `${animatedTotal.toLocaleString()} icons · ${animatedFamilies.length} families`,
+			title: 'Animated icons',
+			subtitle: 'Web Animations API icons with 22 templates, easing and speed controls.',
+			code: `import { Heart } from '@fractaldesign/icons-animated/phosphor'`
+		}
+	});
+	for (const family of animatedFamilies) {
+		pages.push({
+			path: `/icons-animated/${family.id}`,
+			name: `${family.label} animated icons`,
+			description: `${family.count.toLocaleString()} animated ${family.label} icons in ${family.variants.join(', ')}.`,
+			section: 'Icon families',
+			card: {
+				caption: 'Animated family',
+				eyebrow: `${family.count.toLocaleString()} icons · ${family.variants.length} variants`,
+				title: family.label,
+				code: family.importPath
+			}
+		});
 	}
 
 	return pages.map((page) => ({ ...page, card: cardText(page.card) }));

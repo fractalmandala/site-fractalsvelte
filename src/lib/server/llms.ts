@@ -44,10 +44,9 @@ export function llmsIndex() {
 export function llmsFull() {
 	const out = ['# fractalsvelte — full documentation', ''];
 	for (const project of projects) {
-		out.push(`# ${project.slug}`, '', project.summary, '');
-		for (const pkg of project.packages) {
-			out.push(`## ${pkg.name} README`, '', plain(`/src/content/readme/${pkg.readme}.md`), '');
-		}
+		out.push(`# ${project.slug}`, '', project.description, '');
+		const readme = plain(`/src/content/readme/${project.slug}.md`);
+		if (readme) out.push(`## ${project.name} README`, '', readme, '');
 		for (const guide of guides[project.slug] ?? []) {
 			out.push(
 				`## ${guide.title}`,

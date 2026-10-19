@@ -1,10 +1,6 @@
 // Sanctioned extension layer: the only classes this site adds on top of the
 // fractalstyler registry. Tokens only — no raw colours, nothing over 2px.
 
-html, body
-	-webkit-font-smoothing: antialiased
-	-moz-osx-font-smoothing: grayscale
-
 .logotype
 	height: 20px
 .landinglogo
@@ -136,6 +132,31 @@ h2 code, h3 code, h4 code
 	min-width: 100%
 	background: var(--theme-color-sub)
 
+// Mirror pop-svelte's <Code> chrome so mdsvex code fences and <Code> instances
+// share one shape. The component's own scoped styles don't reach mdsvex HTML, so
+// these rules are the only thing that styles HTML emitted from lib/mdsvex/
+// highlighter.ts. Padding + font-size are passed as CSS variables by both.
+.fp-code // pop-svelte <Code> shell — same chrome as a <figure> around <Code>
+	font-size: var(--fp-font-size, inherit)
+	line-height: 1.6
+	overflow: hidden
+	.fp-code__pre
+		margin: 0
+		padding: calc(var(--fp-padding, 1rem) * 0.5) 0
+		overflow-x: auto
+		white-space: normal
+		code
+			display: block
+			font-family: var(--font-mono)
+	.fp__line
+		display: block
+		width: 100%
+		min-height: 1lh
+		padding: 0 var(--fp-padding, 1rem)
+		white-space: pre
+	.fp__line[data-highlight]
+		background: var(--fp-line-highlight-color)
+
 // Mode-specific artwork (the logotype ships a dark-ink and a white-ink version)
 [data-mode='dark'] .fs-only-light // shown only in light mode
 	display: none
@@ -171,3 +192,8 @@ h2 code, h3 code, h4 code
 	position: relative
 	overflow: hidden
 	height: 22rem
+
+.content-section
+	@media (min-width: 1441px)
+		&.narrow-half
+			width: 1024px

@@ -1,7 +1,18 @@
 [
+	{
+    "name": "Components",
+    "slug": "fractalsvelte-ui",
+    "status": "published",
+    "gitlink": "https://github.com/fractalmandala/fractalsvelte-ui",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalsvelte-ui",
+    "description": "Token-driven Svelte 5 Runes component library for SvelteKit featuring 91+ accessible UI components, layouts, and motion primitives with scoped CSS and zero Tailwind dependencies.",
+    "tags": [
+      "website"
+    ]
+  },
   {
-    "name": "Fractalicons",
-    "slug": "fractalicons",
+    "name": "Icons",
+    "slug": "icons",
     "status": "published",
     "gitlink": "https://github.com/fractalmandala/fractalicons",
     "npmlink": null,
@@ -11,23 +22,34 @@
     ]
   },
   {
-    "name": "Fractalstyler",
-    "slug": "fractalstyler",
+    "name": "Animated Icons",
+    "slug": "icons-animated",
     "status": "published",
-    "gitlink": "https://github.com/fractalmandala/fractalstyler",
-    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalstyler",
-    "description": "Zero-stylesheet CSS and SASS composition styling system for Svelte and web apps where a strict semantic class registry and design tokens serve as the public API.",
+    "gitlink": "https://github.com/fractalmandala/fractalicons",
+    "npmlink": null,
+    "description": "Tree-shakeable Svelte 5 icon library consolidating 35,000+ static, Web Animations API animated, and shape-morphing icons across 34 families with short-prefix imports.",
     "tags": [
       "website"
     ]
   },
   {
-    "name": "Fractalsvelte UI",
-    "slug": "fractalsvelte-ui",
+    "name": "Machines",
+    "slug": "machines-ui",
     "status": "published",
-    "gitlink": "https://github.com/fractalmandala/fractalsvelte-ui",
-    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalsvelte-ui",
-    "description": "Token-driven Svelte 5 Runes component library for SvelteKit featuring 91+ accessible UI components, layouts, and motion primitives with scoped CSS and zero Tailwind dependencies.",
+    "gitlink": "https://github.com/fractalmandala/machines-ui",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/machines-ui",
+    "description": "Monospace ASCII and character-drawn Svelte 5 component library featuring terminal animations, data graphs, technical diagrams, and a node-and-edge workflow builder.",
+    "tags": [
+      "website"
+    ]
+  },
+  {
+    "name": "Styling",
+    "slug": "fractalstyler",
+    "status": "published",
+    "gitlink": "https://github.com/fractalmandala/fractalstyler",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalstyler",
+    "description": "Zero-stylesheet CSS and SASS composition styling system for Svelte and web apps where a strict semantic class registry and design tokens serve as the public API.",
     "tags": [
       "website"
     ]
@@ -67,17 +89,6 @@
     "npmlink": null,
     "description": "Interactive motion gallery of 153 spring-physics micro-interactions for web interfaces with live physics parameter readouts and copy-paste CSS and Svelte 5 code.",
     "tags": []
-  },
-  {
-    "name": "Machines UI",
-    "slug": "machines-ui",
-    "status": "published",
-    "gitlink": "https://github.com/fractalmandala/machines-ui",
-    "npmlink": "https://www.npmjs.com/package/@fractaldesign/machines-ui",
-    "description": "Monospace ASCII and character-drawn Svelte 5 component library featuring terminal animations, data graphs, technical diagrams, and a node-and-edge workflow builder.",
-    "tags": [
-      "website"
-    ]
   },
   {
     "name": "Monocode",
@@ -178,9 +189,7 @@
     "gitlink": "https://github.com/fractalmandala/sveltearc",
     "npmlink": null,
     "description": "Svelte 5 and SvelteKit design system ported from Arc UI combining headless Bits UI primitives, scoped CSS Modules on semantic tokens, and shared motion transitions without Tailwind.",
-    "tags": [
-      "website"
-    ]
+    "tags": []
   },
   {
     "name": "Svelte Surface",

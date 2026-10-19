@@ -46,8 +46,11 @@
 	},
 	"dependencies": {
 		"@fractaldesign/fractalsvelte-ui": "^0.8.0",
+		"@fractaldesign/icons": "^0.1.0",
+		"@fractaldesign/icons-animated": "^0.1.0",
 		"@fractaldesign/machines-ui": "^0.1.0",
 		"@fractaldesign/pop": "^0.1.0",
+		"@fractaldesign/pop-svelte": "^0.1.1",
 		"fractalicons": "^0.4.0"
 	}
 }

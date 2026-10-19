@@ -1,5 +1,9 @@
 <script lang="ts">
+	// Package-manager picker that drives a single install snippet rendered through
+	// @fractaldesign/pop-svelte's <Code>. The tabs stay here so the picker UX is
+	// unchanged; the rendered panel matches every other code panel on the site.
 	import { onMount } from 'svelte';
+	import { Code } from '@fractaldesign/pop-svelte';
 	import CopyButton from './CopyButton.svelte';
 	import { preferences } from '#lib/preferences.svelte.js';
 	import { installCommand, managers } from '#lib/site.js';
@@ -10,6 +14,7 @@
 	}: { lines: { names: string[]; dev: boolean }[]; class?: string } = $props();
 
 	const commands = $derived(lines.map((l) => installCommand(preferences.manager, l.names, l.dev)));
+	const code = $derived(commands.join('\n'));
 
 	onMount(() => preferences.hydrate());
 </script>
@@ -31,7 +36,7 @@
 				</button>
 			{/each}
 		</div>
-		<CopyButton text={commands.join('\n')} label="Copy install command" />
+		<CopyButton text={code} label="Copy install command" />
 	</figcaption>
-	<pre class="pad-md scroll-x text-md lh16"><code>{commands.join('\n')}</code></pre>
+	<Code {code} lang="sh" padding="var(--space-sm)" fontSize="var(--text-md)" />
 </figure>

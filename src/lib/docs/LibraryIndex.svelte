@@ -43,9 +43,9 @@
 			<p class="text-body text-secondary lh16">
 				Install the package, then load its stylesheet once at the root of your app.
 			</p>
-			<CodeBlock title="terminal" code={data.install.code} html={data.install.html} />
-			<CodeBlock title="src/routes/+layout.svelte" code={data.setup.code} html={data.setup.html} />
-			<CodeBlock title="+page.svelte" code={data.use.code} html={data.use.html} />
+			<CodeBlock title="terminal" code={data.install.code} lang={data.install.lang} />
+			<CodeBlock title="src/routes/+layout.svelte" code={data.setup.code} lang={data.setup.lang} />
+			<CodeBlock title="+page.svelte" code={data.use.code} lang={data.use.lang} />
 		</section>
 		<section class="box gap-lg">
 			<h2 id="components" class="page-heading-xl text-primary">Components</h2>

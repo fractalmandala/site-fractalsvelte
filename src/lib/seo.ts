@@ -1,4 +1,4 @@
-import { GITHUB, type Package, type Project } from './site';
+import { GITHUB } from './site';
 
 export const SITE_URL = 'https://fractalsvelte.dev';
 export const SITE_NAME = 'fractalsvelte';
@@ -80,25 +80,6 @@ export function breadcrumbList(crumbs: Crumb[]): JsonLd {
 }
 
 export const softwareId = (path: string) => `${absolute(path)}#software`;
-
-/** A package as source code: what it is, where it lives, how it's licensed. */
-export function softwareSourceCode(project: Project, pkg: Package, path: string): JsonLd {
-	return {
-		'@type': 'SoftwareSourceCode',
-		'@id': softwareId(path),
-		name: pkg.name,
-		description: pkg.description,
-		url: absolute(path),
-		codeRepository: project.repo,
-		programmingLanguage: ['TypeScript', 'Svelte'],
-		runtimePlatform: 'Svelte 5',
-		version: pkg.version,
-		license: 'https://opensource.org/licenses/MIT',
-		dateModified: pkg.published,
-		author: { '@id': ORG_ID },
-		publisher: { '@id': ORG_ID }
-	};
-}
 
 export function techArticle(seo: Seo, about: string): JsonLd {
 	return {

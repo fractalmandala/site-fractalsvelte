@@ -1,32 +1,26 @@
 @font-face
-	font-family: 'Funnel Sans'
-	src: url('/fonts/funnelsans.woff2') format('woff2')
+	font-family: 'Familjen Grotesk'
+	src: url('/fonts/fam-grot.woff2') format('woff2')
 	font-weight: 400 700
 	font-style: normal
 
 @font-face
-	font-family: 'Funnel Sans'
-	src: url('/fonts/funnelsans.woff2') format('woff2')
-	font-weight: 400 700
-	font-style: italic
-
-@font-face
-	font-family: 'Google Sans Code'
-	src: url('/fonts/google-sans-code.woff2') format('woff2')
-	font-weight: 400 600
-	font-style: normal
-
-@font-face
-	font-family: 'Overused Grotesk'
-	src: url('/fonts/ov-grot.woff2') format('woff2')
+	font-family: 'FK Grotesk Neue'
+	src: url('/fonts/fk-grot-neu.woff2') format('woff2')
 	font-weight: 400 700
 	font-style: normal
 
 @font-face
-	font-family: 'Overused Grotesk'
-	src: url('/fonts/ov-grot.woff2') format('woff2')
+	font-family: 'Google Sans'
+	src: url('/fonts/GoogleSans.woff2') format('woff2')
 	font-weight: 400 700
-	font-style: italic
+	font-style: normal
+
+@font-face
+	font-family: 'Lil Grotesk'
+	src: url('/fonts/li-grot.woff2') format('woff2')
+	font-weight: 400 700
+	font-style: normal
 
 @font-face
 	font-family: 'Mozilla Headline'
@@ -36,13 +30,13 @@
 
 @font-face
 	font-family: 'Mozilla Text'
-	srcl: url('/fonts/mozillatext.woff2') format('woff2')
+	src: url('/fonts/mozillatext.woff2') format('woff2')
 	font-weight: 400 700
 	font-style: normal
 
 @font-face
 	font-family: 'Mozilla Text'
-	srcl: url('/fonts/mozillatext.woff2') format('woff2')
+	src: url('/fonts/mozillatext.woff2') format('woff2')
 	font-weight: 400 700
 	font-style: italic
 
@@ -56,6 +50,18 @@
 		font-size: var(--text-bs)
 	p, blockquote, ul, ol
 		margin-bottom: 1.5rem
+		line-height: 1.6
+		font-weight: 400
+		letter-spacing: 0
+		font-size: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem)
+	h2
+		margin-top: 2.5rem
+	p em
+		background: var(--bg-panel)
+		border: 1px solid var(--border-strong)
+		font-size: 1rem
+		padding-inline: 4px
+		border-radius: 2px
 
 ul // Unordered markdown list — square markers in the theme colour
 	list-style: square outside
@@ -75,3 +81,6 @@ p, li, ol, ul
 
 .page-title
 	font-family: "Mozilla Text", sans-serif
+
+.mozilla
+	font-family: "Mozilla Headline", sans-serif

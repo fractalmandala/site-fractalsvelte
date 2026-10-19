@@ -1,4 +1,3 @@
-import { highlightSnippets } from '#lib/server/highlight.js';
 import { itemList, softwareId, type Seo } from '#lib/seo.js';
 import { projects } from '#lib/site.js';
 import type { PageServerLoad } from './$types';

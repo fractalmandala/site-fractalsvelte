@@ -15,15 +15,11 @@ import type { TocEntry } from '#lib/content.js';
 import { componentSections } from '#lib/docs/sections.js';
 import type { Code, CodeSample } from '#lib/docs/examples.js';
 import type { DocSet } from '#lib/docs/model.js';
-import { highlightCode } from '../highlight.js';
 import { demoSource } from './demo-sources.js';
 import { getSet, navFor, resolveComponent } from './registry.js';
 
 type LoadEvent = { params: Record<string, string> };
-const code = (text: string, lang: string): Code => ({
-	code: text,
-	html: highlightCode(text, lang)
-});
+const code = (text: string, lang: string): Code => ({ code: text, lang });
 
 /** The left-rail tree and the set's own metadata, for the layout. */
 export function setLayoutLoad(setId: string) {

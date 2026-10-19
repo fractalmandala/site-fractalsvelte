@@ -4,3 +4,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@fractaldesign/fractalsvelte-ui@0.8.0'
   - '@fractaldesign/machines-ui@0.1.0'
+  - '@fractaldesign/icons-animated@0.1.0'
+  - '@fractaldesign/icons@0.1.0'

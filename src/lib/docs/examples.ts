@@ -3,10 +3,11 @@
 import type { Component } from 'svelte';
 
 export const EXAMPLES = Symbol('component examples');
-export type CodeSample = { code: string; html: string };
+export type CodeSample = { code: string; lang: string };
 export type ExampleContext = { samples: CodeSample[]; next: number };
 
-/** A pre-highlighted code block: the raw text and its HTML. */
-export type Code = { code: string; html: string };
+/** A code block handed to the renderer: the raw text and its language.
+ * Highlighting happens inside @fractaldesign/pop-svelte's `<Code>` at render time. */
+export type Code = { code: string; lang: string };
 
 export type DemoLoader = () => Promise<{ default: Component }>;

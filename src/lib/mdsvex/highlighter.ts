@@ -1,8 +1,13 @@
-// mdsvex highlighter: fractalpop's mdsvex adapter does the highlighting (and the
-// Svelte escaping). This wraps the tokens in the same code frame that
-// components/CodeBlock.svelte renders for component pages, so every code block
-// on the site looks the same. The Copy button is wired by one delegated listener
-// in DocLayout.
+// mdsvex highlighter. Emits HTML that mirrors the chrome of
+// @fractaldesign/pop-svelte's <Code> component (used by lib/components/CodeBlock.svelte
+// for component docs), so every code block on the site has one look. Token spans
+// come from fractalpop; the figure shell + copy button come from us. The Copy
+// button is wired by one delegated listener in DocLayout.
+//
+// Mirroring pop-svelte's chrome lets us drop the old custom <figure> wrapping and
+// use the same class names (fp-code, fp-code__pre, fp__line) the component emits.
+// If pop-svelte's chrome CSS changes in a future minor, mirror those rules in
+// src/lib/styles/_09_own.sass to keep this output visually consistent.
 import { fractalpopHighlighter } from '@fractaldesign/pop-mdsvex';
 
 // Same glyph as CopyButton.svelte (lucide "copy").
@@ -11,7 +16,9 @@ const COPY_ICON =
 
 export function highlighter(code: string, lang?: string | null, meta?: string | null): string {
 	const html = fractalpopHighlighter(code, lang ?? undefined, meta ?? undefined);
-	// CodeBlock puts only the token spans inside its own <pre><code>, so unwrap them.
+	// <Code> renders the tokens as <span class="fp__line"><span class="fp__tok-...">…</span>…
+	// fractalpop's mdsvex adapter returns the same token spans wrapped in <code>;
+	// unwrap them so we control the wrapping ourselves.
 	const tokens = html.match(/<code[^>]*>([\s\S]*)<\/code>/)?.[1] ?? html;
 	const label = (lang ?? '').replace(/[^\w+-]/g, '') || 'text';
 	return (
@@ -22,7 +29,12 @@ export function highlighter(code: string, lang?: string | null, meta?: string | 
 		COPY_ICON +
 		'</button>' +
 		'</figcaption>' +
-		`<pre class="pad-md scroll-x text-md lh16"><code>${tokens}</code></pre>` +
+		// Emulates pop-svelte's <Code> output: a <div class="fp-code"> shell with a
+		// <pre class="fp-code__pre"><code> body. Token <span>s are class names that
+		// the global fp__tok-* rules in _09_own.sass style.
+		`<div class="fp-code" data-fp-code data-fp-line-numbers="false" style="--fp-padding:var(--space-sm);--fp-font-size:var(--text-md);">` +
+		`<pre class="fp-code__pre"><code>${tokens}</code></pre>` +
+		'</div>' +
 		'</figure>'
 	);
 }

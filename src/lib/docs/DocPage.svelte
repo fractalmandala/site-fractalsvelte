@@ -57,7 +57,7 @@
 	<article class="box gap-3xl">
 		{#if importCode}
 			<section class="box gap-lg">
-			<CodeBlock title="import" code={importCode.code} html={importCode.html} />
+			<CodeBlock title="import" code={importCode.code} lang={importCode.lang} />
 			</section>
 		{/if}
 		{#if c.hasPreview}
@@ -86,7 +86,7 @@
 				<p class="text-body text-muted">No live preview for this component.</p>
 			{/if}
 			{#if helpers}
-				<CodeBlock title="svelte" code={helpers.code} html={helpers.html} />
+				<CodeBlock title="svelte" code={helpers.code} lang={helpers.lang} />
 			{/if}
 		</section>
 	{/if}
@@ -94,7 +94,7 @@
 		<section class="box gap-lg">
 			<h2 id="usage" class="page-heading-xl text-primary">Usage</h2>
 			<p class="text-body text-secondary lh15">The code behind the preview above.</p>
-			<CodeBlock title="+page.svelte" code={usage.code} html={usage.html} />
+			<CodeBlock title="+page.svelte" code={usage.code} lang={usage.lang} />
 		</section>
 	{/if}
 	{#if examples.length}
@@ -104,7 +104,7 @@
 				Authored with the component in {set.package}.
 			</p>
 			{#each examples as example, i (i)}
-				<CodeBlock title="Example {i + 1}" code={example.code} html={example.html} />
+				<CodeBlock title="Example {i + 1}" code={example.code} lang={example.lang} />
 			{/each}
 		</section>
 	{/if}
@@ -290,7 +290,7 @@
 				<summary class="text-body text-secondary link-plain">
 					Show the {c.name}.svelte source ({c.source?.file})
 				</summary>
-				<CodeBlock title="{c.name}.svelte" code={source.code} html={source.html} />
+				<CodeBlock title="{c.name}.svelte" code={source.code} lang={source.lang} />
 			</details>
 		</section>
 	{/if}

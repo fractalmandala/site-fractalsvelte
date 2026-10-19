@@ -7,6 +7,12 @@ import { defineConfig } from 'vite';
 import { mdsvexOptions } from './src/lib/mdsvex/config.js';
 
 export default defineConfig({
+	// @fractaldesign/pop-svelte ships raw .svelte source in its `dist/` and its
+	// index.js re-exports them. Vite must bundle those in SSR (otherwise Node's
+	// loader hits ERR_UNKNOWN_FILE_EXTENSION on the .svelte re-export).
+	ssr: {
+		noExternal: ['@fractaldesign/pop-svelte']
+	},
 	plugins: [
 		sveltekit({
 			// Package docs are markdown, compiled by mdsvex (highlighted by fractalpop).

@@ -23,6 +23,6 @@
 		</div>
 	</div>
 	{#if sample}
-		<CodeBlock title="Example {index + 1}" code={sample.code} html={sample.html} />
+		<CodeBlock title="Example {index + 1}" code={sample.code} lang={sample.lang} />
 	{/if}
 </div>
