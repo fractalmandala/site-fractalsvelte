@@ -3,4 +3,4 @@
 	let { children, ...rest }: { children?: Snippet; [key: string]: unknown } = $props();
 </script>
 
-<a {...rest} class="link">{@render children?.()}</a>
+<a {...rest}>{@render children?.()}</a>

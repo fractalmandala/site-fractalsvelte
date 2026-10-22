@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
 
 	type Props<T> = {
@@ -10,11 +9,9 @@
 		gap?: number;
 		// minimum column width in px (grid auto-fill)
 		minColWidth?: number;
-		// viewport height for scroll container
-		height?: string;
 		// extra rows above/below viewport
 		overscan?: number;
-		// optional aria-label for the scroll region
+		// optional aria-label for the grid region
 		ariaLabel?: string;
 		// snippet: ({@render item(item, index)})
 		item: Snippet<[T, number]>;
@@ -27,7 +24,6 @@
 		rowHeight = 120,
 		gap = 16,
 		minColWidth = 120,
-		height = '62vh',
 		overscan = 5,
 		ariaLabel,
 		item: itemSnippet,
@@ -35,22 +31,27 @@
 	}: Props<any> = $props();
 
 	let containerEl = $state<HTMLDivElement | null>(null);
-	let scrollTop = $state(0);
 	let containerWidth = $state(0);
-	let containerHeight = $state(0);
+	let viewportHeight = $state(0);
+	// how far the grid's top edge sits above the top of the window (0 once scrolled past it)
+	let offset = $state(0);
 
-	// track viewport size
 	let scrollRaf: number | null = null;
-	function onScroll() {
+	function measure() {
 		if (!containerEl) return;
+		const rect = containerEl.getBoundingClientRect();
+		containerWidth = containerEl.clientWidth;
+		viewportHeight = window.innerHeight;
+		offset = Math.max(0, -rect.top);
+	}
+	function onScroll() {
 		if (scrollRaf !== null) return;
 		scrollRaf = requestAnimationFrame(() => {
 			scrollRaf = null;
-			if (containerEl) scrollTop = containerEl.scrollTop;
+			measure();
 		});
 	}
 
-	// columns from container width
 	const columns = $derived.by(() => {
 		if (containerWidth <= 0) return 1;
 		// (w + gap) / (col + gap) -> floor
@@ -62,14 +63,11 @@
 	const stride = $derived(rowHeight + gap);
 	const totalHeight = $derived(rowCount === 0 ? 0 : rowCount * rowHeight + (rowCount - 1) * gap);
 
-	const startRow = $derived(
-		Math.max(0, Math.floor(scrollTop / stride) - overscan)
-	);
+	const startRow = $derived(Math.max(0, Math.floor(offset / stride) - overscan));
 	const endRow = $derived(
-		Math.min(rowCount, Math.ceil((scrollTop + containerHeight) / stride) + overscan)
+		Math.min(rowCount, Math.ceil((offset + viewportHeight) / stride) + overscan)
 	);
 
-	// visible row indices
 	const visibleRows = $derived.by(() => {
 		const rows: number[] = [];
 		for (let i = startRow; i < endRow; i++) rows.push(i);
@@ -84,50 +82,29 @@
 		return out;
 	}
 
-	onMount(() => {
-		if (!containerEl) return;
+	// the grid element only exists once items load, so observe whenever it appears
+	$effect(() => {
 		const el = containerEl;
-		// initial measures
-		containerWidth = el.clientWidth;
-		containerHeight = el.clientHeight;
-
-		const ro = new ResizeObserver((entries) => {
-			for (const e of entries) {
-				if (e.target === el) {
-					containerWidth = el.clientWidth;
-					containerHeight = el.clientHeight;
-				}
-			}
-		});
+		if (!el) return;
+		const ro = new ResizeObserver(measure);
 		ro.observe(el);
-
-		el.addEventListener('scroll', onScroll, { passive: true });
-
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		measure();
 		return () => {
 			ro.disconnect();
-			el.removeEventListener('scroll', onScroll);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
 			if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
+			scrollRaf = null;
 		};
 	});
 
-	// reset scroll when items identity changes (search / family switch) — always reset to top
+	// items or columns changed: the grid's own top edge hasn't moved, but its height has
 	$effect(() => {
 		void items;
-		if (containerEl) {
-			containerEl.scrollTop = 0;
-			scrollTop = 0;
-		}
-	});
-
-	// also reset on columns change that would leave scroll offset invalid
-	$effect(() => {
 		void columns;
-		// if totalHeight shrinks below current scrollTop, clamp
-		if (containerEl && scrollTop > totalHeight - containerHeight) {
-			const clamped = Math.max(0, totalHeight - containerHeight);
-			containerEl.scrollTop = clamped;
-			scrollTop = clamped;
-		}
+		measure();
 	});
 </script>
 
@@ -141,12 +118,11 @@
 	<div
 		bind:this={containerEl}
 		class="vg-viewport"
-		style="height:{height};"
 		role="region"
 		aria-label={ariaLabel}
 		aria-live="polite"
 	>
-		<div class="vg-spacer" style="min-height:{totalHeight}px;">
+		<div class="vg-spacer" style="height:{totalHeight}px;">
 			{#each visibleRows as row (row)}
 				{@const top = row * stride}
 				{@const rowItems = getRowItems(row)}
@@ -173,17 +149,8 @@
 
 <style>
 	.vg-viewport {
-		overflow-y: auto;
-		overflow-x: hidden;
 		position: relative;
 		border-radius: var(--radius-sm);
-		background: var(--bg-sunken);
-		padding: var(--space-bs);
-		/* prevent scroll chaining to page */
-		overscroll-behavior: contain;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-gutter: stable;
-		scrollbar-width: thin;
 	}
 	.vg-spacer {
 		position: relative;
@@ -206,16 +173,5 @@
 	}
 	.vg-cell--empty {
 		pointer-events: none;
-	}
-	/* custom thin scrollbar */
-	.vg-viewport::-webkit-scrollbar {
-		width: 6px;
-	}
-	.vg-viewport::-webkit-scrollbar-thumb {
-		background: var(--border-strong);
-		border-radius: 9999px;
-	}
-	.vg-viewport::-webkit-scrollbar-track {
-		background: transparent;
 	}
 </style>

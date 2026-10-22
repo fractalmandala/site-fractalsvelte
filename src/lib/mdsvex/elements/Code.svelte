@@ -3,4 +3,5 @@
 	let { children }: { children?: Snippet } = $props();
 </script>
 
-<code class="bg-sunken radius-xs px-xs text-md text-primary">{@render children?.()}</code>
+
+<code class="bg-panel border text-md px-xs">{@render children?.()}</code>

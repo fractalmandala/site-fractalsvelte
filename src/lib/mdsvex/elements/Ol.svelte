@@ -3,4 +3,4 @@
 	let { children, ...rest }: { children?: Snippet; [key: string]: unknown } = $props();
 </script>
 
-<ol {...rest} class="fs-list-ol box gap-xs pl-lg">{@render children?.()}</ol>
+<ol {...rest}>{@render children?.()}</ol>

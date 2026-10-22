@@ -3,4 +3,4 @@
 	let { children }: { children?: Snippet } = $props();
 </script>
 
-<li class="text-body text-secondary lh16 pl-xs">{@render children?.()}</li>
+<li>{@render children?.()}</li>

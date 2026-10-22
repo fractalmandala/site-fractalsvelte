@@ -4,6 +4,7 @@ import { clamp } from '#lib/seo.js';
 import { guides, projects } from '#lib/site.js';
 import { families as iconFamilies } from '#lib/icons/catalog.js';
 import { FAMILIES as animatedFamilies } from '#lib/animated/catalog.js';
+import { animatedDocs } from '#lib/docs/icons-animated-docs.js';
 import { docSets, groupLabel } from './docs/registry.js';
 
 export type Card = {
@@ -88,6 +89,22 @@ function build(): SitePage[] {
 				eyebrow: 'fractalstyler documentation',
 				title: guide.title,
 				subtitle: clamp(guide.description, 120)
+			}
+		});
+	}
+
+	// The animated icons docs are markdown pages, one each, like the fractalstyler guides.
+	for (const doc of animatedDocs) {
+		pages.push({
+			path: `/icons-animated/docs/${doc.slug}`,
+			name: `Animated icons: ${doc.title}`,
+			description: doc.description,
+			section: 'Animated icons docs',
+			card: {
+				caption: 'Docs',
+				eyebrow: 'Animated icons documentation',
+				title: doc.title,
+				subtitle: clamp(doc.description, 120)
 			}
 		});
 	}

@@ -39,6 +39,6 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
-<div class="box gap-lg text-primary" role="presentation" onclick={copy}>
+<div class="box" role="presentation" onclick={copy}>
 	{@render children?.()}
 </div>

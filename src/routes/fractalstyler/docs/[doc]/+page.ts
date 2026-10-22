@@ -24,5 +24,16 @@ export const load: PageLoad = ({ params }) => {
 	};
 	seo.jsonLd = [techArticle(seo, softwareId('/fractalstyler'))];
 
-	return { seo, toc: guide.toc };
+	const index = guides.indexOf(guide);
+	const neighbour = (i: number) => (guides[i] ? { slug: guides[i].slug, title: guides[i].title } : null);
+
+	return {
+		seo,
+		toc: guide.toc,
+		title: guide.title,
+		description: guide.description,
+		component: guide.component,
+		previous: index > 0 ? neighbour(index - 1) : null,
+		next: neighbour(index + 1)
+	};
 };

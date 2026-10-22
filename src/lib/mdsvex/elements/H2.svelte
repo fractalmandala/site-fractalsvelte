@@ -3,4 +3,4 @@
 	let { children, ...rest }: { children?: Snippet; [key: string]: unknown } = $props();
 </script>
 
-<h2 {...rest} class="page-heading-xl text-primary pt-xl">{@render children?.()}</h2>
+<h2 {...rest}>{@render children?.()}</h2>

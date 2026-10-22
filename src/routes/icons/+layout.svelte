@@ -8,9 +8,9 @@
 		page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 </script>
 
-<aside class="sidebar-left py-xl">
+<aside class="sidebar-left py-xl pr-sm">
 	<nav class="nav-section box gap-bs" aria-label="Families">
-		<div class="box gap-bs">
+		<div class="box">
 			{#each families as family (family.id)}
 				{@const href = `/icons/${family.id}`}
 				{@const active = isActive(href)}
@@ -28,7 +28,6 @@
 		</div>
 	</nav>
 </aside>
-
 <section class="main-section">
 	{@render children()}
 </section>

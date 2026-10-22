@@ -5,7 +5,13 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import type { SetIndexData } from '#lib/server/docs/load.js';
 
-	let { data }: { data: SetIndexData } = $props();
+	interface Props {
+		data: SetIndexData,
+		title?: string,
+		desc?: string,
+	}
+
+	let { data, title = "Title Here", desc = "Description Here"}:Props = $props();
 
 	let query = $state('');
 
@@ -28,27 +34,26 @@
 </script>
 
 <section class="content-section narrow-full">
-    <header class="page-header">
-        <Breadcrumbs crumbs={data.seo.breadcrumbs ?? []} />
-        <h1 class="page-title mt-lg tt-u">
-            {data.set.title.replace('-',' ')}
-        </h1>
-        <p class="page-desc text-secondary lh15">
-            {data.total} Svelte 5 components, each rendered live from the published package. {data.set.intro}
-        </p>
-    </header>
-	<article class="box gap-3xl">
-		<section class="box gap-lg">
-			<h2 id="setup" class="page-heading-xl text-primary tt-c">Set up</h2>
-			<p class="text-body text-secondary lh16">
-				Install the package, then load its stylesheet once at the root of your app.
-			</p>
+	<header class="page-header">
+		<h1 class="page-title">
+			{title}
+		</h1>
+		<p class="page-desc text-secondary lh15">
+			{desc}
+		</p>
+	</header>
+	<article class="sitedocs">
+		<h2 id="setup">Set Up</h2>
+		<p>
+			Install the package, then load its stylesheet once at the root of your app.
+		</p>
+		<div>
 			<CodeBlock title="terminal" code={data.install.code} lang={data.install.lang} />
 			<CodeBlock title="src/routes/+layout.svelte" code={data.setup.code} lang={data.setup.lang} />
 			<CodeBlock title="+page.svelte" code={data.use.code} lang={data.use.lang} />
-		</section>
+		</div>
 		<section class="box gap-lg">
-			<h2 id="components" class="page-heading-xl text-primary">Components</h2>
+			<h2 id="components">Components</h2>
 			<input
 				class="input wfull"
 				data-variant="outline"
@@ -60,8 +65,8 @@
 				bind:value={query}
 			/>
 			{#each filtered as group (group.id)}
-				<section class="box gap-lg mt-lg">
-					<h3 id={group.id} class="page-heading-lg text-primary tt-c">
+				<section class="box">
+					<h3 id={group.id}>
 						{group.label}
 					</h3>
 					<div class="grid-3 fs-shelf">

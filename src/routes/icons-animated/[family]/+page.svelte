@@ -1,9 +1,11 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { Code } from '@fractaldesign/pop-svelte';
+	import CodeBlock from '#lib/components/CodeBlock.svelte';
 	import { getFamily } from '#lib/animated/catalog.js';
 	import EasingControl from '#lib/animated/EasingControl.svelte';
 	import VirtualGrid from '#lib/components/VirtualGrid.svelte';
+	import { rail } from '#lib/animated/rail.svelte.js';
 
 	let { data } = $props();
 	const family = $derived(getFamily(data.family)!);
@@ -47,6 +49,7 @@
 	let selected = $state<string | null>(null);
 	let copiedImport = $state(false);
 	let copiedUsage = $state(false);
+	let hovered = $state<string | null>(null);
 
 	const resolvedColor = $derived(
 		color === 'default' ? undefined : color === 'theme' ? 'var(--theme-color)' : color
@@ -58,11 +61,22 @@
 	let loading = $state(true);
 
 	const familyModules: Record<string, () => Promise<Record<string, Component>>> = {
-		phosphor: () => import('@fractaldesign/icons-animated/phosphor') as unknown as Promise<Record<string, Component>>,
-		remix: () => import('@fractaldesign/icons-animated/remix') as unknown as Promise<Record<string, Component>>,
-		flowbite: () => import('@fractaldesign/icons-animated/flowbite') as unknown as Promise<Record<string, Component>>,
-		hero: () => import('@fractaldesign/icons-animated/hero') as unknown as Promise<Record<string, Component>>,
-		ion: () => import('@fractaldesign/icons-animated/ion') as unknown as Promise<Record<string, Component>>
+		phosphor: () =>
+			import('@fractaldesign/icons-animated/phosphor') as unknown as Promise<
+				Record<string, Component>
+			>,
+		remix: () =>
+			import('@fractaldesign/icons-animated/remix') as unknown as Promise<
+				Record<string, Component>
+			>,
+		flowbite: () =>
+			import('@fractaldesign/icons-animated/flowbite') as unknown as Promise<
+				Record<string, Component>
+			>,
+		hero: () =>
+			import('@fractaldesign/icons-animated/hero') as unknown as Promise<Record<string, Component>>,
+		ion: () =>
+			import('@fractaldesign/icons-animated/ion') as unknown as Promise<Record<string, Component>>
 	};
 
 	async function loadFamily(id: string) {
@@ -74,7 +88,9 @@
 			const loader = familyModules[id];
 			if (!loader) return;
 			const mod = await loader();
-			const entries = Object.entries(mod).filter(([, v]) => typeof v === 'function' || typeof v === 'object');
+			const entries = Object.entries(mod).filter(
+				([, v]) => typeof v === 'function' || typeof v === 'object'
+			);
 			icons = Object.fromEntries(entries);
 			allNames = Object.keys(icons);
 		} catch {
@@ -138,6 +154,11 @@
 	let copyBarEl = $state<HTMLDivElement | null>(null);
 
 	$effect(() => {
+		rail.content = sidebar;
+		return () => (rail.content = null);
+	});
+
+	$effect(() => {
 		function onWindowClick(e: MouseEvent) {
 			if (!selected) return;
 			if (copyBarEl?.contains(e.target as Node)) return;
@@ -159,38 +180,40 @@
 	<title>{family.label} · Animated Icons</title>
 </svelte:head>
 
-<section class="content-section narrow-wide">
-	<header class="page-header">
-		<p class="text-sm text-muted">{family.label} · {family.count} icons</p>
-		<h1 class="page-title">{family.label}</h1>
-		<p class="page-desc text-secondary lh16">{family.description} · Hover to animate. Virtualized grid.</p>
-	</header>
-
+{#snippet sidebar()}
 	<div class="box gap-xl">
-		<!-- controls -->
-		<div class="box gap-lg bg-sunken pad-lg" style="border-radius: var(--radius-sm)">
-			<div class="box gap-bs">
-				<span class="text-sm text-secondary">Template</span>
-				<select
-							class="bg-surface pad-sm text-sm"
-					style="border-radius: var(--radius-sm); border: 1px solid var(--border)"
-					bind:value={template}
-				>
-					{#each TEMPLATES as t (t)}
-						<option value={t}>{t}</option>
-					{/each}
-				</select>
+		<div class="box gap-lg">
+			<div class="box gap-xs">
+				<span class="text-sm text-primary tt-u weight-600">Template</span>
+				<div class="grid-2 gap-bs">
+					<select
+						class="bg-surface pad-sm text-sm"
+						style="border-radius: var(--radius-sm); border: 1px solid var(--border)"
+						bind:value={template}
+					>
+						{#each TEMPLATES as t (t)}
+							<option value={t}>{t}</option>
+						{/each}
+					</select>
+					<label class="box gap-xs text-xs xcenter border hfull ycenter radius-sm">
+						<div class="row ycenter gap-xs">
+							<input type="checkbox" bind:checked={loop} />
+							Loop
+						</div>
+					</label>
+				</div>
 			</div>
 
-			<div class="box gap-bs">
-				<span class="text-sm text-secondary">Variant</span>
+			<div class="box gap-xs">
+				<span class="text-sm text-primary tt-u weight-600">Variant</span>
 				<div class="row gap-sm wrap">
 					{#each family.variants as v (v)}
 						<button
 							type="button"
-							class="btn"
+							class="button"
 							data-variant={variant === v ? 'primary' : 'outline'}
 							data-size="sm"
+							data-shape="modern"
 							onclick={() => (variant = v)}>{v}</button
 						>
 					{/each}
@@ -198,32 +221,36 @@
 			</div>
 
 			<input
-				class="bg-surface pad-sm text-sm wfull"
-				style="border-radius: var(--radius-sm); border: 1px solid var(--border)"
+				class="input"
+				data-variant="primary"
+				data-size="bs"
+				data-shape="modern"
 				type="search"
 				placeholder="Search {filtered.length} icons…"
 				bind:value={search}
 			/>
 
 			<div class="box gap-bs">
-				<label class="row ycenter gap-bs">
-					<span class="text-sm text-secondary" style="min-width: 3rem">Size</span>
+				<label class="row ycenter gap-xs">
+					<span class="text-sm text-primary" style="min-width: 2rem">Size</span>
 					<input type="range" min="12" max="64" step="4" bind:value={size} class="wfull" />
-					<span class="text-sm text-secondary" style="min-width: 3rem">{size}px</span>
+					<span class="text-sm text-primary" style="min-width: 2rem">{size}px</span>
 				</label>
 				<label class="row ycenter gap-bs">
-					<span class="text-sm text-secondary" style="min-width: 3rem">Speed</span>
+					<span class="text-sm text-primary" style="min-width: 3rem">Speed</span>
 					<input type="range" min="0.25" max="3" step="0.25" bind:value={speed} class="wfull" />
-					<span class="text-sm text-secondary" style="min-width: 3rem">{speed}x</span>
+					<span class="text-sm text-primary" style="min-width: 2rem">{speed}x</span>
 				</label>
 			</div>
 
-			<div class="row gap-lg wrap">
-				<label class="box gap-sm text-sm text-secondary">
-					<span>Trigger</span>
+			<div class="grid-3 gap-bs ycenter">
+				<label class="box gap-xs">
+					<span class="tt-u weight-600 text-primary text-xs">Trigger</span>
 					<select
-						class="bg-surface pad-sm text-sm"
-						style="border-radius: var(--radius-sm); border: 1px solid var(--border)"
+						class="select"
+						data-size="md"
+						data-variant="primary"
+						data-shape="modern"
 						bind:value={trigger}
 					>
 						{#each TRIGGERS as t (t)}
@@ -231,11 +258,13 @@
 						{/each}
 					</select>
 				</label>
-				<label class="box gap-sm text-sm text-secondary">
-					<span>Color</span>
+				<label class="box gap-xs">
+					<span class="tt-u weight-600 text-primary text-xs">Color</span>
 					<select
-						class="bg-surface pad-sm text-sm"
-						style="border-radius: var(--radius-sm); border: 1px solid var(--border)"
+						class="select"
+						data-size="md"
+						data-variant="primary"
+						data-shape="modern"
 						bind:value={color}
 					>
 						<option value="default">default</option>
@@ -245,100 +274,86 @@
 						<option value="#2563eb">blue</option>
 					</select>
 				</label>
-				<label class="row ycenter gap-sm text-sm">
-					<input type="checkbox" bind:checked={loop} />
-					Loop
-				</label>
 			</div>
 
-			<div class="box gap-bs bg-surface pad-lg" style="border-radius: var(--radius-sm)">
-				<p class="text-sm text-secondary">Easing · bezier</p>
+			<div class="box bg-surface bt pt-bs">
 				<EasingControl bind:value={easing} />
 				{#if easing}
-					<p class="text-xs mono text-muted" style="word-break: break-all">{easing}</p>
+					<p class="text-xs text-primary" style="word-break: break-all">{easing}</p>
 				{/if}
 			</div>
 		</div>
+	</div>
+{/snippet}
 
-		<!-- copy bar -->
-		{#if selected}
-			<div
-				bind:this={copyBarEl}
-				class="box gap-bs bg-sunken pad-lg"
-				style="border-radius: var(--radius-sm)"
-			>
-				<div class="row ycenter xbetween gap-bs">
-					<span class="text-xs text-muted">Import</span>
-					<button type="button" class="btn" data-variant="ghost" data-size="sm" onclick={copyImport}
-						>{copiedImport ? 'Copied!' : 'Copy import'}</button
-					>
+<section class="content-section narrow-half">
+	<header class="page-header">
+		<h1>{family.label}</h1>
+	</header>
+	<!-- grid -->
+	<div class="box gap-lg">
+		{#if loading}
+			<p class="text-body text-secondary">Loading icons…</p>
+		{:else if filtered.length === 0}
+			<p class="text-sm text-muted">No icons match “{search}”.</p>
+		{:else}
+			<!-- copy bar -->
+			{#if selected}
+				<div bind:this={copyBarEl} class="box gap-bs">
+					<CodeBlock title="Import" code={importSnippet(selected)} lang="svelte" />
+					<CodeBlock title="Usage" code={usageSnippet(selected)} lang="svelte" />
 				</div>
-				<Code code={importSnippet(selected)} lang="tsx" padding="var(--space-sm)" fontSize="var(--text-md)" />
-				<div class="row ycenter xbetween gap-bs">
-					<span class="text-xs text-muted">Usage</span>
-					<button type="button" class="btn" data-variant="ghost" data-size="sm" onclick={copyUsage}
-						>{copiedUsage ? 'Copied!' : 'Copy usage'}</button
-					>
-				</div>
-				<Code code={usageSnippet(selected)} lang="svelte" padding="var(--space-sm)" fontSize="var(--text-md)" />
-			</div>
-		{/if}
-
-		<!-- grid -->
-		<div class="box gap-lg">
-			{#if loading}
-				<p class="text-body text-secondary">Loading icons…</p>
-			{:else if filtered.length === 0}
-				<p class="text-sm text-muted">No icons match “{search}”.</p>
-			{:else}
-				<VirtualGrid
-					items={filtered}
-					rowHeight={124}
-					gap={10}
-					minColWidth={120}
-					height="64vh"
-					overscan={5}
-					ariaLabel="{family.label} animated icons"
-				>
-					{#snippet item(name: string)}
-						{@const Icon = icons[name]}
-						<button
-							type="button"
-							class="icon-tile box gap-bs pad-lg ycenter xcenter bg-surface wfull"
-							style="border-radius: var(--radius-sm); {selected === name
-								? 'outline: 2px solid var(--theme-color);'
-								: ''}"
-							title={name}
-							onclick={(e) => {
-								e.stopPropagation();
-								selected = name;
-							}}
-						>
-							{#if Icon}
-								<Icon
-									{variant}
-									{template}
-									size={size}
-									trigger={trigger === 'controlled' ? 'controlled' : trigger}
-									active={trigger === 'controlled'}
-									{loop}
-									{speed}
-									easing={easing ?? undefined}
-									color={resolvedColor}
-								/>
-							{/if}
-							<span class="text-xs text-muted" style="word-break: break-all; text-align: center"
-								>{name}</span
-							>
-						</button>
-					{/snippet}
-					{#snippet empty()}
-						<p class="text-sm text-muted pad-lg">No icons.</p>
-					{/snippet}
-				</VirtualGrid>
-				<p class="text-body-sm text-muted">{filtered.length.toLocaleString()} icons · virtualized · scroll inside the grid</p>
 			{/if}
-		</div>
+			<VirtualGrid
+				items={filtered}
+				rowHeight={124}
+				gap={10}
+				minColWidth={120}
+				overscan={5}
+				ariaLabel="{family.label} animated icons"
+			>
+				{#snippet item(name: string)}
+					{@const Icon = icons[name]}
+					<button
+						type="button"
+						class="icon-tile box gap-bs ycenter xcenter pad-md wfull"
+						style={selected === name ? 'outline: 2px solid var(--theme-color);' : ''}
+						title={name}
+						onmouseenter={() => (hovered = name)}
+						onmouseleave={() => {
+							if (hovered === name) hovered = null;
+						}}
+						onclick={(e) => {
+							e.stopPropagation();
+							selected = name;
+						}}
+					>
+						{#if Icon}
+							<Icon
+								{variant}
+								{template}
+								{size}
+								trigger={trigger === 'hover' ? 'controlled' : trigger}
+								active={trigger === 'hover' ? hovered === name : trigger === 'controlled'}
+								{loop}
+								{speed}
+								easing={easing ?? undefined}
+								color={resolvedColor}
+							/>
+						{/if}
+						<span class="text-xs text-muted" style="word-break: break-all; text-align: center"
+							>{name}</span
+						>
+					</button>
+				{/snippet}
+				{#snippet empty()}
+					<p class="text-sm text-muted pad-lg">No icons.</p>
+				{/snippet}
+			</VirtualGrid>
+			<p class="text-body-sm text-muted">
+				{filtered.length.toLocaleString()} icons · virtualized · scroll inside the grid
+			</p>
+		{/if}
 	</div>
 </section>
 
@@ -348,9 +363,22 @@
 		accent-color: var(--theme-color);
 	}
 	.icon-tile {
+		background: var(--bg-surface);
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border);
 		height: 100%;
+		cursor: pointer;
+		text-align: center;
 	}
 	.icon-tile:hover {
 		background: var(--state-hover);
+	}
+	.icon-tile.selected {
+		background: var(--state-selected);
+		outline: 2px solid var(--theme-color);
+		outline-offset: -1px;
+	}
+	.preview-box {
+		flex-shrink: 0;
 	}
 </style>

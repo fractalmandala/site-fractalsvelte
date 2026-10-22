@@ -25,24 +25,28 @@
 	}
 </script>
 
-<div class="box gap-bs">
+<div class="box gap-sm">
 	<div class="row ycenter xbetween gap-bs">
-		<span class="text-sm text-secondary">Easing</span>
-		<span class="text-xs text-muted mono">{label}</span>
+		<span class="text-sm text-primary">Easing</span>
+		<span class="text-xs text-primary">{label}</span>
 	</div>
 	<BezierEditor bind:value={bezier} onchange={useCustom} />
 	<div class="box gap-sm">
-		<span class="text-xs text-muted mono" style="word-break: break-all">{css}</span>
+		<span class="text-xs text-muted" style="word-break: break-all">{css}</span>
 		<div class="row gap-sm">
-			<button type="button" class="btn" data-variant="outline" data-size="sm" onclick={useCustom}
+			<button type="button" class="button" data-variant="outline" data-size="sm" onclick={useCustom}
 				>Use bezier</button
 			>
-			<button type="button" class="btn" data-variant="ghost" data-size="sm" onclick={clearEasing}
-				>Default</button
+			<button
+				type="button"
+				class="button"
+				data-variant="secondary"
+				data-size="sm"
+				onclick={clearEasing}>Default</button
 			>
 		</div>
 		{#if value !== null}
-			<span class="text-xs text-secondary">Applied: <span class="mono">{value}</span></span>
+			<span class="text-xs text-secondary">Applied:{value}</span>
 		{:else}
 			<span class="text-xs text-muted">Using template default</span>
 		{/if}

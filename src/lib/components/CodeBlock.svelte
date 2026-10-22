@@ -19,5 +19,5 @@
 		<span class="truncate">{title}</span>
 		<CopyButton text={code} label="Copy code" />
 	</figcaption>
-	<Code {code} {lang} padding="var(--space-sm)" fontSize="var(--text-md)" />
+	<Code {code} {lang} padding="var(--space-bs)" fontSize="var(--text-md)" />
 </figure>

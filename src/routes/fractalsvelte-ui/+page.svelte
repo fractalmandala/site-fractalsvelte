@@ -6,4 +6,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<LibraryIndex {data} />
+<LibraryIndex {data} title="Fractalsvelte UI" desc="124+ Sveltekit components. Tailwind free. Props and styling customizable."/>

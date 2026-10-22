@@ -1,24 +1,12 @@
 @font-face
-	font-family: 'Familjen Grotesk'
-	src: url('/fonts/fam-grot.woff2') format('woff2')
-	font-weight: 400 700
-	font-style: normal
-
-@font-face
-	font-family: 'FK Grotesk Neue'
-	src: url('/fonts/fk-grot-neu.woff2') format('woff2')
+	font-family: 'Google Sans Code'
+	src: url('/fonts/google-sans-code.woff2') format('woff2')
 	font-weight: 400 700
 	font-style: normal
 
 @font-face
 	font-family: 'Google Sans'
 	src: url('/fonts/GoogleSans.woff2') format('woff2')
-	font-weight: 400 700
-	font-style: normal
-
-@font-face
-	font-family: 'Lil Grotesk'
-	src: url('/fonts/li-grot.woff2') format('woff2')
 	font-weight: 400 700
 	font-style: normal
 
@@ -44,24 +32,49 @@
 	display: flex
 	flex-direction: column
 	color: var(--text-primary)
+	gap: 0
 	blockquote
 		border-left: 4px solid var(--theme-color)
 		padding-left: 0.5rem
 		font-size: var(--text-bs)
-	p, blockquote, ul, ol
+	p, ul, ol
 		margin-bottom: 1.5rem
+		margin-top: 0
 		line-height: 1.6
 		font-weight: 400
 		letter-spacing: 0
-		font-size: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem)
+		font-size: clamp(1rem, 0.9489rem + 0.2273vw, 1.125rem)
+		color: var(--text-primary)
+	blockquote 
+		padding-left: 1rem
+		margin-bottom: 1.5rem
+		margin-top: 1rem
+		p
+			margin-bottom: 0
+	li
+		margin-bottom: 0.5rem
 	h2
-		margin-top: 2.5rem
-	p em
+		margin-top: 2rem
+		margin-bottom: 1rem
+		text-transform: capitalize
+		font-weight: 600
+	h3
+		margin-top: 1rem
+		margin-bottom: 1rem
+		font-weight: 800
+		text-transform: capitalize
+		font-size: var(--text-bs)
+	p em, li em
 		background: var(--bg-panel)
 		border: 1px solid var(--border-strong)
 		font-size: 1rem
 		padding-inline: 4px
 		border-radius: 2px
+	.doc-element, figure, div.scroll-x
+		margin-bottom: 1.5rem
+	a
+		text-decoration: underline
+		text-decoration-color: var(--theme-color)
 
 ul // Unordered markdown list — square markers in the theme colour
 	list-style: square outside
@@ -76,11 +89,91 @@ ol // Ordered markdown list — decimal markers in muted ink
 p, li, ol, ul
 	text-wrap: pretty
 
+.page-desc
+	font-size: var(--text-bs)
+
 .nav-link
 	letter-spacing: 0
 
-.page-title
-	font-family: "Mozilla Text", sans-serif
-
 .mozilla
 	font-family: "Mozilla Headline", sans-serif
+
+figure
+	code
+		font-family: "Google Sans Code", monospace
+
+.fp-code
+	font-family: "Google Sans Code", monospace !important	
+
+.f-breadcrumb li
+	font-size: var(--text-xs)
+	text-transform: uppercase
+	font-weight: 400
+	color: var(--text-muted)
+	letter-spacing: 0.05rem
+
+.f-breadcrumb-list
+	gap: var(--space-xs)
+
+.docs-pagination
+	display: flex
+	flex-direction: row
+	flex-wrap: wrap
+	justify-content: space-between
+	align-items: flex-end
+	border-top: 1px solid var(--border)
+	padding-top: var(--space-lg)
+	margin-top: var(--space-bs)
+	a
+		text-decoration: none
+		&:hover
+			.link-title
+				color: var(--theme-color)
+
+a.btn
+	width: max-content
+	&[data-variant="ghost"]
+		box-shadow: none
+
+.sidebar-left
+	scrollbar-width: thin
+	scrollbar-color: var(--border-subtle) transparent
+	&::-webkit-scrollbar
+		width: 4px
+	&::-webkit-scrollbar-thumb
+		background: var(--border-subtle)
+		border-radius: 9999px
+		width: 4px
+	&::-webkit-scrollbar-track
+		background: transparent
+
+a.text-secondary
+	&:hover
+		color: var(--text-primary)
+
+button, .button
+	width: max-content
+	&[data-size="md"]
+		font-size: var(--text-md)
+
+.toc-link
+	font-size: var(--text-sm)
+	color: var(--text-secondary)
+	&:hover
+		color: var(--theme-color)
+
+a.link-parent
+	text-decoration: none
+
+.graph
+	figcaption
+		font-size: var(--text-xs)
+
+figcaption.title
+	background: var(--theme-color) !important
+
+.ink
+	color: #FFFFFF !important
+
+.corner
+	color: var(--theme-color) !important

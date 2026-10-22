@@ -48,36 +48,26 @@
 	const variants = $derived(c.props.filter((p) => p.values?.length));
 </script>
 
-<section class="content-section narrow-full box gap-md">
+<section class="content-section narrow-full">
 	<header class="page-header">
-		<Breadcrumbs {crumbs} />
-		<h1 class="page-title mt-lg tt-c weight-600">{c.displayName}</h1>
+		<h1 class="page-title">{c.displayName}</h1>
 		<p class="page-desc text-secondary lh16">{c.description}</p>
 	</header>
-	<article class="box gap-3xl">
+	<article class="sitedocs">
 		{#if importCode}
-			<section class="box gap-lg">
 			<CodeBlock title="import" code={importCode.code} lang={importCode.lang} />
-			</section>
 		{/if}
 		{#if c.hasPreview}
-			<section class="box gap-lg">
-				<h2 id="preview" class="page-heading-xl text-primary">
-					{samples.length ? 'Examples' : 'Preview'}
-				</h2>
+			<h2 id="preview">
+				{samples.length ? 'Examples' : 'Preview'}
+			</h2>
 			{#if loadDemo}
 				{#await loadDemo() then mod}
 					{@const Demo = mod.default as Component}
 					{#if wrapPreview}
-						<div
-							class="row xcenter ycenter wrap gap-lg pad-xl border radius-sm bg-sunken relative minw0"
-						>
-							<Demo />
-						</div>
+						<Demo />
 					{:else}
-						<div class="box gap-lg">
-							<Demo />
-						</div>
+						<Demo />
 					{/if}
 				{:catch err}
 					<p class="text-body text-muted">Demo failed to load: {err.message}</p>
@@ -88,7 +78,6 @@
 			{#if helpers}
 				<CodeBlock title="svelte" code={helpers.code} lang={helpers.lang} />
 			{/if}
-		</section>
 	{/if}
 	{#if usage}
 		<section class="box gap-lg">

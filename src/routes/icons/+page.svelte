@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { families, toExportName } from '#lib/icons/catalog.js';
+	import { families, toExportName, licenses } from '#lib/icons/catalog.js';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 
 	const install = `pnpm add @fractaldesign/icons`;
@@ -80,33 +80,6 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 
 	const total = rows.reduce((sum, family) => sum + family.count, 0);
 
-	const keyline = [
-		{
-			style: 'Stroke',
-			prefix: 'kl',
-			path: '@fractaldesign/icons/keylinestroke',
-			drawing: '2px keyline, rounded caps and corners'
-		},
-		{
-			style: 'Fill',
-			prefix: 'klf',
-			path: '@fractaldesign/icons/keylinefill',
-			drawing: 'Solid. A glyph with no interior keeps its stroke drawing'
-		},
-		{
-			style: 'Duo',
-			prefix: 'kld',
-			path: '@fractaldesign/icons/keylineduo',
-			drawing: 'The keyline over a plate at 40% opacity'
-		},
-		{
-			style: 'Sharp',
-			prefix: 'kls',
-			path: '@fractaldesign/icons/keylinesharp',
-			drawing: 'The stroke cut with square corners and butt caps'
-		}
-	];
-
 	type PropRow = {
 		name: string;
 		type: string;
@@ -141,27 +114,11 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 			body: 'Adds aria-hidden="true". Automatically false when a title is provided.'
 		},
 		{
-			name: 'trigger',
-			type: 'AnimationTrigger',
-			values: ['load', 'hover', 'click', 'visible', 'loop', 'none'],
-			fallback: `'load'`,
-			body: 'When an animated icon (materialanim) plays. No effect on static icons.'
-		},
-		{
 			name: '...rest',
 			type: 'SVGAttributes',
 			fallback: '{}',
 			body: 'Standard SVG attributes — class, style, stroke, fill, transform, data attributes, event handlers — forwarded to the <svg>.'
 		}
-	];
-
-	const triggers = [
-		{ name: 'load', body: 'Play once when the icon mounts. Default.' },
-		{ name: 'hover', body: 'Replay each time the pointer enters.' },
-		{ name: 'click', body: 'Replay on click.' },
-		{ name: 'visible', body: 'Play once when scrolled into view.' },
-		{ name: 'loop', body: 'Play continuously.' },
-		{ name: 'none', body: 'Never animate; show the finished state.' }
 	];
 
 	const styling = `<script lang="ts">
@@ -246,128 +203,12 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 	AnimationTrigger
 } from '@fractaldesign/icons';`;
 
-	const licenses = [
-		{
-			family: 'Lucide',
-			author: 'Lucide Contributors / Cole Bemis',
-			license: 'ISC',
-			href: 'https://github.com/lucide-icons/lucide/blob/main/LICENSE'
-		},
-		{
-			family: 'Phosphor Icons',
-			author: 'Tobias Fried & Helena Zhang',
-			license: 'MIT',
-			href: 'https://github.com/phosphor-icons/core/blob/main/LICENSE'
-		},
-		{
-			family: 'Remix Icon',
-			author: 'Remix Design',
-			license: 'Apache 2.0',
-			href: 'https://github.com/Remix-Design/RemixIcon/blob/master/License'
-		},
-		{
-			family: 'Iconoir',
-			author: 'Luca Burgio & Iconoir Team',
-			license: 'MIT',
-			href: 'https://github.com/iconoir-icons/iconoir/blob/main/LICENSE'
-		},
-		{
-			family: 'Ant Design Icons',
-			author: 'Ant Financial / Ant Design Team',
-			license: 'MIT',
-			href: 'https://github.com/ant-design/ant-design-icons/blob/master/LICENSE'
-		},
-		{
-			family: 'CoreUI Icons',
-			author: 'CoreUI (Łukasz Holeczek)',
-			license: 'CC BY 4.0',
-			href: 'https://github.com/coreui/coreui-icons/blob/main/LICENSE'
-		},
-		{
-			family: 'Famicons',
-			author: 'Family.js Team (fork of Ionicons)',
-			license: 'MIT',
-			href: 'https://github.com/familyjs/famicons/blob/main/LICENSE'
-		},
-		{
-			family: 'Circum Icons',
-			author: 'Klarr Agency / Klaus Nygård',
-			license: 'MPL 2.0',
-			href: 'https://github.com/Klarr-Agency/Circum-Icons/blob/main/LICENSE'
-		},
-		{
-			family: 'Boxicons',
-			author: 'Atisa (atisawd)',
-			license: 'MIT',
-			href: 'https://github.com/atisawd/boxicons/blob/master/LICENSE'
-		},
-		{
-			family: 'css.gg',
-			author: 'Astrit Malsija',
-			license: 'MIT',
-			href: 'https://github.com/astrit/css.gg/blob/master/LICENSE'
-		},
-		{
-			family: 'Feather',
-			author: 'Cole Bemis & Feather Contributors',
-			license: 'MIT',
-			href: 'https://github.com/feathericons/feather/blob/main/LICENSE'
-		},
-		{
-			family: 'Font Awesome Free',
-			author: 'Fonticons, Inc.',
-			license: 'CC BY 4.0 · OFL 1.1 · MIT',
-			href: 'https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt'
-		},
-		{
-			family: 'Heroicons',
-			author: 'Tailwind Labs',
-			license: 'MIT',
-			href: 'https://github.com/tailwindlabs/heroicons/blob/master/LICENSE'
-		},
-		{
-			family: 'Octicons',
-			author: 'GitHub, Inc.',
-			license: 'MIT',
-			href: 'https://github.com/primer/octicons/blob/main/LICENSE'
-		},
-		{
-			family: 'Simple Icons',
-			author: 'Simple Icons Contributors',
-			license: 'CC0 1.0',
-			href: 'https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md'
-		},
-		{
-			family: 'Simple Line Icons',
-			author: 'Sabbir Ahmed',
-			license: 'MIT',
-			href: 'https://github.com/thesabbir/simple-line-icons/blob/master/LICENSE.md'
-		},
-		{
-			family: 'Tabler Icons',
-			author: 'Paweł Kuna',
-			license: 'MIT',
-			href: 'https://github.com/tabler/tabler-icons/blob/master/LICENSE'
-		},
-		{
-			family: 'Material Line Icons (line-md)',
-			author: 'Vjacheslav Trushkin',
-			license: 'MIT',
-			href: 'https://github.com/cyberalien/line-md/blob/main/license.txt'
-		},
-		{
-			family: 'Keyline Icons',
-			author: 'Keyline Icons',
-			license: 'MIT',
-			href: 'https://github.com/keyline-icons/keyline-icons/blob/main/LICENSE'
-		}
-	];
 </script>
 
 <section class="content-section narrow-half">
 	<header class="page-header">
 		<h1 class="page-title">Icons</h1>
-		<p class="page-desc text-secondary lh16">
+		<p class="page-desc text-secondary lh16 mono">
 			{total.toLocaleString()} icons. {rows.length} iconsets. Tree-shakeable.
 		</p>
 	</header>

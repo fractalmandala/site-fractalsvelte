@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { Icon } from '@fractaldesign/icons';
 	import type { IconData, AnimationTrigger } from '@fractaldesign/icons';
-	import { Code } from '@fractaldesign/pop-svelte';
+	import { Breadcrumb } from '@fractaldesign/fractalsvelte-ui';
 	import { toExportName } from '#lib/icons/catalog.js';
 	import VirtualGrid from '#lib/components/VirtualGrid.svelte';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
@@ -17,9 +18,20 @@
 	let icons = $state<IconData[]>([]);
 	let loading = $state(true);
 	let errorMsg = $state<string | null>(null);
-
 	const family = $derived(data.family);
 	const isMaterial = $derived(family.id === 'materialanim');
+
+	let routeSegments = $derived(page.url.pathname.split('/').filter(Boolean));
+	const breadcrumbItems = $derived([
+		{ label: 'Home', href: '/' },
+		...routeSegments.map((segment, i) => ({
+			label:
+				i === routeSegments.length - 1
+					? family.label
+					: segment.charAt(0).toUpperCase() + segment.slice(1),
+			href: '/' + routeSegments.slice(0, i + 1).join('/')
+		}))
+	]);
 
 	// Static enumeration of every family subpath at build time. Vite rewrites
 	// each `import('@fractaldesign/icons/<family>')` to a code-split chunk that
@@ -48,7 +60,11 @@
 				const values = Object.values(mod) as unknown[];
 				const candidates = values.filter(
 					(v): v is IconData =>
-						!!v && typeof v === 'object' && 'name' in (v as object) && 'body' in (v as object) && 'viewBox' in (v as object)
+						!!v &&
+						typeof v === 'object' &&
+						'name' in (v as object) &&
+						'body' in (v as object) &&
+						'viewBox' in (v as object)
 				);
 				// dedupe by icon.name (each icon exported twice: short prefix and long alias)
 				const seen = new Map<string, IconData>();
@@ -94,9 +110,10 @@
 	}
 </script>
 
-<section class="content-section narrow-wide">
+<section class="content-section narrow-half">
 	<header class="page-header">
-		<h1 class="page-title">{family.label}</h1>
+		<Breadcrumb items={breadcrumbItems} />
+		<h1 class="page-title mt-md">{family.label}</h1>
 		<p class="page-desc text-secondary lh16">
 			{family.count.toLocaleString()} icons · prefix {family.prefix} · /{family.id}
 			{#if loading}
@@ -138,7 +155,6 @@
 					<span class="text-xs text-muted">64</span>
 				</div>
 			</div>
-
 		</div>
 
 		<!-- selected / copy bar -->
@@ -163,7 +179,6 @@
 					rowHeight={112}
 					gap={12}
 					minColWidth={110}
-					height="80vh"
 					overscan={6}
 					ariaLabel="{family.label} icons"
 				>
@@ -177,7 +192,7 @@
 							aria-label="Select {ic.name}"
 							title={ic.name}
 						>
-							<Icon icon={ic} size={size} trigger={trigger} />
+							<Icon icon={ic} {size} {trigger} />
 							<span class="text-xs text-center wfull text-secondary">{ic.name}</span>
 						</button>
 					{/snippet}

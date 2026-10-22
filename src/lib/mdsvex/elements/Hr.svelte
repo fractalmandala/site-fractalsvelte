@@ -1,1 +1,1 @@
-<hr class="bt my-lg" />
+<hr />

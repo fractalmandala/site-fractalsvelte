@@ -1,18 +1,12 @@
 <script lang="ts">
-	import {
-		DEFAULT_BEZIER,
-		EASING_PRESETS,
-		matchPreset,
-		type Bezier
-	} from './easings.js';
+	import { DEFAULT_BEZIER, EASING_PRESETS, matchPreset, type Bezier } from './easings.js';
 
 	interface Props {
 		value?: Bezier;
 		showPresets?: boolean;
 		onchange?: () => void;
 	}
-	let { value = $bindable<Bezier>(DEFAULT_BEZIER), showPresets = true, onchange }: Props =
-		$props();
+	let { value = $bindable<Bezier>(DEFAULT_BEZIER), showPresets = true, onchange }: Props = $props();
 
 	const xPx = (v: number) => 24 + v * 192;
 	const yPx = (v: number) => 20 + (1.5 - v) * 120;
@@ -114,7 +108,7 @@
 			/>
 		</svg>
 	</div>
-	<div class="grid-2 gap-sm">
+	<div class="grid-4 gap-sm">
 		<label class="box gap-sm text-sm text-secondary"
 			>X₁<input
 				class="bg-surface pad-sm text-sm"
@@ -162,10 +156,11 @@
 	</div>
 	{#if showPresets}
 		<div class="box gap-sm">
-			<span class="text-sm text-secondary">Easing preset</span>
 			<select
-				class="bg-surface pad-sm text-sm"
-				style="border-radius: var(--radius-sm); border: 1px solid var(--border)"
+				class="select"
+				data-variant="primary"
+				data-shape="modern"
+				data-size="md"
 				value={selectedPresetId}
 				onchange={(e) => {
 					const preset = EASING_PRESETS.find((p) => p.id === e.currentTarget.value);
