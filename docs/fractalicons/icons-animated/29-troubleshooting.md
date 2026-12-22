@@ -21,9 +21,9 @@ Most problems come from a few causes. Work through these in order.
 
 **Cause 2: the pointer never reaches the icon.** An element above it, or `pointer-events: none` on a parent, stops the hover. Open the browser's developer tools and check which element is under the pointer.
 
-**Cause 3: reduced motion is on.** The operating system has asked for less motion, so the package does not start the animation. See [Accessibility](/icons-animated/docs/27-accessibility).
+**Cause 3: reduced motion is on.** The operating system has asked for less motion, so the package does not start the animation. See [Accessibility](/fractalicons/animated/docs/27-accessibility).
 
-**Cause 4: the template has nothing to show on this icon.** `march` and `native-draw` do nothing on a fill-only icon. `draw` and `trace` show a wipe on one. See [Templates Catalog](/icons-animated/docs/16-templates-catalog). Check with `supports(id, svg)`.
+**Cause 4: the template has nothing to show on this icon.** `march` and `native-draw` do nothing on a fill-only icon. `draw` and `trace` show a wipe on one. See [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog). Check with `supports(id, svg)`.
 
 ## The animation runs but the icon looks wrong
 
@@ -41,7 +41,7 @@ Icons from the sets, and `icon` objects from `@fractaldesign/icons`, carry their
 
 - **Use the subpath.** `import { Gear } from '@fractaldesign/icons-animated'` will not work. The root has no icons. Use `/phosphor`, `/remix`, `/flowbite`, `/hero` or `/ion`.
 - **Check the name.** Names are case-sensitive: `Gear`, not `gear`.
-- **Check the set.** Not every icon is in every set. Search the set's `index.ts` or the [Icon Type](/icons-animated/docs/07-icon-type) list.
+- **Check the set.** Not every icon is in every set. Search the set's `index.ts` or the [Icon Type](/fractalicons/animated/docs/07-icon-type) list.
 
 ## `startAnimation` is not a function
 
@@ -52,7 +52,7 @@ Icons from the sets, and `icon` objects from `@fractaldesign/icons`, carry their
 <button onclick={() => gear.startAnimation()}>Play</button>
 ```
 
-If you need only an on/off switch, use `trigger="controlled"` with `active`. See [Imperative Control](/icons-animated/docs/17-imperative-control).
+If you need only an on/off switch, use `trigger="controlled"` with `active`. See [Imperative Control](/fractalicons/animated/docs/17-imperative-control).
 
 ## A loop does not stop
 
@@ -62,11 +62,11 @@ If you need only an on/off switch, use `trigger="controlled"` with `active`. See
 <Gear trigger="controlled" active={isLoading} loop />
 ```
 
-**Cause 2: the template repeats by itself.** `tada`, `wave`, `march` and `boil` repeat without `loop`. To stop them, use `trigger="controlled"`, or choose another template. See [Loop](/icons-animated/docs/12-loop).
+**Cause 2: the template repeats by itself.** `tada`, `wave`, `march` and `boil` repeat without `loop`. To stop them, use `trigger="controlled"`, or choose another template. See [Loop](/fractalicons/animated/docs/12-loop).
 
 ## `animation-delay` has no effect
 
-**Cause:** the package uses the Web Animations API, not CSS animations. CSS `animation-delay` does not change them. To start icons one after another, use `trigger="controlled"` and turn `active` on with a timer. See [Speed](/icons-animated/docs/09-speed#offsetting-several-icons).
+**Cause:** the package uses the Web Animations API, not CSS animations. CSS `animation-delay` does not change them. To start icons one after another, use `trigger="controlled"` and turn `active` on with a timer. See [Speed](/fractalicons/animated/docs/09-speed#offsetting-several-icons).
 
 ## Colour does not change
 
@@ -76,22 +76,22 @@ If you need only an on/off switch, use `trigger="controlled"` with `active`. See
 
 ## The bundle is bigger than expected
 
-Import from the set's subpath, not the root, and import only the icons you use. See [Tree Shaking](/icons-animated/docs/24-tree-shaking).
+Import from the set's subpath, not the root, and import only the icons you use. See [Tree Shaking](/fractalicons/animated/docs/24-tree-shaking).
 
 ## A type does not check
 
-**Cause:** a `variant` that the set does not have, or a prop that `AnimatedIcon` does not take, is a compile error. Check the spelling of the variant against the [Icon Type](/icons-animated/docs/07-icon-type) list. See [TypeScript](/icons-animated/docs/28-typescript).
+**Cause:** a `variant` that the set does not have, or a prop that `AnimatedIcon` does not take, is a compile error. Check the spelling of the variant against the [Icon Type](/fractalicons/animated/docs/07-icon-type) list. See [TypeScript](/fractalicons/animated/docs/28-typescript).
 
 ## Svelte 4 or 3
 
-The package needs Svelte 5. It uses `$props()`, `$state`, `$derived` and `$effect`, which do not exist in Svelte 4 or 3. See [Installation](/icons-animated/docs/02-installation).
+The package needs Svelte 5. It uses `$props()`, `$state`, `$derived` and `$effect`, which do not exist in Svelte 4 or 3. See [Installation](/fractalicons/animated/docs/02-installation).
 
 ## My change to a generated file disappeared
 
-**Cause:** `pnpm generate` rebuilds every file in `src/lib/<set>/`. Copy the icon into your own project and change the copy. See [Custom SVG Icons](/icons-animated/docs/21-guide-custom-svg).
+**Cause:** `pnpm generate` rebuilds every file in `src/lib/<set>/`. Copy the icon into your own project and change the copy. See [Custom SVG Icons](/fractalicons/animated/docs/21-guide-custom-svg).
 
 ## Where to get help
 
-- Read [How It Works](/icons-animated/docs/23-how-it-works) for the engine's model.
-- Check the [Templates Catalog](/icons-animated/docs/16-templates-catalog) for the template you want.
+- Read [How It Works](/fractalicons/animated/docs/23-how-it-works) for the engine's model.
+- Check the [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog) for the template you want.
 - File an issue at [fractalmandala/fractalicons](https://github.com/fractalmandala/fractalicons/issues), with a minimal example.

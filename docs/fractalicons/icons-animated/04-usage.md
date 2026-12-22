@@ -21,7 +21,7 @@ Import a named component from a set and use it directly:
 <ArrowRight template="draw" size={20} />
 ```
 
-Per-icon components accept the shared props below, plus `variant`. See [Icon Components](/icons-animated/docs/15-icon-components).
+Per-icon components accept the shared props below, plus `variant`. See [Icon Components](/fractalicons/animated/docs/15-icon-components).
 
 Use this for most UI: buttons, navigation, toolbars and list rows.
 
@@ -41,7 +41,7 @@ Pass the inner markup of an SVG as a string:
 />
 ```
 
-Use this for a shape that is not in any set. See [Custom SVG Icons](/icons-animated/docs/21-guide-custom-svg).
+Use this for a shape that is not in any set. See [Custom SVG Icons](/fractalicons/animated/docs/21-guide-custom-svg).
 
 ## Option C: `AnimatedIcon` with an icon from `@fractaldesign/icons`
 
@@ -64,9 +64,9 @@ Every option accepts these:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `template` | `string` | `'draw'` | One of the 22 template ids. See [Templates Catalog](/icons-animated/docs/16-templates-catalog). |
+| `template` | `string` | `'draw'` | One of the 22 template ids. See [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog). |
 | `size` | `number` | `24` | Width and height in pixels. |
-| `trigger` | `'hover' \| 'mount' \| 'controlled'` | `'hover'` | When the animation runs. See [Triggers](/icons-animated/docs/08-triggers). |
+| `trigger` | `'hover' \| 'mount' \| 'controlled'` | `'hover'` | When the animation runs. See [Triggers](/fractalicons/animated/docs/08-triggers). |
 | `active` | `boolean` | `false` | Drives the animation when `trigger="controlled"`. |
 | `loop` | `boolean` | `false` | Repeat the animation forever. |
 | `speed` | `number` | `1` | Speed multiplier: `2` is twice as fast. |
@@ -75,9 +75,9 @@ Every option accepts these:
 | `color` | `string` | inherited | Any CSS colour for the icon. |
 | `class` | `string` | `''` | Extra class on the wrapping `<div>`. |
 
-Per-icon components also accept `variant`. Its values depend on the set. See [Icon Type](/icons-animated/docs/07-icon-type).
+Per-icon components also accept `variant`. Its values depend on the set. See [Icon Type](/fractalicons/animated/docs/07-icon-type).
 
-`AnimatedIcon` also takes `svg`, `icon` and `viewBox`. See [AnimatedIcon](/icons-animated/docs/14-animated-icon).
+`AnimatedIcon` also takes `svg`, `icon` and `viewBox`. See [AnimatedIcon](/fractalicons/animated/docs/14-animated-icon).
 
 ## Mixing the options
 

@@ -127,4 +127,4 @@ To animate on press too, add a `pressed` state:
 </button>
 ```
 
-For a one-off animation on click, use a separate icon with a different template, such as `pop`, and turn it on for a moment. See [Parent-Controlled Animation](/icons-animated/docs/20-guide-controlled).
+For a one-off animation on click, use a separate icon with a different template, such as `pop`, and turn it on for a moment. See [Parent-Controlled Animation](/fractalicons/animated/docs/20-guide-controlled).

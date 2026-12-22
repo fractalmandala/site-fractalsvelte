@@ -13,7 +13,7 @@ Everything below comes from the package root, `@fractaldesign/icons-animated`. T
 import { AnimatedIcon } from '@fractaldesign/icons-animated';
 ```
 
-The shared engine. See [AnimatedIcon](/icons-animated/docs/14-animated-icon).
+The shared engine. See [AnimatedIcon](/fractalicons/animated/docs/14-animated-icon).
 
 ## Templates
 

@@ -1,34 +1,552 @@
 {
 	"fractalstyler": [
 		{
-			"slug": "configuration",
-			"title": "Configuration API",
-			"description": "Every Sass variable, runtime token, data-* axis and class family in the system."
+			"slug": "introduction",
+			"title": "Introduction to Fractalstyler",
+			"description": "A guide to the Fractalstyler system, its mental model, the rules of use, and how to keep the system lean.",
+			"source": "packages/fractalstyler/docs/introduction.md"
 		},
 		{
-			"slug": "tokens",
-			"title": "Token reference",
-			"description": "The type, space, radius, colour and motion tokens, and the classes each one emits."
+			"slug": "configurations",
+			"title": "Configurations",
+			"description": "Explains the global configuration tokens (layout dimensions, z-index, fonts, motion channels and the theme axes) and the base resets in configurations.css.",
+			"source": "packages/fractalstyler/docs/01-configurations.md"
 		},
 		{
-			"slug": "classes",
+			"slug": "springs",
+			"title": "Springs",
+			"description": "Explains the generated spring easing tokens in springs.css, and how to regenerate them.",
+			"source": "packages/fractalstyler/docs/01b-springs.md"
+		},
+		{
+			"slug": "gaps-pads-margins",
+			"title": "Gaps, Pads, Margins",
+			"description": "Explains the classes and tokens for setting gaps, padding, and margin. Complement documentation for the gaps-pads-margins css file.",
+			"source": "packages/fractalstyler/docs/02-gaps-pads-margins.md"
+		},
+		{
+			"slug": "shapes-sizes",
+			"title": "Shapes and Sizes",
+			"description": "Describes the tokens and classes to use for quick shaping and sizing of elements, via border-radius, heights, widths.",
+			"source": "packages/fractalstyler/docs/03-shapes-sizes.md"
+		},
+		{
+			"slug": "containers",
+			"title": "Containers",
+			"description": "Explains the flex/grid containers, alignment, positioning, scrolling, aspect-ratio frames and display utilities in containers.css.",
+			"source": "packages/fractalstyler/docs/04-containers.md"
+		},
+		{
+			"slug": "typography",
+			"title": "Typography",
+			"description": "Explains all the styling for text content, from primitive and semantic sizes, token options to layout-based styling for nav content, prose text, page title, etc.",
+			"source": "packages/fractalstyler/docs/05-typography.md"
+		},
+		{
+			"slug": "border-elevation-focus",
+			"title": "Borders, Elevation and Focus",
+			"description": "Explains the classes for setting borders around elements, box-shadow elevation, and focus-visible rings.",
+			"source": "packages/fractalstyler/docs/06-border-elevation-focus.md"
+		},
+		{
+			"slug": "layout-shell",
+			"title": "Layout Shell",
+			"description": "Explains the app shell classes - header, main, sidebars, footer and content widths - in layout-shell.css.",
+			"source": "packages/fractalstyler/docs/07-layout-shell.md"
+		},
+		{
+			"slug": "colors-themes",
+			"title": "Colors and Themes",
+			"description": "Explains how to set backgrounds, text colors, borders, light/dark themes etc.",
+			"source": "packages/fractalstyler/docs/08-colors-themes.md"
+		},
+		{
+			"slug": "motion-animation",
+			"title": "Motion and Animation",
+			"description": "Explains the easing, speed, spring and enter tokens, view-transition classes, and animation classes in motion-animation.css.",
+			"source": "packages/fractalstyler/docs/09-motion-animation.md"
+		},
+		{
+			"slug": "components",
+			"title": "Components",
+			"description": "Explains the styled element defaults (buttons, inputs, links) and component support classes (avatars, badges, tags, switches, checkboxes, groups) in components.css.",
+			"source": "packages/fractalstyler/docs/10-components.md"
+		},
+		{
+			"slug": "component-props",
+			"title": "Component Props",
+			"description": "Explains the component variant classes in component-props.css - button colors, message fills, control parts, tones, and control heights.",
+			"source": "packages/fractalstyler/docs/11-component-props.md"
+		},
+		{
+			"slug": "responsive",
+			"title": "Responsive",
+			"description": "Explains the breakpoint bands and the visibility classes in responsive.css.",
+			"source": "packages/fractalstyler/docs/12-responsive.md"
+		},
+		{
+			"slug": "custom",
+			"title": "Custom",
+			"description": "Explains the site-specific customizations in custom.css - logo motif, mascot with blink/bob/tilt and its WebGL variant.",
+			"source": "packages/fractalstyler/docs/13-custom.md"
+		},
+		{
+			"slug": "development",
+			"title": "Development",
+			"description": "The support files — the scripts, the CLI, the linter and the MCP server — and how to update and publish the package.",
+			"source": "packages/fractalstyler/docs/14-development.md"
+		},
+		{
+			"slug": "modular",
+			"title": "Modular",
+			"description": "The sveltemodular workspace chrome — the dockable, splittable, tabbed workspace the Fractalsvelte UI is built on.",
+			"source": "packages/fractalstyler/docs/15-modular.md"
+		},
+		{
+			"slug": "layout",
+			"title": "Layout",
+			"description": "The Svelte components that render the application shell — header, main, sidebars, footer — and the layout state that fills them.",
+			"source": "packages/fractalstyler/docs/16-layout.md"
+		},
+		{
+			"slug": "class-registry",
 			"title": "Class registry",
-			"description": "All 498 classes by layer, with the declarations they expand to."
-		},
-		{
-			"slug": "recipes",
-			"title": "Recipes",
-			"description": "Verified compositions for common patterns, rendered live on this page."
+			"description": "Every class in the registry, by stylesheet, with the declarations it expands to.",
+			"source": "packages/fractalstyler/registry.md"
 		},
 		{
 			"slug": "agent-skill",
 			"title": "Agent skill",
-			"description": "The rules a coding agent follows to compose with fractalstyler."
+			"description": "The rules a coding agent follows to compose with fractalstyler.",
+			"source": "packages/fractalstyler/skills/fractalstyler-master/SKILL.md"
+		}
+	],
+	"fractalsvelte-ui": [
+		{
+			"slug": "documentation",
+			"title": "How the docs are written",
+			"description": "The contract each component follows: api.md, demos.md and comments.md.",
+			"source": "packages/fractalsvelte-ui/DOCUMENTATION.md"
 		},
 		{
-			"slug": "vscode",
-			"title": "VS Code extension",
-			"description": "Class completions, hovers and an editor for the styles folder."
+			"slug": "pitfalls",
+			"title": "Pitfalls",
+			"description": "Known traps when composing fractalsvelte-ui components, and their fixes.",
+			"source": "packages/fractalsvelte-ui/PITFALLS.md"
+		}
+	],
+	"fractalsvelte-shadcn": [
+		{
+			"slug": "about",
+			"title": "About",
+			"description": "Powered by amazing open source projects.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/about.md"
+		},
+		{
+			"slug": "ai-elements-chain-of-thought",
+			"title": "Chain of Thought",
+			"description": "Displays a summary that expands into the steps an agent took.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/chain-of-thought.md"
+		},
+		{
+			"slug": "ai-elements-chat",
+			"title": "Chat",
+			"description": "The thread. Message Scroller keeps your place while the reply streams.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/chat.md"
+		},
+		{
+			"slug": "ai-elements-checkpoint",
+			"title": "Checkpoint",
+			"description": "Marks a point in the conversation you can return to.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/checkpoint.md"
+		},
+		{
+			"slug": "ai-elements-confirmation",
+			"title": "Confirmation",
+			"description": "Asks for approval before a tool runs.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/confirmation.md"
+		},
+		{
+			"slug": "ai-elements-context",
+			"title": "Context",
+			"description": "How much of the context window the conversation has used.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/context.md"
+		},
+		{
+			"slug": "ai-elements-file-tree",
+			"title": "File Tree",
+			"description": "The files the agent changed, as a folder tree.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/file-tree.md"
+		},
+		{
+			"slug": "ai-elements",
+			"title": "AI Elements",
+			"description": "Patterns for agentic interfaces, built from shadcn-svelte components.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/index.md"
+		},
+		{
+			"slug": "ai-elements-inline-citation",
+			"title": "Inline Citation",
+			"description": "A source in the sentence that opens on hover.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/inline-citation.md"
+		},
+		{
+			"slug": "ai-elements-message",
+			"title": "Message",
+			"description": "One turn. The person's message, and the agent's reply with its actions.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/message.md"
+		},
+		{
+			"slug": "ai-elements-model-selector",
+			"title": "Model Selector",
+			"description": "Two menus. One picks the model the agent runs, the other picks how hard it thinks.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/model-selector.md"
+		},
+		{
+			"slug": "ai-elements-plan",
+			"title": "Plan",
+			"description": "Displays the steps the agent plans to take, and how far it has got.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/plan.md"
+		},
+		{
+			"slug": "ai-elements-prompt-input",
+			"title": "Prompt Input",
+			"description": "A message field with attachments and a send button.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/prompt-input.md"
+		},
+		{
+			"slug": "ai-elements-queue",
+			"title": "Queue",
+			"description": "Displays the agent's todo list, split into what is left and what is done.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/queue.md"
+		},
+		{
+			"slug": "ai-elements-reasoning",
+			"title": "Reasoning",
+			"description": "Displays the agent's thinking as it streams.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/reasoning.md"
+		},
+		{
+			"slug": "ai-elements-sources",
+			"title": "Sources",
+			"description": "Displays the links the agent used for a reply.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/sources.md"
+		},
+		{
+			"slug": "ai-elements-stack-trace",
+			"title": "Stack Trace",
+			"description": "Displays a failed tool call and its stack frames.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/stack-trace.md"
+		},
+		{
+			"slug": "ai-elements-subagent",
+			"title": "Subagent",
+			"description": "Displays a subagent run, with its tool calls and result.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/subagent.md"
+		},
+		{
+			"slug": "ai-elements-suggestion",
+			"title": "Suggestion",
+			"description": "A short prompt you can send to the agent in one click.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/suggestion.md"
+		},
+		{
+			"slug": "ai-elements-task",
+			"title": "Task",
+			"description": "Displays the steps the agent takes, as it takes them.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/task.md"
+		},
+		{
+			"slug": "ai-elements-terminal",
+			"title": "Terminal",
+			"description": "Displays a command the agent runs, with its output as it streams.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/terminal.md"
+		},
+		{
+			"slug": "ai-elements-test-results",
+			"title": "Test Results",
+			"description": "Displays a test run by the agent, with its suites and failures.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/test-results.md"
+		},
+		{
+			"slug": "ai-elements-tool",
+			"title": "Tool",
+			"description": "Displays a tool call the agent makes, from input to output.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/ai-elements/tool.md"
+		},
+		{
+			"slug": "cli",
+			"title": "shadcn-svelte",
+			"description": "Use the shadcn-svelte CLI to add components to your project.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/cli.md"
+		},
+		{
+			"slug": "components-json",
+			"title": "components.json",
+			"description": "Configuration for your project.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/components-json.md"
+		},
+		{
+			"slug": "composing-layouts",
+			"title": "Composing Layouts",
+			"description": "Build pages, shells, settings views, modals, and dashboards with @fractaldesign/fractalsvelte-shadcn and Fractalstyler.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/composing-layouts.md"
+		},
+		{
+			"slug": "custom-components",
+			"title": "Custom Components",
+			"description": "How to build new Svelte 5 components or extend existing ones using @fractaldesign/fractalsvelte-shadcn conventions.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/custom-components.md"
+		},
+		{
+			"slug": "dark-mode-astro",
+			"title": "Dark mode: Astro",
+			"description": "Adding dark mode to your Astro site.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/dark-mode/astro.md"
+		},
+		{
+			"slug": "dark-mode",
+			"title": "Dark Mode",
+			"description": "Adding dark mode to your site.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/dark-mode/index.md"
+		},
+		{
+			"slug": "dark-mode-svelte",
+			"title": "Svelte",
+			"description": "Adding dark mode to your Svelte site.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/dark-mode/svelte.md"
+		},
+		{
+			"slug": "figma",
+			"title": "Figma",
+			"description": "Every component recreated in Figma. With customizable props, typography and icons.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/figma.md"
+		},
+		{
+			"slug": "forms-formisch",
+			"title": "Formisch",
+			"description": "Build forms in Svelte using Formisch and Valibot.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/forms/formisch.md"
+		},
+		{
+			"slug": "forms",
+			"title": "Formsnap",
+			"description": "Build forms in SvelteKit using Formsnap, Superforms, and Zod.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/forms/index.md"
+		},
+		{
+			"slug": "forms-tanstack-form",
+			"title": "TanStack Form",
+			"description": "Build forms in Svelte using TanStack Form and Zod.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/forms/tanstack-form.md"
+		},
+		{
+			"slug": "fractalstyler",
+			"title": "Fractalstyler",
+			"description": "Pure standard CSS architecture, cascade layers, layout grammar, and token bridge in @fractaldesign/fractalsvelte-shadcn.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/fractalstyler.md"
+		},
+		{
+			"slug": "index",
+			"title": "Introduction",
+			"description": "Re-usable Svelte 5 components built with Bits UI, pure CSS, and Fractalstyler — zero Tailwind.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/index.md"
+		},
+		{
+			"slug": "installation-astro",
+			"title": "Installation: Astro",
+			"description": "How to setup fractalsvelte-shadcn in an Astro project.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/installation/astro.md"
+		},
+		{
+			"slug": "installation",
+			"title": "Installation",
+			"description": "How to install dependencies and structure your app.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/installation/index.md"
+		},
+		{
+			"slug": "installation-manual",
+			"title": "Manual Installation",
+			"description": "How to setup fractalsvelte-shadcn manually.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/installation/manual.md"
+		},
+		{
+			"slug": "installation-sveltekit",
+			"title": "SvelteKit",
+			"description": "How to setup fractalsvelte-shadcn in a SvelteKit project.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/installation/sveltekit.md"
+		},
+		{
+			"slug": "installation-vite",
+			"title": "Vite",
+			"description": "How to setup fractalsvelte-shadcn in a Vite project.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/installation/vite.md"
+		},
+		{
+			"slug": "javascript",
+			"title": "JavaScript",
+			"description": "How to use shadcn-svelte with JavaScript.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/javascript.md"
+		},
+		{
+			"slug": "legacy",
+			"title": "Legacy Docs",
+			"description": "View the legacy docs for shadcn-svelte and Tailwind v3.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/legacy.md"
+		},
+		{
+			"slug": "mcp",
+			"title": "MCP Server",
+			"description": "Connect AI agents to @fractaldesign/fractalsvelte-shadcn components, unified props, Fractalstyler registry, and component scaffolding over stdio MCP.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/mcp.md"
+		},
+		{
+			"slug": "migration",
+			"title": "Migration",
+			"description": "Learn how to update your project to the latest version of shadcn-svelte.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/migration/index.md"
+		},
+		{
+			"slug": "migration-svelte-5",
+			"title": "Svelte 5",
+			"description": "How to migrate from Svelte 4 and Tailwind 3 to Svelte 5.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/migration/svelte-5.md"
+		},
+		{
+			"slug": "migration-tailwind-v4",
+			"title": "Tailwind v4",
+			"description": "How to use shadcn-svelte with Tailwind v4 and Svelte 5.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/migration/tailwind-v4.md"
+		},
+		{
+			"slug": "props",
+			"title": "Unified Props",
+			"description": "Using shared variant, size, shape, and iconOnly props across @fractaldesign/fractalsvelte-shadcn components.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/props.md"
+		},
+		{
+			"slug": "registry-examples",
+			"title": "Examples",
+			"description": "Examples of registry items: styles, components, css vars, etc.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/registry/examples.md"
+		},
+		{
+			"slug": "registry-faq",
+			"title": "FAQ",
+			"description": "Frequently asked questions about running a registry.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/registry/faq.md"
+		},
+		{
+			"slug": "registry-getting-started",
+			"title": "Getting Started",
+			"description": "Learn how to get setup and run your own component registry.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/registry/getting-started.md"
+		},
+		{
+			"slug": "registry",
+			"title": "Registry",
+			"description": "Run your own component registry.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/registry/index.md"
+		},
+		{
+			"slug": "registry-registry-item-json",
+			"title": "registry-item.json",
+			"description": "Specification for registry items.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/registry/registry-item-json.md"
+		},
+		{
+			"slug": "registry-registry-json",
+			"title": "registry.json",
+			"description": "Schema for running your own component registry.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/registry/registry-json.md"
+		},
+		{
+			"slug": "skills",
+			"title": "Skills",
+			"description": "Give your AI assistant deep knowledge of @fractaldesign/fractalsvelte-shadcn components, unified props, Fractalstyler, and MCP tools.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/skills.md"
+		},
+		{
+			"slug": "theming",
+			"title": "Theming",
+			"description": "Using CSS variables and theme tokens.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/theming.md"
+		},
+		{
+			"slug": "typeset",
+			"title": "Typeset",
+			"description": "A styling system for HTML and rendered markdown, from blog posts to streaming chat. One CSS file you own.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/typeset.md"
+		},
+		{
+			"slug": "utils-scroll-fade",
+			"title": "scroll-fade",
+			"description": "Utilities for adding a fade effect to the edges of a scroll container.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/utils/scroll-fade.md"
+		},
+		{
+			"slug": "utils-shimmer",
+			"title": "shimmer",
+			"description": "Utilities for adding a shimmer effect to text elements.",
+			"source": "packages/fractalsvelte-shadcn/docs/content/utils/shimmer.md"
+		}
+	],
+	"fractalicons": [
+		{
+			"slug": "getting-started",
+			"title": "Getting Started",
+			"description": "Install @fractaldesign/icons, import the Icon component, and render icons from any family, including the four Keyline cuts.",
+			"source": "packages/fractalicons/packages/icons/docs/01-getting-started.md"
+		},
+		{
+			"slug": "naming-aliases-props",
+			"title": "Naming, Aliases, Props",
+			"description": "Family prefixes, the dual prefix/full-name export scheme, and every <Icon /> prop.",
+			"source": "packages/fractalicons/packages/icons/docs/02-naming-aliases-props.md"
+		},
+		{
+			"slug": "styling-animation",
+			"title": "Styling and Animation",
+			"description": "Sizing, coloring, and controlling animated icon sets with the trigger prop.",
+			"source": "packages/fractalicons/packages/icons/docs/03-styling-animation.md"
+		},
+		{
+			"slug": "advanced-usage",
+			"title": "Advanced Usage",
+			"description": "Icon pickers, dynamic imports, tree-shaking, and adding new icon families.",
+			"source": "packages/fractalicons/packages/icons/docs/04-advanced-usage.md"
+		},
+		{
+			"slug": "licenses",
+			"title": "Licenses",
+			"description": "Upstream icon family licenses and attribution requirements.",
+			"source": "packages/fractalicons/packages/icons/docs/05-licenses.md"
+		},
+		{
+			"slug": "animated-map",
+			"title": "Animated map",
+			"description": "Which animation templates work on which icon families, as measured in Chrome.",
+			"source": "packages/fractalicons/ANIMATED-MAP.md"
+		}
+	],
+	"negentropy-ui": [
+		{
+			"slug": "getting-started",
+			"title": "Getting started",
+			"description": "Install negentropy-ui, import its three stylesheets and render a first component.",
+			"source": "packages/negentropy-ui/src/docs/guides/getting-started.md"
+		},
+		{
+			"slug": "patterns",
+			"title": "Usage patterns",
+			"description": "Parts, class merging, render props and the conventions every component shares.",
+			"source": "packages/negentropy-ui/src/docs/guides/patterns.md"
+		},
+		{
+			"slug": "theming",
+			"title": "Theming",
+			"description": "The semantic tokens behind every component, and how to change them.",
+			"source": "packages/negentropy-ui/src/docs/guides/theming.md"
 		}
 	]
 }

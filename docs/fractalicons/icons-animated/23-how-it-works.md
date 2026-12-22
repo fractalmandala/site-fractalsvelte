@@ -80,7 +80,7 @@ The component calls `run` from `startAnimation()`, keeps the returned animations
 
 Templates act on the shapes and the `<svg>` element, not on named parts of an icon. Distances are written for a 256-unit grid and scaled by the icon's own viewBox, so the same template works on Phosphor's 256 grid, on the 24 grid of Remix and Heroicons, and on Ionicons' 512 grid.
 
-Some templates need a stroke, and some need a fill. See [Animation Type](/icons-animated/docs/06-animation-type).
+Some templates need a stroke, and some need a fill. See [Animation Type](/fractalicons/animated/docs/06-animation-type).
 
 Where a template changes a shape's own `transform` or `opacity`, the shape is first wrapped in a `<g>`, and the group is animated. The shape's own attributes are left alone. `clearProps` removes the wrappers when the animation stops.
 
@@ -115,7 +115,7 @@ Add a record to `TEMPLATES`:
 }
 ```
 
-A template added in this way is available to every icon. This is for a change to the package itself. For your own motion, call `getTemplate(...).run()` on your SVG, or write a template in your app. See [Core Exports and Types](/icons-animated/docs/18-core-exports-and-types).
+A template added in this way is available to every icon. This is for a change to the package itself. For your own motion, call `getTemplate(...).run()` on your SVG, or write a template in your app. See [Core Exports and Types](/fractalicons/animated/docs/18-core-exports-and-types).
 
 ## Why `templates.svelte.ts`
 

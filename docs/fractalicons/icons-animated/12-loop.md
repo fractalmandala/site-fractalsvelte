@@ -48,7 +48,7 @@ If you want a repeating loader, use one of the templates in the first table.
 <Gear template="spin" trigger="controlled" active={isLoading} loop />
 ```
 
-The icon loops only while `isLoading` is `true`. When it becomes `false` the animation stops and the icon returns to rest. See [Parent-Controlled Animation](/icons-animated/docs/20-guide-controlled).
+The icon loops only while `isLoading` is `true`. When it becomes `false` the animation stops and the icon returns to rest. See [Parent-Controlled Animation](/fractalicons/animated/docs/20-guide-controlled).
 
 ## Stopping a loop
 

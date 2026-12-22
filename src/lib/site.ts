@@ -14,6 +14,8 @@ export type Project = {
 	gitlink: string | null;
 	npmlink: string | null;
 	description: string;
+	/** npm names the install snippet adds, for packages documented on this site */
+	install?: string[];
 	tags: string[];
 };
 
@@ -33,7 +35,7 @@ function pkg(input: string): Package {
 	return { name, slug, description, gitlink, npmlink };
 }
 
-export type Guide = { slug: string; title: string; description: string };
+export type Guide = { slug: string; title: string; description: string; source: string };
 
 /** Guides copied from each package's folder by scripts/copy-docs.mjs */
 export const guides = guideIndex as Record<string, Guide[] | undefined>;

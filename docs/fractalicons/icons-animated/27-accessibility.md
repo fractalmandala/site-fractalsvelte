@@ -62,7 +62,7 @@ A looping icon with no way to stop it is the most common cause of motion problem
 - Show a visible change when the loop ends, such as a different icon or a text change.
 - Keep looping icons small and away from large areas of the page.
 
-See [Autoplay and Looping](/icons-animated/docs/22-guide-autoplay-loop).
+See [Autoplay and Looping](/fractalicons/animated/docs/22-guide-autoplay-loop).
 
 ## Live regions
 

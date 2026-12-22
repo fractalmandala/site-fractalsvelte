@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Icon } from 'fractalicons';
-	import { luMoon, luSun } from 'fractalicons/lucide';
+	import { Icon } from '@fractaldesign/icons';
+	import { luMoon, luSun } from '@fractaldesign/icons/lucide';
 
 	const MODE_KEY = 'fractalsvelte:mode';
 	let mode = $state<'light' | 'dark'>('light');

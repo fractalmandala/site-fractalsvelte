@@ -1,11 +1,73 @@
 [
-	{
-    "name": "Components",
+  {
+    "name": "fractalstyler",
+    "slug": "fractalstyler",
+    "status": "published",
+    "gitlink": "https://github.com/fractalmandala/fractalstyler",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalstyler",
+    "description": "Closed-world CSS composition system: a registry of 673 classes over 483 design tokens, with app shells, themes, a linter and an MCP server. No Tailwind, no stylesheets to write.",
+    "install": [
+      "@fractaldesign/fractalstyler"
+    ],
+    "tags": [
+      "website"
+    ]
+  },
+  {
+    "name": "fractalsvelte-ui",
     "slug": "fractalsvelte-ui",
     "status": "published",
     "gitlink": "https://github.com/fractalmandala/fractalsvelte-ui",
     "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalsvelte-ui",
-    "description": "Token-driven Svelte 5 Runes component library for SvelteKit featuring 91+ accessible UI components, layouts, and motion primitives with scoped CSS and zero Tailwind dependencies.",
+    "description": "Zero-CSS, accessible Svelte 5 compound components built on Bits UI and styled only with fractalstyler classes. 50 component families, each on its own subpath.",
+    "install": [
+      "@fractaldesign/fractalsvelte-ui",
+      "@fractaldesign/fractalstyler"
+    ],
+    "tags": [
+      "website"
+    ]
+  },
+  {
+    "name": "fractalsvelte-shadcn",
+    "slug": "fractalsvelte-shadcn",
+    "status": "published",
+    "gitlink": "https://github.com/fractalmandala/fractalsvelte-shadcn",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalsvelte-shadcn",
+    "description": "The shadcn-svelte components rebuilt with zero Tailwind: Bits UI, plain CSS and bundled fractalstyler layers, with unified variant, size and shape props plus an agent skill and MCP server.",
+    "install": [
+      "@fractaldesign/fractalsvelte-shadcn"
+    ],
+    "tags": [
+      "website"
+    ]
+  },
+  {
+    "name": "fractalicons",
+    "slug": "fractalicons",
+    "status": "published",
+    "gitlink": "https://github.com/fractalmandala/fractalicons",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/icons",
+    "description": "35,000+ tree-shakeable Svelte 5 icons across 34 families behind short prefixes, plus over 4,000 animated icons with 22 Web Animations API templates.",
+    "install": [
+      "@fractaldesign/icons",
+      "@fractaldesign/icons-animated"
+    ],
+    "tags": [
+      "website"
+    ]
+  },
+  {
+    "name": "negentropy-ui",
+    "slug": "negentropy-ui",
+    "status": "published",
+    "gitlink": "https://github.com/fractalmandala/negentropy-ui",
+    "npmlink": "https://www.npmjs.com/package/@fractaldesign/negentropy-ui",
+    "description": "54 SvelteKit components across 9 categories on the ui-sdk behaviour layer, themed with fractalstyler. Keyboard, focus and ARIA come from the core; each component ships with its docs page.",
+    "install": [
+      "@fractaldesign/negentropy-ui",
+      "@fractaldesign/fractalstyler"
+    ],
     "tags": [
       "website"
     ]
@@ -17,9 +79,7 @@
     "gitlink": "https://github.com/fractalmandala/fractalicons",
     "npmlink": null,
     "description": "Tree-shakeable Svelte 5 icon library consolidating 35,000+ static, Web Animations API animated, and shape-morphing icons across 34 families with short-prefix imports.",
-    "tags": [
-      "website"
-    ]
+    "tags": []
   },
   {
     "name": "Animated Icons",
@@ -28,9 +88,7 @@
     "gitlink": "https://github.com/fractalmandala/fractalicons",
     "npmlink": null,
     "description": "Tree-shakeable Svelte 5 icon library consolidating 35,000+ static, Web Animations API animated, and shape-morphing icons across 34 families with short-prefix imports.",
-    "tags": [
-      "website"
-    ]
+    "tags": []
   },
   {
     "name": "Machines",
@@ -39,20 +97,7 @@
     "gitlink": "https://github.com/fractalmandala/machines-ui",
     "npmlink": "https://www.npmjs.com/package/@fractaldesign/machines-ui",
     "description": "Monospace ASCII and character-drawn Svelte 5 component library featuring terminal animations, data graphs, technical diagrams, and a node-and-edge workflow builder.",
-    "tags": [
-      "website"
-    ]
-  },
-  {
-    "name": "Styling",
-    "slug": "fractalstyler",
-    "status": "published",
-    "gitlink": "https://github.com/fractalmandala/fractalstyler",
-    "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalstyler",
-    "description": "Zero-stylesheet CSS and SASS composition styling system for Svelte and web apps where a strict semantic class registry and design tokens serve as the public API.",
-    "tags": [
-      "website"
-    ]
+    "tags": []
   },
   {
     "name": "Svutils",
@@ -109,24 +154,13 @@
     "tags": []
   },
   {
-    "name": "Negentropy UI",
-    "slug": "negentropy-ui",
-    "status": "current",
-    "gitlink": "https://github.com/fractalmandala/negentropy-ui",
-    "npmlink": "https://www.npmjs.com/package/@fractaldesign/negentropy",
-    "description": "Framework-agnostic deterministic UI compiler, 11-gate contract verification engine, and MCP-enabled prescriptive agent controller for zero-hallucination design systems across Svelte, React, and Vue.",
-    "tags": []
-  },
-  {
     "name": "Fractalpop",
     "slug": "pop",
     "status": "published",
     "gitlink": "https://github.com/fractalmandala/fractalpop",
     "npmlink": "https://www.npmjs.com/package/@fractaldesign/pop",
     "description": "Ultra-fast, zero-dependency, DOM-free syntax highlighting engine with first-class Svelte and indented Sass grammar support that outputs deterministic HTML strings on any runtime.",
-    "tags": [
-      "website"
-    ]
+    "tags": []
   },
   {
     "name": "Fractalpop Markdown",
@@ -207,9 +241,7 @@
     "gitlink": "https://github.com/fractalmandala/themepacks",
     "npmlink": "https://www.npmjs.com/package/@fractaldesign/themepacks",
     "description": "Standardized TypeScript theme registry and zero-dependency OKLCH/OKLab/sRGB color math engine with WCAG contrast utilities and multi-format theme compilers for Fractal Design systems.",
-    "tags": [
-      "website"
-    ]
+    "tags": []
   },
   {
     "name": "Trellis Svelte",

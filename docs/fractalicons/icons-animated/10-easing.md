@@ -55,7 +55,7 @@ Most of the others use `ease-in-out` or `ease-out`. `march` and `glitch` use `li
 
 ## Easing and loop
 
-With `loop`, the easing controls the join between one iteration and the next. `linear` repeats at a steady rate. An ease that starts and stops at each end pauses slightly at the join. See [Loop](/icons-animated/docs/12-loop).
+With `loop`, the easing controls the join between one iteration and the next. `linear` repeats at a steady rate. An ease that starts and stops at each end pauses slightly at the join. See [Loop](/fractalicons/animated/docs/12-loop).
 
 ## When to override
 

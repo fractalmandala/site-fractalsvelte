@@ -5,7 +5,7 @@ group: customization
 description: "The variants of each set (regular, light, fill, line, outline, solid, filled), what each one is drawn with, and the set defaults."
 ---
 
-Two things choose an icon: its **set** (which import path) and its **variant** (which cut of the design). The variant decides whether the icon is drawn with strokes or with fills, and that matters for the animation. See [Animation Type](/icons-animated/docs/06-animation-type).
+Two things choose an icon: its **set** (which import path) and its **variant** (which cut of the design). The variant decides whether the icon is drawn with strokes or with fills, and that matters for the animation. See [Animation Type](/fractalicons/animated/docs/06-animation-type).
 
 ## Sets and variants
 

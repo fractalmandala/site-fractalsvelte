@@ -1,20 +1,26 @@
 # fractalsvelte
 
-The showcase and documentation site for the fractaldesign packages: install
-instructions, quick starts and full docs for every package.
+name - fractalsvelte
+description - The showcase and documentation site for the Fractaldesign Svelte packages.
+type - site
+gitlink - https://github.com/fractalmandala/site-fractalsvelte
+url - https://fractalsvelte.dev
 
-| Project          | Packages                                                       |
-| ---------------- | -------------------------------------------------------------- |
-| fractalstyler    | `@fractaldesign/fractalstyler`                                 |
-| fractalsvelte-ui | `@fractaldesign/fractalsvelte-ui`                              |
-| machines-ui      | `@fractaldesign/machines-ui`                                   |
-| fractalpop       | `@fractaldesign/pop`, `pop-svelte`, `pop-mdsvex`, `pop-remark` |
+| Package system | npm packages | Published versions |
+| --- | --- | --- |
+| Fractalstyler | `@fractaldesign/fractalstyler` | 2.2.1 |
+| Fractalsvelte UI | `@fractaldesign/fractalsvelte-ui` | 3.0.0 |
+| Fractalsvelte Shadcn | `@fractaldesign/fractalsvelte-shadcn` | 0.0.2 |
+| Fractalicons | `@fractaldesign/icons`, `@fractaldesign/icons-animated` | 0.1.1, 0.2.0 |
+| Negentropy UI | `@fractaldesign/negentropy-ui` | 0.2.0 |
+
 
 ## Design: fractalstyler only
 
 Every page is composed from the [fractalstyler](https://www.npmjs.com/package/@fractaldesign/fractalstyler)
-class registry. There are no component `<style>` blocks, no inline styles and no
-other CSS framework.
+class registry. New pages have no component `<style>` blocks, no inline styles and no
+other CSS framework; a few older pages (the fractalstyler overview's scale showcase,
+the icon browsers, the mode toggle) still keep scoped `<style>` blocks.
 
 - `src/lib/styles/_00_tokens.sass` configures fractalstyler's tokens: fonts
   (Google Sans Flex; Google Sans Code for code only), the orange theme colour,
@@ -46,9 +52,9 @@ Production URL: `https://fractalsvelte.dev` (`SITE_URL` in `src/lib/seo.ts`).
   turns it into the title, description, canonical, Open Graph, X card and one
   JSON-LD `@graph` (WebSite + Organization + BreadcrumbList + the page's own
   SoftwareSourceCode / TechArticle / CollectionPage nodes).
-- Search copy for project and package pages is hand-written in `site.ts`
-  (`seo` fields); guides and components derive theirs, components lead with the
-  phrase people search ("A Svelte 5 split button component for SvelteKit…").
+- Package pages take their copy from `src/lib/data/projects.json`; guides and
+  components derive theirs from the docs indexes (`src/lib/guide-page.ts`,
+  `src/lib/component-page.ts`).
 - `src/lib/server/pages.ts` lists every page once. It feeds:
   - `/og/<path>.png` — a 1200×630 share image per page (`og/Card.svelte`,
     rendered by `@ethercorps/sveltekit-og` at build time);
@@ -60,30 +66,51 @@ Production URL: `https://fractalsvelte.dev` (`SITE_URL` in `src/lib/seo.ts`).
 Card text can't contain `&` or `<`: satori-html prints entities literally, so
 `pages.ts` swaps them out.
 
+## Routes
+
+| Package | Overview | Guides | Components / browsers |
+| --- | --- | --- | --- |
+| fractalstyler | `/fractalstyler` | `/fractalstyler/docs/*` (20) | `/fractalstyler/classes` (registry search) |
+| fractalsvelte-ui | `/fractalsvelte-ui` | `/fractalsvelte-ui/docs/*` (2) | `/fractalsvelte-ui/*` (50) |
+| fractalsvelte-shadcn | `/fractalsvelte-shadcn` | `/fractalsvelte-shadcn/docs/*` (59) | `/fractalsvelte-shadcn/*` (66) |
+| fractalicons | `/fractalicons` | `/fractalicons/docs/*` (6), `/fractalicons/animated/docs/*` | `/fractalicons/icons`, `/fractalicons/animated` |
+| negentropy-ui | `/negentropy-ui` | `/negentropy-ui/docs/*` (3) | `/negentropy-ui/*` (54) |
+
+`/icons/*` and `/icons-animated/*` answer 308 with the `/fractalicons/…` URL. Page
+routes live in `src/routes/(site)`, which holds the site chrome and styles;
+`src/routes/(demo)/fractalsvelte-shadcn/demo/*` renders each shadcn example alone,
+with only that package's stylesheet, for the iframes on its component pages (its
+CSS restyles every element, so it never loads in the site shell). negentropy-ui's
+palette is scoped to `[data-negentropy]`, the attribute on each of its demos.
+
 ## Docs content
 
-Everything under "Documentation" is copied from the packages themselves, then
-rendered by [mdsvex](https://mdsvex.pngwn.io) with code highlighted by
-`@fractaldesign/pop-mdsvex`. Every markdown element is mapped to fractalstyler
-classes in `src/lib/mdsvex/DocLayout.svelte`.
+Everything under a package is copied from that package's folder in the monorepo
+by `scripts/copy-docs.ts`; a missing source stops the run and names the path.
 
-| Source                                                 | Becomes                                |
-| ------------------------------------------------------ | -------------------------------------- |
-| Each package's README, from npm                        | The README section of its package page |
-| fractalstyler `docs/`, `skills/`, VS Code README       | Guides under `/fractalstyler/docs/*`   |
-| fractalstyler `data/recipes.json`                      | `/fractalstyler/docs/recipes`, live    |
-| fractalsvelte-ui `src/lib/documentation/manifest.json` | `/fractalsvelte-ui/components/*`       |
-| machines-ui `src/docs/data/components.json`            | `/machines-ui/components/*`            |
+| Source | Becomes |
+| --- | --- |
+| Each package's README, from npm | Its overview page (`src/content/readme`) |
+| fractalstyler `docs/*.md`, `registry.md`, `skills/fractalstyler-master/SKILL.md` | `src/content/docs/fractalstyler` |
+| fractalsvelte-ui `src/workbench`, `src/routes/components/*`, `src/lib/components/*/{api,comments}.md` | `src/lib/vendor/fractalsvelte-ui` (live pages) |
+| fractalsvelte-shadcn `docs/content/**` and its `ComponentPreview` examples | `src/content/docs`, `src/content/components`, `src/lib/vendor/fractalsvelte-shadcn/examples` |
+| fractalicons `packages/icons/docs`, `ANIMATED-MAP.md` | `src/content/docs/fractalicons` |
+| negentropy-ui `src/docs/{pages,guides,data}`, `src/demos`, `src/lib/theme.css` | `src/lib/vendor/negentropy-ui` (live pages, scoped theme) |
+| images those pages load | `static/vendor/<package>` |
+
+Indexes: `src/lib/generated/docs.json` (guides) and `src/lib/generated/components.json`
+(components, with their sources). Copied pages import the published packages, never
+the package folders. negentropy-ui's pages use the site's version of its docs kit,
+`src/lib/docs/negentropy-kit`.
 
 ```sh
 pnpm docs:sync   # both of the below
-pnpm docs:copy   # package folders (../../packages, or $FRACTAL_PACKAGES) → src/content/docs, src/lib/generated/components
+pnpm docs:copy   # package folders (../../packages, or $FRACTAL_PACKAGES) → src/content, src/lib/vendor, src/lib/generated
 pnpm docs:npm    # npm READMEs, versions and descriptions → src/content/readme, src/lib/generated/registry.json
+pnpm check:docs  # indexes match the files, sources exist, links resolve to routes
 ```
 
-Run it after changing a package's docs or publishing, then rebuild. Generated
-files are excluded from prettier so they stay verbatim. The project pages'
-summaries, features and quick starts are written by hand in `src/lib/site.ts`.
+Run it after changing a package's docs or publishing, then rebuild.
 
 ## Commands
 
@@ -92,7 +119,8 @@ pnpm dev             # dev server
 pnpm build           # prerenders every page, share image and icon (Vercel output)
 pnpm check           # svelte-check
 pnpm lint:cui        # workspace cui-lint over every .svelte file (it only reads files passed explicitly)
-pnpm check:classes   # after build: every class in the HTML resolves to the registry or _09_own
+pnpm check:classes   # after build: every class resolves to the registry, the site's styles, or (on a library's pages) that library
+pnpm check:docs      # docs indexes, sources and internal links
 pnpm check:seo       # after build: titles, descriptions, canonicals, share images, JSON-LD, one h1
 pnpm lint            # prettier
 ```

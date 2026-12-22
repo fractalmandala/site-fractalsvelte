@@ -1,6 +1,6 @@
 ---
 title: "@fractaldesign/pop"
-source: "@fractaldesign/pop@0.1.0 README, from npm"
+source: "@fractaldesign/pop@0.2.1 README, from npm"
 ---
 # fractalpop
 
@@ -207,9 +207,9 @@ canonicalizeLang('tsx') // 'typescript'
 
 ## Related Packages
 
-- [@fractaldesign/pop-svelte](/fractalpop/svelte) — Svelte 5 components and action
-- [@fractaldesign/pop-mdsvex](/fractalpop/mdsvex) — Highlighter hook for MDSveX in SvelteKit
-- [@fractaldesign/pop-remark](/fractalpop/remark) — Remark plugin for Markdown & MDX
+- [@fractaldesign/pop-svelte](https://www.npmjs.com/package/@fractaldesign/pop-svelte) — Svelte 5 components and action
+- [@fractaldesign/pop-mdsvex](https://www.npmjs.com/package/@fractaldesign/pop-mdsvex) — Highlighter hook for MDSveX in SvelteKit
+- [@fractaldesign/pop-remark](https://www.npmjs.com/package/@fractaldesign/pop-remark) — Remark plugin for Markdown & MDX
 
 ## Benchmarks
 
@@ -232,3 +232,10 @@ Loading and initialization are excluded. Each library highlights the same genera
 into HTML using an explicit language. Grammars and HTML output differ; this is not a measure
 of highlighting quality or browser rendering speed. Results vary by machine and workload.
 <!-- benchmark:end -->
+
+
+## Commands
+
+- Dev: TODO
+- Desktop: TODO
+- Build: TODO

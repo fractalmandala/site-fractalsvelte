@@ -10,7 +10,10 @@ const GH = 'https://github.com/fractalmandala';
 const PACKAGES: Record<string, string> = {
 	'@fractaldesign/fractalstyler': `${GH}/fractalstyler/blob/main/`,
 	'@fractaldesign/fractalsvelte-ui': `${GH}/fractalsvelte-ui/blob/main/`,
-	'@fractaldesign/machines-ui': `${GH}/machines-ui/blob/main/`,
+	'@fractaldesign/fractalsvelte-shadcn': `${GH}/fractalsvelte-shadcn/blob/main/packages/ui/`,
+	'@fractaldesign/icons': `${GH}/fractalicons/blob/main/packages/icons/`,
+	'@fractaldesign/icons-animated': `${GH}/fractalicons/blob/main/packages/icons-animated/`,
+	'@fractaldesign/negentropy-ui': `${GH}/negentropy-ui/blob/main/`,
 	'@fractaldesign/pop': `${GH}/fractalpop/blob/main/packages/core/`,
 	'@fractaldesign/pop-svelte': `${GH}/fractalpop/blob/main/packages/svelte/`,
 	'@fractaldesign/pop-mdsvex': `${GH}/fractalpop/blob/main/packages/mdsvex/`,

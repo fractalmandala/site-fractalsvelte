@@ -17,7 +17,7 @@ The gear starts turning when it renders and keeps turning until it is removed fr
 
 ## Choosing a template
 
-Some templates look right when they repeat, and some don't. See [Loop](/icons-animated/docs/12-loop). As a rule:
+Some templates look right when they repeat, and some don't. See [Loop](/fractalicons/animated/docs/12-loop). As a rule:
 
 | You want | Use |
 | --- | --- |
@@ -44,11 +44,11 @@ Half speed reads as calmer. For a louder, faster loader:
 <Gear template="spin" trigger="mount" loop speed={2.5} />
 ```
 
-See [Speed](/icons-animated/docs/09-speed).
+See [Speed](/fractalicons/animated/docs/09-speed).
 
 ## Several loading indicators
 
-Each icon starts on its own. To start several icons one after another, see [Speed](/icons-animated/docs/09-speed#offsetting-several-icons).
+Each icon starts on its own. To start several icons one after another, see [Speed](/fractalicons/animated/docs/09-speed#offsetting-several-icons).
 
 ## Stopping the loop
 
@@ -66,7 +66,7 @@ Each icon starts on its own. To start several icons one after another, see [Spee
 {#if !isLoading}Done{/if}
 ```
 
-When `isLoading` becomes `false`, the animation stops and the icon returns to rest. See [Parent-Controlled Animation](/icons-animated/docs/20-guide-controlled).
+When `isLoading` becomes `false`, the animation stops and the icon returns to rest. See [Parent-Controlled Animation](/fractalicons/animated/docs/20-guide-controlled).
 
 ## Accessibility
 

@@ -13,7 +13,7 @@ From install to a working animated icon takes four steps.
 pnpm add @fractaldesign/icons-animated
 ```
 
-(Or `npm install` or `yarn add`. See [Installation](/icons-animated/docs/02-installation).)
+(Or `npm install` or `yarn add`. See [Installation](/fractalicons/animated/docs/02-installation).)
 
 ## 2. Import an icon
 
@@ -46,7 +46,7 @@ Hover the gear and it turns once. Try a few more on the same icon:
 <Gear template="tada" />
 ```
 
-The full list is in the [Templates Catalog](/icons-animated/docs/16-templates-catalog).
+The full list is in the [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog).
 
 ## 4. Choose when it animates
 
@@ -57,4 +57,4 @@ By default an icon animates on hover. Use `trigger="mount"` to play once when th
 <Gear template="draw" trigger="controlled" active={isOpen} />
 ```
 
-See [Triggers](/icons-animated/docs/08-triggers) for the details.
+See [Triggers](/fractalicons/animated/docs/08-triggers) for the details.

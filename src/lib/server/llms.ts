@@ -2,7 +2,7 @@
 // markdown), so AI assistants and AI search can read and cite the docs.
 import { absolute } from '#lib/seo.js';
 import { guides, projects } from '#lib/site.js';
-import { docSets } from './docs/registry.js';
+import { componentsFor } from '#lib/packages.js';
 import { sitePages } from './pages';
 
 const raw = import.meta.glob<string>('/src/content/**/*.md', {
@@ -31,7 +31,7 @@ export function llmsIndex() {
 	return [
 		'# fractalsvelte',
 		'',
-		'> Open-source packages for Svelte 5 and SvelteKit: fractalsvelte-ui (a 124-component library), machines-ui (character-drawn graphs, terminals and diagrams), fractalstyler (a class-based CSS styling system) and fractalpop (syntax highlighting for Svelte, mdsvex and remark). All MIT, published under @fractaldesign on npm.',
+		'> Fractaldesign Svelte packages: fractalstyler (styling system), fractalsvelte-ui and fractalsvelte-shadcn (component libraries), fractalicons (static and animated icons), and negentropy-ui (Svelte UI components). Published under @fractaldesign on npm.',
 		'',
 		...[...sections].flatMap(([section, lines]) => [`## ${section}`, '', ...lines, '']),
 		'## Optional',
@@ -56,22 +56,21 @@ export function llmsFull() {
 			);
 		}
 	}
-	for (const set of docSets) {
-		out.push(`## ${set.title} component reference`, '');
-		for (const c of set.components) {
-			out.push(`### ${c.displayName}`, '', c.description, '');
-			if (c.importSnippet) out.push('```ts', c.importSnippet, '```', '');
-			for (const example of c.examples) out.push('```svelte', example, '```', '');
-			if (c.props.length) {
-				out.push('Props:', '');
-				for (const p of c.props) {
-					const values = p.values?.length ? ` (${p.values.join(' | ')})` : '';
-					const fallback = p.default ? `, default ${p.default}` : '';
-					const about = p.description ? ` — ${p.description}` : '';
-					out.push(`- \`${p.name}\`: \`${p.type}\`${values}${fallback}${about}`);
-				}
-				out.push('');
+	// Component references: the package's own markdown where the site has it.
+	const vendorRaw = import.meta.glob<string>('/src/lib/vendor/fractalsvelte-ui/docs/*/*.md', {
+		query: '?raw',
+		import: 'default',
+		eager: true
+	});
+	for (const slug of ['fractalsvelte-ui', 'fractalsvelte-shadcn', 'negentropy-ui']) {
+		out.push(`## ${slug} component reference`, '');
+		for (const c of componentsFor(slug)) {
+			out.push(`### ${c.title}`, '', c.description ?? '', `Docs: ${absolute(`/${slug}/${c.slug}`)}`, '');
+			if (slug === 'fractalsvelte-ui') {
+				const api = vendorRaw[`/src/lib/vendor/fractalsvelte-ui/docs/${c.slug}/api.md`] ?? '';
+				out.push(api.replace(/^# .*\n/, '').replace(/^## /gm, '#### ').trim(), '');
 			}
+			if (slug === 'fractalsvelte-shadcn') out.push(plain(`/src/content/components/${slug}/${c.slug}.md`), '');
 		}
 	}
 	return out.join('\n');

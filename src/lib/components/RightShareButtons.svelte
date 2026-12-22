@@ -4,17 +4,15 @@
 	import MDLogo from '#lib/icons/md-logo.svelte';
 	import CopyButton from '#lib/icons/copy.svelte';
 	import Agent from '#lib/icons/bot.svelte';
-	import { ToastStack, type ToastItem } from '@fractaldesign/fractalsvelte-ui';
-	
-	let toasts = $state<ToastItem[]>([]);
 
+	let status = $state('');
 	function notify(message: string) {
-		toasts = [...toasts, { id: crypto.randomUUID(), intent: 'success', message, duration: 4000 }];
+		status = message;
 	}
 
 	async function copyPage() {
 		const data = page.data as { title?: string; description?: string };
-		const source = await fetch(`/icons-animated/docs/${page.params.doc}.md`).then((r) => r.text());
+		const source = await fetch(`/fractalicons/animated/docs/${page.params.doc}.md`).then((r) => r.text());
 		const body = source.replace(/^---\n[\s\S]*?\n---\n/, '').trimStart();
 		await navigator.clipboard.writeText(`# ${data.title}\n\n${data.description}\n\n${body}`);
 		notify('Page copied as Markdown.');
@@ -29,12 +27,13 @@ Help me understand how to use it. Be ready to explain concepts, give examples, s
 
 </script>
 
+	{#if page.params.doc}
 		<div class="nav-section mt-lg bt pt-bs">
 			<a
 				class="btn row gap-xs ycenter text-secondary"
 				data-variant="ghost"
 				data-size="sm"
-				href="/icons-animated/docs/{page.params.doc}.md"
+				href="/fractalicons/animated/docs/{page.params.doc}.md"
 				target="_blank"
 				rel="noopener"
 			>
@@ -59,4 +58,6 @@ Help me understand how to use it. Be ready to explain concepts, give examples, s
 				<Agent />
 				Share with Agent
 			</button>
+			<p class="text-sm text-muted mt-sm" aria-live="polite">{status}</p>
 		</div>
+	{/if}

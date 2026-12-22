@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Icon } from 'fractalicons';
-	import { luMenu, luX } from 'fractalicons/lucide';
-	import { reGithubLine } from 'fractalicons/remix';
+	import { Icon } from '@fractaldesign/icons';
+	import { luMenu, luX } from '@fractaldesign/icons/lucide';
+	import { reGithubLine } from '@fractaldesign/icons/remix';
 	import Logo from './Logo.svelte';
 	import ModeToggle from '#lib/mode/ModeToggle.svelte';
 	import { mode } from '#lib/mode/mode.svelte.js';
@@ -28,22 +28,22 @@
 		<img class="logotype" src="/images/logotype-light.png" alt="logo"/>
 		{/if}
 	</a>
-	<nav class="header-nav row ycenter gap-bs hide-mobile" aria-label="Packages">
+	<nav class="header-nav row ycenter gap-bs" aria-label="Packages">
 		{#each projects as project (project.slug)}
 			<a
 				href="/{project.slug}"
-				class="{isActive(project.slug) ? 'text-theme' : 'text-primary link-plain'}"
+				class="md-only {isActive(project.slug) ? 'text-theme' : 'text-primary link-plain'}"
 				aria-current={isActive(project.slug) ? 'page' : undefined}
 			>
 				{project.name}
 			</a>
 		{/each}
-		<a href={GITHUB} target="_blank" rel="noreferrer" class="iconbox" aria-label="GitHub">
+		<a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
 			<Icon icon={reGithubLine} size={16} />
 		</a>
 		<ModeToggle />
-		<!-- iconbox sets display, so visibility lives on a wrapper -->
-		<span class="hide-desktop">
+		<!-- the menu button replaces the package links below the md band -->
+		<span class="md-hide">
 			<button
 				type="button"
 				data-variant="iconbox"
@@ -61,7 +61,7 @@
 <dialog
 	bind:this={menu}
 	onclick={closeOnBackdrop}
-	class="wfull bg-surface text-primary border radius-sm shadow-lg pad-lg"
+	class="wfull bg-surface text-primary border radius-sm shad-lg pad-lg"
 	aria-label="Site menu"
 >
 	<div class="box gap-md">
@@ -78,11 +78,11 @@
 				<Icon icon={luX} size={18} />
 			</button>
 		</div>
-		<nav class="box gap-xs" aria-label="Packages">
+		<nav class="box gap-sm" aria-label="Packages">
 			{#each projects as project (project.slug)}
 				<a
 					href="/{project.slug}"
-					class="nav-link box gap-xs {isActive(project.slug) ? 'bg-sunken' : ''}"
+					class="nav-link box gap-sm {isActive(project.slug) ? 'bg-panel' : ''}"
 					onclick={() => menu?.close()}
 				>
 					{project.name}

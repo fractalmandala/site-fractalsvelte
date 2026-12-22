@@ -12,9 +12,11 @@
 	});
 
 	const linkClass = (active: boolean, nested: boolean) =>
-		`row ycenter py-xs ${nested ? 'pl-lg' : 'pl-sm'} ${
-			active ? 'nav-link text-theme' : 'nav-link text-primary'
+		`row ycenter py-xs nav-link ${nested ? 'pl-lg' : 'pl-sm'} ${
+			active ? 'text-theme' : 'text-primary'
 		}`;
+
+	const normalizedPath = $derived(page.url.pathname.replace(/\/+$/, ''));
 </script>
 
 <nav bind:this={nav} class="box gap-lg" aria-label="{title} components">
@@ -24,8 +26,8 @@
 			<div class="box">
 				{#each group.links as link (link.slug)}
 					{@const href = `${base}/${link.slug}`}
-					{@const active = page.url.pathname === href}
-						<a {href} class="nav-link {linkClass(active, true)}" aria-current={active ? 'page' : undefined}>
+					{@const active = normalizedPath === href.replace(/\/+$/, '')}
+						<a {href} class={linkClass(active, true)} aria-current={active ? 'page' : undefined}>
 							<span class="truncate">{link.name}</span>
 						</a>
 				{/each}

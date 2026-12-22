@@ -31,6 +31,8 @@ const seen = { title: new Map<string, string>(), description: new Map<string, st
 
 for (const file of files) {
 	const route = '/' + file.replace(/\.html$/, '').replace(/^index$/, '');
+	// shadcn's live examples render alone inside an iframe and are noindex by design.
+	if (route.startsWith('/fractalsvelte-shadcn/demo/')) continue;
 	const html = fs.readFileSync(path.join(dir, file), 'utf8');
 	const fail = (msg: string) => problems.push(`${route}: ${msg}`);
 

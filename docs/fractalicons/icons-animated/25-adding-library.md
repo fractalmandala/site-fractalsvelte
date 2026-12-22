@@ -81,7 +81,7 @@ Open `scripts/transform.mjs` and add an entry to `SETS`:
 pnpm generate
 ```
 
-This writes `src/lib/myfamily/icons/*.svelte` and `src/lib/myfamily/index.ts`. See [Codegen Pipeline](/icons-animated/docs/26-codegen-pipeline).
+This writes `src/lib/myfamily/icons/*.svelte` and `src/lib/myfamily/index.ts`. See [Codegen Pipeline](/fractalicons/animated/docs/26-codegen-pipeline).
 
 Check the counts that the script prints. A count that is lower than the source folder usually means a name collided, or a file was not matched.
 
@@ -131,7 +131,7 @@ Don't edit `src/lib/support.ts` by hand. It is generated.
 
 ## Step 8: update the docs
 
-Add the set to the tables in the package README, [Installation](/icons-animated/docs/02-installation), [Icon Type](/icons-animated/docs/07-icon-type) and [Templates Catalog](/icons-animated/docs/16-templates-catalog), and to the licence table in [License](/icons-animated/docs/05-license).
+Add the set to the tables in the package README, [Installation](/fractalicons/animated/docs/02-installation), [Icon Type](/fractalicons/animated/docs/07-icon-type) and [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog), and to the licence table in [License](/fractalicons/animated/docs/05-license).
 
 ## Naming problems
 

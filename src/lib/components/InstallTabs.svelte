@@ -19,7 +19,7 @@
 	onMount(() => preferences.hydrate());
 </script>
 
-<figure class="box border radius-sm bg-sunken minw0 {className}">
+<figure class="box border radius-sm min0 {className}">
 	<figcaption class="row ycenter xbetween gap-sm pl-xs pr-xs py-xs bb">
 		<div class="row ycenter gap-xs" role="group" aria-label="Package manager">
 			{#each managers as manager (manager)}

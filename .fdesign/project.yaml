@@ -1,0 +1,9 @@
+# instance of /wiki/types/project.type.yaml. Hand-written fields only (D010, D011).
+# Lines marked 👾? are agent guesses for Amrit to confirm.
+name: fractalsvelte
+description: showcase and documentation site for the fractaldesign packages
+status: wip   # 👾? last commit 2026-10-22; workstamp says for when packages are properly published
+category: [svelte, web]
+stack: [svelte, sveltekit, typescript, vite]
+tool: [ide, browser]
+gitUrl: https://github.com/fractalmandala/site-fractalsvelte

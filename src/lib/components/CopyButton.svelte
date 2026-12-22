@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { Icon } from 'fractalicons';
-	import { luCheck, luCopy } from 'fractalicons/lucide';
+	import { onDestroy } from 'svelte';
+	import { Icon } from '@fractaldesign/icons';
+	import { luCheck, luCopy } from '@fractaldesign/icons/lucide';
 
 	let { text, label = 'Copy' }: { text: string; label?: string } = $props();
 
@@ -8,21 +9,26 @@
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	async function copy() {
-		await navigator.clipboard.writeText(text);
+		try {
+			await navigator.clipboard?.writeText(text);
+		} catch {
+			return;
+		}
 		copied = true;
 		clearTimeout(timer);
 		timer = setTimeout(() => (copied = false), 1600);
 	}
+
+	onDestroy(() => clearTimeout(timer));
 </script>
 
 <button
 	type="button"
-	data-variant="iconbox"
-	data-size="icon-bs"
-	class="px-xs text-secondary"
+	class="bare px-xs text-secondary"
 	aria-label={copied ? 'Copied' : label}
 	title={copied ? 'Copied' : label}
 	onclick={copy}
 >
 	<Icon icon={copied ? luCheck : luCopy} size={14} />
 </button>
+<span class="sr-only" role="status">{copied ? 'Copied to clipboard' : ''}</span>

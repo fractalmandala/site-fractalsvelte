@@ -2,7 +2,9 @@ allowBuilds:
   esbuild: true
   '@parcel/watcher': true
 minimumReleaseAgeExclude:
-  - '@fractaldesign/fractalsvelte-ui@0.8.0'
-  - '@fractaldesign/machines-ui@0.1.0'
-  - '@fractaldesign/icons-animated@0.1.0'
-  - '@fractaldesign/icons@0.1.0'
+  - '@fractaldesign/fractalsvelte-ui@3.0.0'
+  - '@fractaldesign/fractalstyler@2.2.1'
+  - '@fractaldesign/fractalsvelte-shadcn@0.0.2'
+  - '@fractaldesign/negentropy-ui@0.2.0'
+  - '@fractaldesign/icons-animated@0.2.0'
+  - '@fractaldesign/icons@0.1.1'

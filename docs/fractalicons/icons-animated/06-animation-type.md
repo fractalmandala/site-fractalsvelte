@@ -16,9 +16,9 @@ The `template` prop picks the animation. Each template works on the shapes insid
 | **Whole icon moves** | `spin`, `jelly`, `swing`, `tada`, `glitch` |
 | **Continuous** (repeats until stopped) | `wave`, `boil`, `march`, `tada` |
 
-`tada`, `wave`, `march` and `boil` repeat on their own. The other templates play once unless you set `loop`. See [Loop](/icons-animated/docs/12-loop).
+`tada`, `wave`, `march` and `boil` repeat on their own. The other templates play once unless you set `loop`. See [Loop](/fractalicons/animated/docs/12-loop).
 
-The [Templates Catalog](/icons-animated/docs/16-templates-catalog) lists every template with its timing, and the [Animated icons](/icons-animated) page on the Fractaldesign site shows each one running.
+The [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog) lists every template with its timing, and the [Animated icons](/fractalicons/animated) page on the Fractaldesign site shows each one running.
 
 ## Strokes and fills
 
@@ -29,10 +29,10 @@ Four templates animate a stroke: `draw`, `trace`, `march` and `native-draw`. The
 | Stroked (Phosphor `regular` and `light`, Flowbite and Heroicons `outline`, Ionicons `outline`) | `draw`, `trace`, `native-draw`, `march`, plus anything else | All 22 templates work. |
 | Filled (Phosphor `fill`, Flowbite and Heroicons `solid`, Ionicons `filled`, and Remix) | `pop`, `cascade`, `spin`, `jelly`, `tada`, `drop`, `stamp`, `wipe`, `rise` | `draw` and `trace` reveal the icon with a wipe. `march` and `native-draw` show nothing. |
 
-Remix icons, both `line` and `fill`, are drawn as filled shapes. So the line weight of a Remix icon does not respond to the stroke templates. See [Icon Type](/icons-animated/docs/07-icon-type).
+Remix icons, both `line` and `fill`, are drawn as filled shapes. So the line weight of a Remix icon does not respond to the stroke templates. See [Icon Type](/fractalicons/animated/docs/07-icon-type).
 
-To check at runtime whether a template will show anything on a given SVG element, call `supports(id, svg)`. See [Core Exports and Types](/icons-animated/docs/18-core-exports-and-types).
+To check at runtime whether a template will show anything on a given SVG element, call `supports(id, svg)`. See [Core Exports and Types](/fractalicons/animated/docs/18-core-exports-and-types).
 
 ## Combining several icons
 
-When several icons animate together, such as a toolbar, use a template that suits each icon and offset their timing yourself. Templates like `cascade` and `wave` stagger the shapes inside one icon, but they do not stagger separate icons. See [Speed](/icons-animated/docs/09-speed) for offsetting icons.
+When several icons animate together, such as a toolbar, use a template that suits each icon and offset their timing yourself. Templates like `cascade` and `wave` stagger the shapes inside one icon, but they do not stagger separate icons. See [Speed](/fractalicons/animated/docs/09-speed) for offsetting icons.

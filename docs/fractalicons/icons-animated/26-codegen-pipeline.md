@@ -118,7 +118,7 @@ Props are typed from `AnimatedIconProps`, and every other prop passes through to
 export { default as Heart } from './icons/Heart.svelte';
 ```
 
-This is the file the subpath points to. Bundlers keep only the lines that are imported. See [Tree Shaking](/icons-animated/docs/24-tree-shaking).
+This is the file the subpath points to. Bundlers keep only the lines that are imported. See [Tree Shaking](/fractalicons/animated/docs/24-tree-shaking).
 
 ## Name rules
 

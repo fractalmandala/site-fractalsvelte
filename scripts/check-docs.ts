@@ -1,210 +1,129 @@
-// Audits the site's component docs against each package's generated manifest.
-//
-// The point is the field coverage check: every key a manifest carries must be
-// either rendered somewhere in src/lib/docs/DocPage.svelte (or the adapter that
-// feeds it), or listed below in NOT_RENDERED with a reason. When a package's
-// extractor learns a new field, this fails until the site shows it — so the docs
-// here can never quietly become less complete than the library's own.
-//
-// Run with `pnpm check:docs`. Fails on: an unhandled field, a stale copied
-// manifest, a component with no demo, or a component missing its description.
+// Checks the docs indexes that scripts/copy-docs.ts writes against the files on
+// disk, and the site's own links against its routes. Fails on:
+//   - a guide in docs.json with no page in src/content/docs, or a page not in docs.json
+//   - an index entry whose package source no longer exists (re-run pnpm docs:copy)
+//   - a fractalsvelte-ui component folder with no export in that package, or the reverse
+//   - a copied page or example a route loads that isn't on disk
+//   - a site-absolute link in copied docs or pages, or a website project, with no route here
+// Run with `pnpm check:docs`.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
 const PACKAGES = process.env.FRACTAL_PACKAGES ?? path.resolve(ROOT, '../../packages');
-
-type Manifest = {
-	set: string;
-	kind: 'fractal' | 'machine';
-	src: string;
-	copy: string;
-};
-
-const MANIFESTS: Manifest[] = [
-	{
-		set: 'fractalsvelte-ui',
-		kind: 'fractal',
-		src: 'fractalsvelte-ui/src/lib/documentation/manifest.json',
-		copy: 'src/lib/generated/components/fractalsvelte-ui.json'
-	},
-	{
-		set: 'fstyled',
-		kind: 'fractal',
-		src: 'fractalsvelte-ui/src/lib/documentation/manifest.styler.json',
-		copy: 'src/lib/generated/components/fractalsvelte-ui-styler.json'
-	},
-	{
-		set: 'machines-ui',
-		kind: 'machine',
-		src: 'machines-ui/src/docs/data/components.json',
-		copy: 'src/lib/generated/components/machines-ui.json'
-	}
-];
-
-// Where each manifest field is rendered. A field absent here and absent from
-// NOT_RENDERED fails the check.
-const RENDERED: Record<
-	Manifest['kind'],
-	{ component: Record<string, string>; prop: Record<string, string> }
-> = {
-	fractal: {
-		component: {
-			name: 'Preview, Usage, Source heading',
-			category: 'group nav + Variants heading',
-			file: 'Source link (+ file in the source summary)',
-			description: 'page lede',
-			importSnippet: 'Import section',
-			usageSnippet: 'Library examples section',
-			extends: 'Props section note',
-			props: 'Props section',
-			snippets: 'Snippets & callbacks section',
-			types: 'Exported types section',
-			code: 'Source section'
-		},
-		prop: {
-			name: 'PropsTable name',
-			type: 'PropsTable type',
-			optional: 'PropsTable required chip',
-			default: 'PropsTable default',
-			bindable: 'PropsTable bindable chip',
-			description: 'PropsTable description'
-		}
-	},
-	machine: {
-		component: {
-			name: 'Preview, Usage',
-			displayName: 'all headings and links',
-			slug: 'route + links',
-			family: 'group nav',
-			file: 'Source link',
-			exported: 'adapter filter',
-			description: 'page lede',
-			examples: 'Library examples section',
-			props: 'Props section',
-			slots: 'Slots section',
-			moduleTypes: 'Exported types section',
-			uses: 'Related section',
-			classes: 'CSS classes section',
-			tokens: 'Theming tokens section',
-			motion: 'Behaviour section',
-			hasChildren: 'Behaviour section',
-			renames: 'Renamed props section',
-			hasPreview: 'Preview section'
-		},
-		prop: {
-			name: 'PropsTable name',
-			type: 'PropsTable type',
-			optional: 'PropsTable required chip',
-			description: 'PropsTable description',
-			default: 'PropsTable default',
-			refs: 'PropsTable see-also',
-			values: 'PropsTable values + Variants',
-			callback: 'Snippets section (callback kind)',
-			snippet: 'Snippets section',
-			only: 'PropsTable look-restriction',
-			alias: 'PropsTable alias chip'
-		}
-	}
-};
-
-// Fields that are deliberately not rendered, with the reason. Keep this empty unless
-// there is a written reason — that is the whole contract.
-const NOT_RENDERED: Record<
-	Manifest['kind'],
-	Record<'component' | 'prop', Record<string, string>>
-> = {
-	fractal: { component: {}, prop: {} },
-	machine: { component: {}, prop: {} }
-};
-
+const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 const errors: string[] = [];
-const warnings: string[] = [];
-const rel = (p: string) => path.relative(ROOT, p);
+const fromPackages = (source: string) => path.join(PACKAGES, source.replace(/^packages\//, ''));
 
-function readJson(file: string) {
-	return JSON.parse(fs.readFileSync(file, 'utf8'));
-}
-
-function checkFields(
-	set: string,
-	kind: Manifest['kind'],
-	components: Record<string, unknown>[],
-	label: string,
-	scope: 'component' | 'prop'
-) {
-	const seen = new Set<string>();
-	for (const c of components) for (const key of Object.keys(c)) seen.add(key);
-	for (const key of seen) {
-		if (RENDERED[kind][scope][key] || NOT_RENDERED[kind][scope][key]) continue;
-		errors.push(
-			`${set}: ${label} field “${key}” is neither rendered nor waived — add it to DocPage or list it in NOT_RENDERED`
-		);
+// 1. Guides: index ↔ pages ↔ sources.
+const guides: Record<string, { slug: string; source: string }[]> = readJson(
+	'src/lib/generated/docs.json'
+);
+const contentDir = path.join(ROOT, 'src/content/docs');
+const pages = new Set(
+	fs.existsSync(contentDir)
+		? fs
+				.readdirSync(contentDir, { recursive: true })
+				.filter((f) => String(f).endsWith('.md'))
+				.map(String)
+		: []
+);
+for (const [project, list] of Object.entries(guides)) {
+	for (const g of list) {
+		const page = `${project}/${g.slug}.md`;
+		if (!pages.delete(page))
+			errors.push(`docs.json lists ${page} but src/content/docs has no such page`);
+		if (!fs.existsSync(fromPackages(g.source))) errors.push(`${page}: source ${g.source} is gone`);
 	}
 }
+for (const page of pages)
+	errors.push(`src/content/docs/${page} is not in docs.json — run pnpm docs:copy`);
 
-for (const m of MANIFESTS) {
-	const copyPath = path.join(ROOT, m.copy);
-	if (!fs.existsSync(copyPath)) {
-		errors.push(`${m.set}: missing copied manifest ${m.copy} — run pnpm docs:copy`);
-		continue;
+// 2. Components: every source still exists.
+const components: Record<string, { slug: string; sources: string[] }[]> = readJson(
+	'src/lib/generated/components.json'
+);
+for (const [project, list] of Object.entries(components))
+	for (const c of list)
+		for (const source of c.sources)
+			if (!fs.existsSync(fromPackages(source)))
+				errors.push(`${project}/${c.slug}: source ${source} is gone`);
+
+// 3. fractalsvelte-ui: documented folders and package exports match.
+const fsuiExports = new Set(
+	Object.keys(
+		JSON.parse(fs.readFileSync(path.join(PACKAGES, 'fractalsvelte-ui/package.json'), 'utf8'))
+			.exports
+	)
+		.map((k) => k.replace(/^\.\/?/, ''))
+		.filter((k) => k && k !== 'tokens' && k !== 'package.json')
+);
+const fsuiDocs = new Set((components['fractalsvelte-ui'] ?? []).map((c) => c.slug));
+for (const slug of fsuiDocs)
+	if (!fsuiExports.has(slug)) errors.push(`fractalsvelte-ui/${slug}: documented but not exported`);
+for (const slug of fsuiExports)
+	if (!fsuiDocs.has(slug)) errors.push(`fractalsvelte-ui/${slug}: exported but has no docs`);
+
+// 4. Every copied page and example the routes load is on disk.
+for (const [project, list] of Object.entries(components))
+	for (const c of list as { slug: string; page?: string; demo?: string }[]) {
+		if (c.page && !fs.existsSync(path.join(ROOT, 'src/lib/vendor', c.page)))
+			errors.push(`${project}/${c.slug}: copied page src/lib/vendor/${c.page} is missing`);
+		if (
+			c.demo &&
+			!fs.existsSync(path.join(ROOT, `src/lib/vendor/${project}/examples/${c.demo}.svelte`))
+		)
+			errors.push(`${project}/${c.slug}: copied example ${c.demo} is missing`);
+		if (
+			project === 'fractalsvelte-shadcn' &&
+			!fs.existsSync(path.join(ROOT, `src/content/components/${project}/${c.slug}.md`))
+		)
+			errors.push(`${project}/${c.slug}: no page in src/content/components`);
 	}
-	const copy = readJson(copyPath);
-	const all: Record<string, unknown>[] = copy.components ?? copy;
-	// machines-ui's registry documents only exported components
-	const components = m.kind === 'machine' ? all.filter((c) => c.exported) : all;
 
-	// 1. Field coverage — the contract.
-	checkFields(m.set, m.kind, components, 'component', 'component');
-	checkFields(
-		m.set,
-		m.kind,
-		components.flatMap((c) => (c.props as Record<string, unknown>[]) ?? []),
-		'prop',
-		'prop'
-	);
-
-	// 2. Copied manifest is identical to the package's.
-	const srcPath = path.join(PACKAGES, m.src);
-	if (fs.existsSync(srcPath)) {
-		const same = fs.readFileSync(srcPath, 'utf8') === fs.readFileSync(copyPath, 'utf8');
-		if (!same) errors.push(`${m.set}: ${m.copy} is stale — run pnpm docs:copy`);
-	} else {
-		warnings.push(`${m.set}: package manifest ${m.src} not found; skipping freshness check`);
+// 5. Links into this site resolve to a route. Route groups don't appear in URLs;
+// [param] matches one segment and [...rest] any number.
+const routes = path.join(ROOT, 'src/routes');
+const patterns = fs
+	.readdirSync(routes, { recursive: true, encoding: 'utf8' })
+	.filter((f) => /(^|\/)\+(page\.svelte|server\.ts)$/.test(f))
+	// [x=matcher] routes ([icon=icon]: favicons) serve files, not pages a doc links to
+	.filter((f) => !/\[[^\]]*=[^\]]*\]/.test(f))
+	.map((f) => {
+		const segments = path
+			.dirname(f)
+			.split('/')
+			.filter((s) => s !== '.' && !/^\(.*\)$/.test(s));
+		const body = segments
+			.map((s) => (/^\[\.\.\./.test(s) ? '.*' : s.replace(/\[[^\]]+\]/g, '[^/]+')))
+			.join('/');
+		return new RegExp(`^/${body}$`.replace('/.*$', '(/.*)?$'));
+	});
+const hasRoute = (href: string) => {
+	const clean = href.replace(/[#?].*$/, '').replace(/(.)\/$/, '$1');
+	return patterns.some((p) => p.test(clean));
+};
+for (const dir of ['src/content', 'src/lib/vendor']) {
+	const root = path.join(ROOT, dir);
+	for (const file of fs
+		.readdirSync(root, { recursive: true, encoding: 'utf8' })
+		.filter((f) => /\.(md|svelte)$/.test(f))) {
+		const text = fs.readFileSync(path.join(root, file), 'utf8').replace(/^```[\s\S]*?^```/gm, '');
+		for (const [, href] of text.matchAll(/(?:\]\(|href=")(\/(?!\/)[^)"\s{]*)/g))
+			if (!/\.(png|jpe?g|svg|webp|gif)$/.test(href) && !hasRoute(href))
+				errors.push(`${dir}/${file}: link ${href} has no route`);
 	}
-
-	// 3. Every component has a description and a demo.
-	const demoDir = path.join(ROOT, 'src/lib', m.set, 'demos');
-	const demos = fs.existsSync(demoDir)
-		? new Set(fs.readdirSync(demoDir).map((f) => f.replace(/\.svelte$/, '')))
-		: new Set<string>();
-	const slugOf = (c: Record<string, unknown>) =>
-		(c.slug as string) ?? (c.name as string).replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase();
-	for (const c of components) {
-		const slug = slugOf(c);
-		if (!c.description) errors.push(`${m.set}/${slug}: no description in the manifest`);
-		if (!demos.has(slug))
-			errors.push(`${m.set}/${slug}: no demo at src/lib/${m.set}/demos/${slug}.svelte`);
-	}
-
-	// 4. Coverage report.
-	const props = components.flatMap((c) => (c.props as Record<string, unknown>[]) ?? []);
-	const documented = props.filter((p) => p.description).length;
-	const named = new Set(components.map(slugOf));
-	const orphans = [...demos].filter((d) => !named.has(d));
-	if (orphans.length)
-		warnings.push(
-			`${m.set}: ${orphans.length} demo(s) with no component: ${orphans.slice(0, 5).join(', ')}`
-		);
-	warnings.push(
-		`${m.set}: ${components.length} components, ${props.length} props (${Math.round((documented / props.length) * 100)}% described), ${demos.size} demos`
-	);
 }
+const projects: { slug: string; tags: string[] }[] = readJson('src/lib/data/projects.json');
+for (const p of projects.filter((p) => p.tags.includes('website')))
+	if (!hasRoute(`/${p.slug}`)) errors.push(`projects.json: website project ${p.slug} has no route`);
 
-for (const w of warnings) console.warn(`warn  ${w}`);
+const count = (o: Record<string, unknown[]>) => Object.values(o).reduce((n, l) => n + l.length, 0);
 if (errors.length) {
 	for (const e of errors) console.error(`error ${e}`);
 	console.error(`\ncheck-docs: ${errors.length} error(s)`);
 	process.exit(1);
 }
-console.log('\ncheck-docs: ok');
+console.log(
+	`check-docs: ok — ${count(guides)} guides, ${count(components)} components, links resolve`
+);

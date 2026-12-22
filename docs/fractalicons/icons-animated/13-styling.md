@@ -36,7 +36,7 @@ Icons draw with `currentColor`, so they take the text colour of their surroundin
 
 ## Classes
 
-Use `class` to size the icon, to add hover or focus states from the parent, or to target it in tests. See [Size](/icons-animated/docs/11-size) for sizing.
+Use `class` to size the icon, to add hover or focus states from the parent, or to target it in tests. See [Size](/fractalicons/animated/docs/11-size) for sizing.
 
 ```svelte
 <button class="btn">
@@ -89,4 +89,4 @@ Because the colour comes from `currentColor`, switching themes needs no icon cha
 
 ## Inline use
 
-To place an icon's artwork in a CSS `mask-image` or position it absolutely, use `AnimatedIcon` with an `svg` string instead of the wrapper. See [Custom SVG Icons](/icons-animated/docs/21-guide-custom-svg).
+To place an icon's artwork in a CSS `mask-image` or position it absolutely, use `AnimatedIcon` with an `svg` string instead of the wrapper. See [Custom SVG Icons](/fractalicons/animated/docs/21-guide-custom-svg).

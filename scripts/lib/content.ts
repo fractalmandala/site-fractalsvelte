@@ -9,18 +9,16 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const INTERNAL_LINKS: Record<string, string> = {
 	'https://www.npmjs.com/package/@fractaldesign/fractalstyler': '/fractalstyler',
 	'https://www.npmjs.com/package/@fractaldesign/fractalsvelte-ui': '/fractalsvelte-ui',
-	'https://www.npmjs.com/package/@fractaldesign/machines-ui': '/machines-ui',
-	'https://www.npmjs.com/package/@fractaldesign/pop': '/fractalpop',
-	'https://www.npmjs.com/package/fractalpop': '/fractalpop',
-	'https://www.npmjs.com/package/@fractaldesign/pop-svelte': '/fractalpop/svelte',
-	'https://www.npmjs.com/package/@fractaldesign/pop-mdsvex': '/fractalpop/mdsvex',
-	'https://www.npmjs.com/package/@fractaldesign/pop-remark': '/fractalpop/remark'
+	'https://www.npmjs.com/package/@fractaldesign/fractalsvelte-shadcn': '/fractalsvelte-shadcn',
+	'https://www.npmjs.com/package/@fractaldesign/icons': '/fractalicons',
+	'https://www.npmjs.com/package/@fractaldesign/icons-animated': '/fractalicons',
+	'https://www.npmjs.com/package/@fractaldesign/negentropy-ui': '/negentropy-ui',
 };
 
 const yaml = (value: unknown) => JSON.stringify(value);
 
 /** Applies `fn` to prose only — never inside fenced code or inline code spans. */
-function mapProse(markdown: string, fn: (text: string) => string) {
+export function mapProse(markdown: string, fn: (text: string) => string) {
 	const out: string[] = [];
 	let fence: string | null = null;
 	let prose: string[] = [];

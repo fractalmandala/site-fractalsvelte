@@ -17,7 +17,7 @@ The animation runs while the pointer is over the icon's own box. It starts on `m
 <Gear template="spin" trigger="hover" />
 ```
 
-The hover area is the icon's box, not the whole button or link around it. To animate when the surrounding button is hovered, see [Animate on Hover in Button](/icons-animated/docs/19-guide-hover-button).
+The hover area is the icon's box, not the whole button or link around it. To animate when the surrounding button is hovered, see [Animate on Hover in Button](/fractalicons/animated/docs/19-guide-hover-button).
 
 ## `mount`
 
@@ -27,7 +27,7 @@ The animation runs once, as soon as the icon is rendered.
 <Heart template="jelly" trigger="mount" size={48} />
 ```
 
-Combine it with `loop` for an animation that never stops. See [Autoplay and Looping](/icons-animated/docs/22-guide-autoplay-loop).
+Combine it with `loop` for an animation that never stops. See [Autoplay and Looping](/fractalicons/animated/docs/22-guide-autoplay-loop).
 
 ## `controlled`
 
@@ -46,7 +46,7 @@ The animation follows the `active` prop. When `active` becomes `true` the animat
 </button>
 ```
 
-Use this mode for toggles, accordions, drawers, status indicators and async states. Switching `trigger` away from `'controlled'` also stops a running animation, so it is safe to change the mode at runtime. See [Parent-Controlled Animation](/icons-animated/docs/20-guide-controlled).
+Use this mode for toggles, accordions, drawers, status indicators and async states. Switching `trigger` away from `'controlled'` also stops a running animation, so it is safe to change the mode at runtime. See [Parent-Controlled Animation](/fractalicons/animated/docs/20-guide-controlled).
 
 ## Quick comparison
 
@@ -58,7 +58,7 @@ Use this mode for toggles, accordions, drawers, status indicators and async stat
 
 ## Reduced motion
 
-With `trigger="mount"` or `"controlled"` the icon still obeys the system's reduced-motion setting. If the user has asked for less motion, the animation does not start and the icon stays in its resting state. See [Accessibility](/icons-animated/docs/27-accessibility).
+With `trigger="mount"` or `"controlled"` the icon still obeys the system's reduced-motion setting. If the user has asked for less motion, the animation does not start and the icon stays in its resting state. See [Accessibility](/fractalicons/animated/docs/27-accessibility).
 
 ## Combining with `loop`
 

@@ -62,7 +62,7 @@ export const website: JsonLd = {
 	url: SITE_URL,
 	name: SITE_NAME,
 	description:
-		'Svelte 5 and SvelteKit packages: a component library, character-drawn components, a styling system and a syntax highlighter.',
+		'Svelte 5 and SvelteKit packages: a styling system, two component libraries, icons and negentropy-ui.',
 	inLanguage: 'en',
 	publisher: { '@id': ORG_ID }
 };

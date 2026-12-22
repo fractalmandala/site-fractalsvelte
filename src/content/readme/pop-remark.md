@@ -1,6 +1,6 @@
 ---
 title: "@fractaldesign/pop-remark"
-source: "@fractaldesign/pop-remark@0.1.1 README, from npm"
+source: "@fractaldesign/pop-remark@0.2.1 README, from npm"
 ---
 # @fractaldesign/pop-remark
 
@@ -88,6 +88,13 @@ with `fp__token--<type>` tokens. Style it with the `--fp-*` variables, and add a
 
 ## Related Packages
 
-- [fractalpop](/fractalpop) — Core highlighter engine
-- [@fractaldesign/pop-svelte](/fractalpop/svelte) — Svelte 5 components and action
-- [@fractaldesign/pop-mdsvex](/fractalpop/mdsvex) — Highlighter hook for MDSveX in SvelteKit
+- [fractalpop](https://www.npmjs.com/package/fractalpop) — Core highlighter engine
+- [@fractaldesign/pop-svelte](https://www.npmjs.com/package/@fractaldesign/pop-svelte) — Svelte 5 components and action
+- [@fractaldesign/pop-mdsvex](https://www.npmjs.com/package/@fractaldesign/pop-mdsvex) — Highlighter hook for MDSveX in SvelteKit
+
+
+## Commands
+
+- Dev: TODO
+- Desktop: TODO
+- Build: TODO

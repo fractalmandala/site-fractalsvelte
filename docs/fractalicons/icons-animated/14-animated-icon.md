@@ -22,14 +22,14 @@ description: "The full prop table for the AnimatedIcon component, its exported m
 | `svg` | `string` | none | Inner SVG markup, with no `<svg>` wrapper. Ignored when `icon` is set. |
 | `icon` | `AnimatedIconData` | none | An icon from `@fractaldesign/icons`: `{ body, viewBox, name? }`. Takes precedence over `svg`, and its `viewBox` is used. |
 | `viewBox` | `string` | `'0 0 256 256'` | The coordinate space of `svg`. Ignored when `icon` is set. |
-| `template` | `string` | `'draw'` | A template id. See [Templates Catalog](/icons-animated/docs/16-templates-catalog). |
+| `template` | `string` | `'draw'` | A template id. See [Templates Catalog](/fractalicons/animated/docs/16-templates-catalog). |
 | `size` | `number` | `24` | Width and height in pixels. |
-| `trigger` | `'hover' \| 'mount' \| 'controlled'` | `'hover'` | See [Triggers](/icons-animated/docs/08-triggers). |
+| `trigger` | `'hover' \| 'mount' \| 'controlled'` | `'hover'` | See [Triggers](/fractalicons/animated/docs/08-triggers). |
 | `active` | `boolean` | `false` | With `trigger="controlled"`, animates while `true`. |
-| `loop` | `boolean` | `false` | Repeats the template forever. See [Loop](/icons-animated/docs/12-loop). |
-| `speed` | `number` | `1` | Speed multiplier. See [Speed](/icons-animated/docs/09-speed). |
-| `easing` | `string \| null` | `null` | Overrides the template's easing. See [Easing](/icons-animated/docs/10-easing). |
-| `label` | `string` | none | The accessible name. See [Accessibility](/icons-animated/docs/27-accessibility). |
+| `loop` | `boolean` | `false` | Repeats the template forever. See [Loop](/fractalicons/animated/docs/12-loop). |
+| `speed` | `number` | `1` | Speed multiplier. See [Speed](/fractalicons/animated/docs/09-speed). |
+| `easing` | `string \| null` | `null` | Overrides the template's easing. See [Easing](/fractalicons/animated/docs/10-easing). |
+| `label` | `string` | none | The accessible name. See [Accessibility](/fractalicons/animated/docs/27-accessibility). |
 | `color` | `string` | none | Sets the inline `color` style. |
 | `class` | `string` | `''` | Extra classes on the wrapper. |
 
@@ -61,7 +61,7 @@ Stops any running animation, then starts the current template. It reads the curr
 
 Cancels the running animations and clears the inline styles the template set. The icon returns to its resting state.
 
-The generated per-icon components, such as `Gear`, re-export these two methods too. See [Icon Components](/icons-animated/docs/15-icon-components).
+The generated per-icon components, such as `Gear`, re-export these two methods too. See [Icon Components](/fractalicons/animated/docs/15-icon-components).
 
 ## Rendered markup
 

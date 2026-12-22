@@ -1,6 +1,6 @@
 ---
 title: "@fractaldesign/pop-mdsvex"
-source: "@fractaldesign/pop-mdsvex@0.1.1 README, from npm"
+source: "@fractaldesign/pop-mdsvex@0.2.1 README, from npm"
 ---
 # @fractaldesign/pop-mdsvex
 
@@ -97,6 +97,13 @@ Parses `{1,3-5}` into a `Set` of 1-based line numbers.
 
 ## Related Packages
 
-- [fractalpop](/fractalpop) — Core highlighter engine
-- [@fractaldesign/pop-svelte](/fractalpop/svelte) — Svelte 5 components and action
-- [@fractaldesign/pop-remark](/fractalpop/remark) — Remark plugin for Markdown & MDX
+- [fractalpop](https://www.npmjs.com/package/fractalpop) — Core highlighter engine
+- [@fractaldesign/pop-svelte](https://www.npmjs.com/package/@fractaldesign/pop-svelte) — Svelte 5 components and action
+- [@fractaldesign/pop-remark](https://www.npmjs.com/package/@fractaldesign/pop-remark) — Remark plugin for Markdown & MDX
+
+
+## Commands
+
+- Dev: TODO
+- Desktop: TODO
+- Build: TODO

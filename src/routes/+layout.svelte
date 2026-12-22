@@ -1,13 +1,10 @@
 <script lang="ts">
-
-	import '#lib/styles/index.sass';
-	import { modeScript } from '#lib/mode/mode.svelte.js'
+	import { modeScript } from '#lib/mode/mode.svelte.js';
 	import Seo from '#lib/components/Seo.svelte';
-	import SiteFooter from '#lib/components/SiteFooter.svelte';
-	import SiteHeader from '#lib/components/SiteHeader.svelte';
 
+	// Site chrome and styles live in (site)/+layout.svelte; (demo) routes render
+	// a package's examples alone, with only that package's stylesheet.
 	let { children } = $props();
-
 </script>
 
 <svelte:head>
@@ -17,11 +14,4 @@
 
 <Seo />
 
-<div class="app-shell">
-<SiteHeader />
-<main class="app-main">
-	{@render children()}
-</main>
-<SiteFooter />
-</div>
-
+{@render children()}

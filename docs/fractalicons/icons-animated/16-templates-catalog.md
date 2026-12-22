@@ -7,7 +7,7 @@ description: "All 22 template ids with what each one does, how long it runs, whe
 
 The complete list of `template` ids. Each one is in `TEMPLATES` in the package root, and you pass its `id` to the `template` prop.
 
-For a live preview of each template, see the [Animated icons](/icons-animated) page on the Fractaldesign site.
+For a live preview of each template, see the [Animated icons](/fractalicons/animated) page on the Fractaldesign site.
 
 ## The list
 
@@ -83,4 +83,4 @@ The field is a hint. Nothing stops you from using a `'line'` template on a fill 
 <Gear {template} />
 ```
 
-`TEMPLATE_IDS` lists the ids in the package's order. `TEMPLATES` holds the full records, with `label` and `run`. See [Core Exports and Types](/icons-animated/docs/18-core-exports-and-types).
+`TEMPLATE_IDS` lists the ids in the package's order. `TEMPLATES` holds the full records, with `label` and `run`. See [Core Exports and Types](/fractalicons/animated/docs/18-core-exports-and-types).

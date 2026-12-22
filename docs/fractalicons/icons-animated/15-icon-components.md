@@ -40,7 +40,7 @@ This is `Heart.svelte` in the Phosphor set, shortened:
 <AnimatedIcon bind:this={engine} svg={VARIANTS[variant] ?? VARIANTS['regular']} viewBox="0 0 256 256" {...rest} />
 ```
 
-The files are generated. See [Codegen Pipeline](/icons-animated/docs/26-codegen-pipeline) for how.
+The files are generated. See [Codegen Pipeline](/fractalicons/animated/docs/26-codegen-pipeline) for how.
 
 ## Props
 
@@ -60,7 +60,7 @@ The files are generated. See [Codegen Pipeline](/icons-animated/docs/26-codegen-
 
 Any other prop, such as `style`, `onclick` or `data-*`, is passed through as well.
 
-Props are typed from `AnimatedIconProps`, so an unknown prop is a compile error. `variant` is a union of the set's variants. See [TypeScript](/icons-animated/docs/28-typescript).
+Props are typed from `AnimatedIconProps`, so an unknown prop is a compile error. `variant` is a union of the set's variants. See [TypeScript](/fractalicons/animated/docs/28-typescript).
 
 ## How `variant` selects the artwork
 
@@ -68,8 +68,8 @@ Props are typed from `AnimatedIconProps`, so an unknown prop is a compile error.
 
 ## Methods
 
-Each component re-exports the engine's `startAnimation()` and `stopAnimation()`. Bind to the component to call them. See [Imperative Control](/icons-animated/docs/17-imperative-control).
+Each component re-exports the engine's `startAnimation()` and `stopAnimation()`. Bind to the component to call them. See [Imperative Control](/fractalicons/animated/docs/17-imperative-control).
 
 ## Customising one icon
 
-Don't edit a generated file: the next `pnpm generate` overwrites it. To change one icon, copy its `.svelte` file into your own project and import the copy. See [Custom SVG Icons](/icons-animated/docs/21-guide-custom-svg).
+Don't edit a generated file: the next `pnpm generate` overwrites it. To change one icon, copy its `.svelte` file into your own project and import the copy. See [Custom SVG Icons](/fractalicons/animated/docs/21-guide-custom-svg).

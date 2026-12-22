@@ -46,7 +46,7 @@ import { Gear, Heart, ArrowRight } from '@fractaldesign/icons-animated/phosphor'
 import { Home } from '@fractaldesign/icons-animated/remix';
 ```
 
-> **Why subpaths?** Each set is independent. Importing from `/phosphor` never loads the other four sets. Within a set, your bundler keeps only the icons you import. See [Tree Shaking](/icons-animated/docs/24-tree-shaking).
+> **Why subpaths?** Each set is independent. Importing from `/phosphor` never loads the other four sets. Within a set, your bundler keeps only the icons you import. See [Tree Shaking](/fractalicons/animated/docs/24-tree-shaking).
 
 ## Verifying the install
 
@@ -60,4 +60,4 @@ Put this in any `.svelte` file and hover the icon:
 <Gear template="spin" />
 ```
 
-If the gear spins when you hover over it, the install works. If not, see [Troubleshooting](/icons-animated/docs/29-troubleshooting).
+If the gear spins when you hover over it, the install works. If not, see [Troubleshooting](/fractalicons/animated/docs/29-troubleshooting).

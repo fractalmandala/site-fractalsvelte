@@ -1,6 +1,7 @@
 // The icons-animated guides live as markdown in docs/fractalicons/icons-animated/.
-// mdsvex compiles them, and remark-headings gives each page its outline. The layout
+// mdsvex 1.x compiles them, and headingsPlugin gives each page its outline. The layout
 // (left rail) and the dynamic page both read this one module, so the list cannot drift.
+import type { PluginData } from 'mdsvex';
 import type { Component } from 'svelte';
 import type { TocEntry } from '#lib/content.js';
 
@@ -11,7 +12,7 @@ type DocMeta = {
 	description?: string;
 	toc?: TocEntry[];
 };
-type DocModule = { default: Component; metadata: DocMeta };
+type DocModule = { default: Component; metadata: DocMeta; plugin_data?: PluginData };
 
 const modules = import.meta.glob<DocModule>(['/docs/fractalicons/icons-animated/*.md', '!/docs/fractalicons/icons-animated/README.md'], { eager: true });
 const rawModules = import.meta.glob<string>(['/docs/fractalicons/icons-animated/*.md', '!/docs/fractalicons/icons-animated/README.md'], { query: '?raw', import: 'default', eager: true });
@@ -36,7 +37,7 @@ export const animatedDocs: AnimatedDoc[] = Object.entries(modules)
 		id: mod.metadata.id ?? 0,
 		group: mod.metadata.group ?? 'other',
 		component: mod.default,
-		toc: mod.metadata.toc ?? []
+		toc: mod.plugin_data?.headings?.toc ?? mod.metadata.toc ?? []
 	}))
 	.sort((a, b) => a.id - b.id || a.slug.localeCompare(b.slug));
 

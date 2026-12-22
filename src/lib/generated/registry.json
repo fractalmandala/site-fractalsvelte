@@ -1,44 +1,62 @@
 {
 	"@fractaldesign/fractalstyler": {
-		"version": "1.2.0",
-		"description": "A composition styling system, shipped as plain CSS and as editable SASS. The class registry is the public API: compose in markup, write no stylesheet.",
+		"version": "2.2.1",
+		"description": "A lean CSS composition, styling, and design system designed for minimal classes, maximal customizability.",
 		"license": "MIT",
-		"published": "2026-10-10T23:59:57.133Z"
+		"published": "2026-12-22T17:49:33.460Z"
 	},
 	"@fractaldesign/fractalsvelte-ui": {
-		"version": "0.7.0",
-		"description": "Massive, modern, token-driven Svelte 5 runes component library for SvelteKit. Zero Tailwind. Scoped, beautiful, performant.",
+		"version": "3.0.0",
+		"description": "Zero-CSS accessible Svelte 5 compound component library built on Bits UI and styled strictly with Fractalstyler.",
 		"license": "MIT",
-		"published": "2026-10-15T11:10:48.794Z"
+		"published": "2026-12-20T02:02:47.032Z"
 	},
-	"@fractaldesign/machines-ui": {
-		"version": "0.0.1",
-		"description": "Svelte 5 components drawn with characters: graphs, animated terminals, diagrams, and a node-and-edge workflow builder.",
+	"@fractaldesign/fractalsvelte-shadcn": {
+		"version": "0.0.2",
+		"description": "Zero-Tailwind Svelte 5 component library built on Bits UI, pure standard CSS, Fractalstyler layers, and unified variant/size/shape props.",
 		"license": "MIT",
-		"published": "2026-10-07T06:50:17.171Z"
+		"published": "2026-12-22T06:51:50.740Z"
+	},
+	"@fractaldesign/icons": {
+		"version": "0.1.1",
+		"description": "A tree-shakeable icon library for Svelte 5: 34 families, over 35,000 icons, short-prefix imports.",
+		"license": "MIT",
+		"published": "2026-12-22T17:50:17.847Z"
+	},
+	"@fractaldesign/icons-animated": {
+		"version": "0.2.0",
+		"description": "Animated icons for Svelte 5: over 4,000 icons from Phosphor, Remix, Flowbite, Heroicons and Ionicons, with 22 animation templates on the Web Animations API.",
+		"license": "MIT",
+		"published": "2026-10-20T03:59:11.136Z"
+	},
+	"@fractaldesign/negentropy-ui": {
+		"version": "0.2.0",
+		"description": "Negentropy UI — a SvelteKit component library generated via the Vercel ui-sdk.",
+		"license": "MIT",
+		"published": "2026-12-22T17:50:56.432Z"
 	},
 	"@fractaldesign/pop": {
-		"version": "0.1.0",
+		"version": "0.2.1",
 		"description": "Lightweight, Svelte-first syntax highlighting with first-class indented Sass. Returns HTML without a DOM.",
 		"license": "MIT",
-		"published": "2026-10-05T02:14:21.956Z"
+		"published": "2026-10-29T15:07:58.423Z"
 	},
 	"@fractaldesign/pop-svelte": {
-		"version": "0.1.1",
+		"version": "0.3.1",
 		"description": "Svelte / SvelteKit components and actions for fractalpop syntax highlighting",
 		"license": "MIT",
-		"published": "2026-10-05T02:31:36.221Z"
+		"published": "2026-10-29T20:32:06.937Z"
 	},
 	"@fractaldesign/pop-mdsvex": {
-		"version": "0.1.1",
+		"version": "0.2.1",
 		"description": "mdsvex highlighter for fractalpop — highlights code fences in .svx files",
 		"license": "MIT",
-		"published": "2026-10-05T02:31:59.333Z"
+		"published": "2026-10-29T15:06:11.592Z"
 	},
 	"@fractaldesign/pop-remark": {
-		"version": "0.1.1",
+		"version": "0.2.1",
 		"description": "remark plugin for fractalpop — highlights fenced code in .md and .mdx",
 		"license": "MIT",
-		"published": "2026-10-05T02:34:24.063Z"
+		"published": "2026-10-29T15:06:54.020Z"
 	}
 }

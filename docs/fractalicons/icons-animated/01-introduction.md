@@ -17,7 +17,7 @@ Each icon is its own file. `import { Heart } from '@fractaldesign/icons-animated
 
 ## 2. One subpath per set
 
-Each set has its own entry point, so importing from `/phosphor` never loads Remix, Flowbite, Heroicons or Ionicons. See [Installation](/icons-animated/docs/02-installation) for the full list.
+Each set has its own entry point, so importing from `/phosphor` never loads Remix, Flowbite, Heroicons or Ionicons. See [Installation](/fractalicons/animated/docs/02-installation) for the full list.
 
 ## 3. Built for Svelte 5
 

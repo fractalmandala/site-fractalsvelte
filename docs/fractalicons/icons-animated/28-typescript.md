@@ -27,7 +27,7 @@ import type {
   ```
 
 - **`AnimatedIconData`**: `{ body: string; viewBox: string; name?: string }`. Any icon from `@fractaldesign/icons` fits it.
-- **`IconTemplate`**: a template record. See [Core Exports and Types](/icons-animated/docs/18-core-exports-and-types).
+- **`IconTemplate`**: a template record. See [Core Exports and Types](/fractalicons/animated/docs/18-core-exports-and-types).
 - **`FamilySupport`**: one entry of the `SUPPORT` table.
 
 ## Per-icon component props

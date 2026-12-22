@@ -1,6 +1,6 @@
 ---
 title: "@fractaldesign/pop-svelte"
-source: "@fractaldesign/pop-svelte@0.1.1 README, from npm"
+source: "@fractaldesign/pop-svelte@0.3.1 README, from npm"
 ---
 # @fractaldesign/pop-svelte
 
@@ -12,7 +12,7 @@ flash.
 ## Install
 
 ```sh
-npm install @fractaldesign/pop-svelte fractalpop
+npm install @fractaldesign/pop-svelte pop
 ```
 
 `@fractaldesign/pop` is a runtime dependency; `svelte` 5 is a peer dependency.
@@ -202,6 +202,13 @@ use, if you need it directly.
 
 ## Related Packages
 
-- [fractalpop](/fractalpop) — Core highlighter engine
-- [@fractaldesign/pop-mdsvex](/fractalpop/mdsvex) — Highlighter hook for MDSveX in SvelteKit
-- [@fractaldesign/pop-remark](/fractalpop/remark) — Remark plugin for Markdown & MDX
+- [fractalpop](https://www.npmjs.com/package/fractalpop) — Core highlighter engine
+- [@fractaldesign/pop-mdsvex](https://www.npmjs.com/package/@fractaldesign/pop-mdsvex) — Highlighter hook for MDSveX in SvelteKit
+- [@fractaldesign/pop-remark](https://www.npmjs.com/package/@fractaldesign/pop-remark) — Remark plugin for Markdown & MDX
+
+
+## Commands
+
+- Dev: TODO
+- Desktop: TODO
+- Build: TODO

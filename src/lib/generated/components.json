@@ -1,0 +1,4448 @@
+{
+	"fractalsvelte-ui": [
+		{
+			"slug": "accordion",
+			"title": "Accordion",
+			"parts": [
+				"Accordion.Root",
+				"Accordion.Item",
+				"Accordion.Header",
+				"Accordion.Trigger",
+				"Accordion.Content"
+			],
+			"demos": [
+				{
+					"id": "single",
+					"description": "`type=\"single\"` accordion keeping one item expanded at a time."
+				},
+				{
+					"id": "multiple",
+					"description": "`type=\"multiple\"` accordion allowing several open sections and bulk Expand/Collapse All actions."
+				},
+				{
+					"id": "disabled",
+					"description": "accordion with one disabled item plus a toggle to disable the entire group."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/accordion.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/accordion/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/accordion/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/accordion/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/accordion/+page.svelte"
+			]
+		},
+		{
+			"slug": "alert",
+			"title": "Alert",
+			"parts": [
+				"Alert.Root",
+				"Alert.Title",
+				"Alert.Description"
+			],
+			"demos": [
+				{
+					"id": "tones",
+					"description": "Alerts across all five semantic tones."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/alert.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/alert/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/alert/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/alert/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/alert/+page.svelte"
+			]
+		},
+		{
+			"slug": "alert-dialog",
+			"title": "AlertDialog",
+			"parts": [
+				"AlertDialog.Root",
+				"AlertDialog.Trigger",
+				"AlertDialog.Portal",
+				"AlertDialog.Overlay",
+				"AlertDialog.Content",
+				"AlertDialog.Header",
+				"AlertDialog.Title",
+				"AlertDialog.Description",
+				"AlertDialog.Body",
+				"AlertDialog.Footer",
+				"AlertDialog.Action",
+				"AlertDialog.Cancel",
+				"createAlertDialogController"
+			],
+			"demos": [
+				{
+					"id": "destructive",
+					"description": "destructive confirmation workflow locking outside backdrop clicks and resolving explicit Cancel vs Action clicks."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, overlayed, paneled, and glass alert-dialog surfaces."
+				},
+				{
+					"id": "shapes-and-widths",
+					"description": "every container corner shape (`rect` to `curved`) and width rung (`width-xs` to `width-lg`)."
+				},
+				{
+					"id": "controller",
+					"description": "imperative `createAlertDialogController()` awaiting a confirmed or cancelled return value."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/alert-dialog.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/alert-dialog/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/alert-dialog/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/alert-dialog/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/alert-dialog/+page.svelte"
+			]
+		},
+		{
+			"slug": "aspect-ratio",
+			"title": "Aspect Ratio",
+			"parts": [
+				"AspectRatio.Root"
+			],
+			"demos": [
+				{
+					"id": "ratios",
+					"description": "frames maintaining `16 / 9`, `4 / 3`, `1 / 1`, and `3 / 4` proportions side by side."
+				},
+				{
+					"id": "shapes",
+					"description": "container corner shapes from `rect` to `curved`."
+				},
+				{
+					"id": "media-cover",
+					"description": "full-bleed `fit-cover` image cropped inside `16 / 9` and `1 / 1` frames."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/aspect-ratio.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/aspect-ratio/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/aspect-ratio/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/aspect-ratio/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/aspect-ratio/+page.svelte"
+			]
+		},
+		{
+			"slug": "avatar",
+			"title": "Avatar",
+			"parts": [
+				"Avatar.Root",
+				"Avatar.Image",
+				"Avatar.Fallback"
+			],
+			"demos": [
+				{
+					"id": "image-and-fallback",
+					"description": "loaded image, delayed image with fallback, and broken-source initials fallback."
+				},
+				{
+					"id": "sizes",
+					"description": "every height step from `h-xs` to `h-3xl`."
+				},
+				{
+					"id": "shapes",
+					"description": "every corner shape from `rect` to `round`."
+				},
+				{
+					"id": "tones",
+					"description": "fallback avatars across all 5 tones: neutral, info, success, warning, and danger."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/avatar.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/avatar/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/avatar/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/avatar/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/avatar/+page.svelte"
+			]
+		},
+		{
+			"slug": "badge",
+			"title": "Badge",
+			"parts": [
+				"Badge.Root"
+			],
+			"demos": [
+				{
+					"id": "variants",
+					"description": "All semantic badge variants."
+				},
+				{
+					"id": "tones",
+					"description": "Status tones across neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "shapes",
+					"description": "Control shapes from sharp `rect` to pill `round`."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/badge.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/badge/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/badge/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/badge/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/badge/+page.svelte"
+			]
+		},
+		{
+			"slug": "button",
+			"title": "Button",
+			"parts": [
+				"Button.Root",
+				"Button.Group"
+			],
+			"demos": [
+				{
+					"id": "variants",
+					"description": "all 11 variants side by side."
+				},
+				{
+					"id": "sizes",
+					"description": "every height step from `h-xs` to `h-3xl`."
+				},
+				{
+					"id": "shapes",
+					"description": "every corner shape."
+				},
+				{
+					"id": "tones",
+					"description": "all 5 tones: neutral, info, success, warning, danger."
+				},
+				{
+					"id": "disabled",
+					"description": "enabled and disabled buttons per variant."
+				},
+				{
+					"id": "anchor",
+					"description": "a button rendered as a link through `href`."
+				},
+				{
+					"id": "loading-lock",
+					"description": "a Promise-returning `onclick` locking the button until it settles."
+				},
+				{
+					"id": "groups",
+					"description": "`Button.Group` in horizontal and vertical orientation."
+				},
+				{
+					"id": "icon-buttons",
+					"description": "square `iconOnly` buttons across sizes and variants."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/button.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/button/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/button/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/button/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/button/+page.svelte"
+			]
+		},
+		{
+			"slug": "calendar",
+			"title": "Calendar",
+			"parts": [
+				"Calendar.Root",
+				"Calendar.Header",
+				"Calendar.Heading",
+				"Calendar.PrevButton",
+				"Calendar.NextButton",
+				"Calendar.MonthSelect",
+				"Calendar.YearSelect",
+				"Calendar.Grid",
+				"Calendar.GridHead",
+				"Calendar.HeadCell",
+				"Calendar.GridBody",
+				"Calendar.GridRow",
+				"Calendar.Cell",
+				"Calendar.Day"
+			],
+			"demos": [
+				{
+					"id": "single",
+					"description": "single date selection with next and previous month navigation and a live value readout."
+				},
+				{
+					"id": "multiple",
+					"description": "multiple date selection stored in a bound array."
+				},
+				{
+					"id": "month-year-select",
+					"description": "month and year dropdowns in the header replacing the plain heading."
+				},
+				{
+					"id": "multi-month-and-constraints",
+					"description": "two paged months with min and max bounds, disabled weekends and an unavailable day."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/calendar.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/calendar/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/calendar/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/calendar/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/calendar/+page.svelte"
+			]
+		},
+		{
+			"slug": "card",
+			"title": "Card",
+			"parts": [
+				"Card.Root",
+				"Card.Title",
+				"Card.Description",
+				"Card.Footer"
+			],
+			"demos": [
+				{
+					"id": "surfaces",
+					"description": "Elevated, outlined, and paneled card surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/card.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/card/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/card/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/card/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/card/+page.svelte"
+			]
+		},
+		{
+			"slug": "checkbox",
+			"title": "Checkbox",
+			"parts": [
+				"Checkbox.Root",
+				"Checkbox.Group",
+				"Checkbox.GroupLabel"
+			],
+			"demos": [
+				{
+					"id": "states",
+					"description": "unchecked, checked, indeterminate, and disabled checkboxes."
+				},
+				{
+					"id": "sizes",
+					"description": "`h-sm`, `h-md`, and `h-bs` box sizes side by side."
+				},
+				{
+					"id": "shapes",
+					"description": "all 5 corner shapes from `rect` to `round`."
+				},
+				{
+					"id": "group-orientations",
+					"description": "`Checkbox.Group` rendered vertically and horizontally with `Checkbox.GroupLabel` and a shared `string[]` value."
+				},
+				{
+					"id": "group-disabled",
+					"description": "group-level `disabled` locking every child checkbox at once."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/checkbox.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/checkbox/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/checkbox/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/checkbox/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/checkbox/+page.svelte"
+			]
+		},
+		{
+			"slug": "collapsible",
+			"title": "Collapsible",
+			"parts": [
+				"Collapsible.Root",
+				"Collapsible.Trigger",
+				"Collapsible.Content"
+			],
+			"demos": [
+				{
+					"id": "interactive",
+					"description": "controlled open/closed toggle with trigger button, checkbox, and live state badge."
+				},
+				{
+					"id": "disabled",
+					"description": "disabled closed and disabled open collapsibles side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/collapsible.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/collapsible/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/collapsible/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/collapsible/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/collapsible/+page.svelte"
+			]
+		},
+		{
+			"slug": "combobox",
+			"title": "Combobox",
+			"parts": [
+				"Combobox.Root",
+				"Combobox.Input",
+				"Combobox.Trigger",
+				"Combobox.Portal",
+				"Combobox.Content",
+				"Combobox.Viewport",
+				"Combobox.Group",
+				"Combobox.GroupHeading",
+				"Combobox.Item",
+				"Combobox.ScrollUpButton",
+				"Combobox.ScrollDownButton",
+				"Combobox.Arrow"
+			],
+			"demos": [
+				{
+					"id": "searchable-single",
+					"description": "live text-filtered single-option autocomplete combobox."
+				},
+				{
+					"id": "multiple",
+					"description": "multi-selection searchable combobox accumulating active values in an array."
+				},
+				{
+					"id": "groups",
+					"description": "categorized search results grouped under headings with `Combobox.Arrow`."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/combobox.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/combobox/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/combobox/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/combobox/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/combobox/+page.svelte"
+			]
+		},
+		{
+			"slug": "command",
+			"title": "Command",
+			"parts": [
+				"Command.Root",
+				"Command.Input",
+				"Command.List",
+				"Command.Viewport",
+				"Command.Empty",
+				"Command.Group",
+				"Command.GroupHeading",
+				"Command.GroupItems",
+				"Command.Item",
+				"Command.LinkItem",
+				"Command.Separator",
+				"Command.Loading"
+			],
+			"demos": [
+				{
+					"id": "palette",
+					"description": "searchable inline command menu with categorized groups and selection readout."
+				},
+				{
+					"id": "dialog-palette",
+					"description": "command palette embedded inside a modal `Dialog.Root`."
+				},
+				{
+					"id": "groups-and-empty",
+					"description": "live fuzzy filtering hiding empty groups cleanly while showing `Command.Empty`."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, outlined, vacant, paneled, and glass command container surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/command.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/command/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/command/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/command/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/command/+page.svelte"
+			]
+		},
+		{
+			"slug": "context-menu",
+			"title": "ContextMenu",
+			"parts": [
+				"ContextMenu.Root",
+				"ContextMenu.Trigger",
+				"ContextMenu.Portal",
+				"ContextMenu.Content",
+				"ContextMenu.Group",
+				"ContextMenu.GroupHeading",
+				"ContextMenu.Item",
+				"ContextMenu.CheckboxGroup",
+				"ContextMenu.CheckboxItem",
+				"ContextMenu.RadioGroup",
+				"ContextMenu.RadioItem",
+				"ContextMenu.Separator",
+				"ContextMenu.Sub",
+				"ContextMenu.SubTrigger",
+				"ContextMenu.SubContent",
+				"ContextMenu.Arrow"
+			],
+			"demos": [
+				{
+					"id": "canvas-actions",
+					"description": "right-click canvas zone opening contextual clipboard and file actions."
+				},
+				{
+					"id": "checkbox-and-radio",
+					"description": "stateful checkbox toggles and radio selection inside a right-click menu."
+				},
+				{
+					"id": "submenus",
+					"description": "cascading submenu opened from a right-click canvas target."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, overlayed, paneled, and glass context menu surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/context-menu.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/context-menu/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/context-menu/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/context-menu/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/context-menu/+page.svelte"
+			]
+		},
+		{
+			"slug": "date-field",
+			"title": "DateField",
+			"parts": [
+				"DateField.Root",
+				"DateField.Label",
+				"DateField.Input",
+				"DateField.Segment"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "month, day and year segments with a label and live value readout."
+				},
+				{
+					"id": "granularity-and-locale",
+					"description": "minute granularity, 24 hour clock and a non-English locale."
+				},
+				{
+					"id": "validation-bounds",
+					"description": "min and max dates that mark an out of range value invalid."
+				},
+				{
+					"id": "sizes-and-states",
+					"description": "height steps plus disabled and readonly states."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/date-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/date-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/date-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "date-picker",
+			"title": "DatePicker",
+			"parts": [
+				"DatePicker.Root",
+				"DatePicker.Label",
+				"DatePicker.Input",
+				"DatePicker.Segment",
+				"DatePicker.Trigger",
+				"DatePicker.Portal",
+				"DatePicker.Content",
+				"DatePicker.Arrow",
+				"DatePicker.Close",
+				"DatePicker.Calendar",
+				"DatePicker.Header",
+				"DatePicker.Heading",
+				"DatePicker.PrevButton",
+				"DatePicker.NextButton",
+				"DatePicker.MonthSelect",
+				"DatePicker.YearSelect",
+				"DatePicker.Grid",
+				"DatePicker.GridHead",
+				"DatePicker.HeadCell",
+				"DatePicker.GridBody",
+				"DatePicker.GridRow",
+				"DatePicker.Cell",
+				"DatePicker.Day"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "segment input with a calendar trigger that opens a popover and closes on pick."
+				},
+				{
+					"id": "month-year-navigation",
+					"description": "month and year dropdowns inside the popover calendar."
+				},
+				{
+					"id": "constraints-and-unavailable",
+					"description": "min and max bounds, disabled weekends and an unavailable day."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, paneled and glass popover surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/date-picker.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/date-picker/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-picker/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-picker/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/date-picker/+page.svelte"
+			]
+		},
+		{
+			"slug": "date-range-field",
+			"title": "DateRangeField",
+			"parts": [
+				"DateRangeField.Root",
+				"DateRangeField.Label",
+				"DateRangeField.Input",
+				"DateRangeField.Segment"
+			],
+			"demos": [
+				{
+					"id": "basic-range",
+					"description": "start and end segment inputs with a live range readout."
+				},
+				{
+					"id": "validation-bounds",
+					"description": "min and max dates that mark an out of range value invalid."
+				},
+				{
+					"id": "disabled-and-readonly",
+					"description": "disabled and readonly range fields."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/date-range-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/date-range-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-range-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-range-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/date-range-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "date-range-picker",
+			"title": "DateRangePicker",
+			"parts": [
+				"DateRangePicker.Root",
+				"DateRangePicker.Label",
+				"DateRangePicker.Input",
+				"DateRangePicker.Segment",
+				"DateRangePicker.Trigger",
+				"DateRangePicker.Portal",
+				"DateRangePicker.Content",
+				"DateRangePicker.Arrow",
+				"DateRangePicker.Close",
+				"DateRangePicker.Calendar",
+				"DateRangePicker.Header",
+				"DateRangePicker.Heading",
+				"DateRangePicker.PrevButton",
+				"DateRangePicker.NextButton",
+				"DateRangePicker.MonthSelect",
+				"DateRangePicker.YearSelect",
+				"DateRangePicker.Grid",
+				"DateRangePicker.GridHead",
+				"DateRangePicker.HeadCell",
+				"DateRangePicker.GridBody",
+				"DateRangePicker.GridRow",
+				"DateRangePicker.Cell",
+				"DateRangePicker.Day"
+			],
+			"demos": [
+				{
+					"id": "basic-range",
+					"description": "start and end segment inputs with a trigger that opens a range calendar."
+				},
+				{
+					"id": "two-month-booking",
+					"description": "two paged months with disabled past dates for booking flows."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, paneled and glass popover surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/date-range-picker.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/date-range-picker/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-range-picker/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/date-range-picker/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/date-range-picker/+page.svelte"
+			]
+		},
+		{
+			"slug": "dialog",
+			"title": "Dialog",
+			"parts": [
+				"Dialog.Root",
+				"Dialog.Trigger",
+				"Dialog.Portal",
+				"Dialog.Overlay",
+				"Dialog.Content",
+				"Dialog.Header",
+				"Dialog.Title",
+				"Dialog.Description",
+				"Dialog.Body",
+				"Dialog.Footer",
+				"Dialog.Close",
+				"createDialogController"
+			],
+			"demos": [
+				{
+					"id": "surfaces",
+					"description": "elevated, overlayed, paneled, and glass modal surfaces."
+				},
+				{
+					"id": "shapes-and-widths",
+					"description": "every container corner shape (`rect` to `curved`) and width rung (`width-xs` to `width-lg`, including `width-bs`)."
+				},
+				{
+					"id": "dismissal-guard",
+					"description": "unsaved-changes guard blocking Escape and backdrop clicks via `dismissible={false}` and `onDismissAttempt`."
+				},
+				{
+					"id": "nested",
+					"description": "confirmation dialog opened on top of an existing parent dialog."
+				},
+				{
+					"id": "controller",
+					"description": "imperative `createDialogController()` opening, passing payload, and returning a typed outcome."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/dialog.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/dialog/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/dialog/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/dialog/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/dialog/+page.svelte"
+			]
+		},
+		{
+			"slug": "dropdown-menu",
+			"title": "DropdownMenu",
+			"parts": [
+				"DropdownMenu.Root",
+				"DropdownMenu.Trigger",
+				"DropdownMenu.Portal",
+				"DropdownMenu.Content",
+				"DropdownMenu.Group",
+				"DropdownMenu.GroupHeading",
+				"DropdownMenu.Item",
+				"DropdownMenu.CheckboxGroup",
+				"DropdownMenu.CheckboxItem",
+				"DropdownMenu.RadioGroup",
+				"DropdownMenu.RadioItem",
+				"DropdownMenu.Separator",
+				"DropdownMenu.Sub",
+				"DropdownMenu.SubTrigger",
+				"DropdownMenu.SubContent",
+				"DropdownMenu.Arrow"
+			],
+			"demos": [
+				{
+					"id": "actions-and-groups",
+					"description": "action items with leading icons, grouped headings, separators, and destructive tone item."
+				},
+				{
+					"id": "checkbox-and-radio",
+					"description": "stateful checkbox items and mutually exclusive radio group inside a menu."
+				},
+				{
+					"id": "submenus",
+					"description": "multi-level nested `Sub` / `SubTrigger` / `SubContent` navigation."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/dropdown-menu.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/dropdown-menu/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/dropdown-menu/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/dropdown-menu/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/dropdown-menu/+page.svelte"
+			]
+		},
+		{
+			"slug": "field",
+			"title": "Field",
+			"parts": [
+				"Field.Root",
+				"Field.Description",
+				"Field.Error"
+			],
+			"demos": [
+				{
+					"id": "composed",
+					"description": "Label, Input, helper description, and validation error."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/field/+page.svelte"
+			]
+		},
+		{
+			"slug": "input",
+			"title": "Input",
+			"parts": [
+				"Input.Root"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "Controlled input with placeholder and invalid state."
+				},
+				{
+					"id": "sizes",
+					"description": "Input height rungs."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/input.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/input/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/input/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/input/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/input/+page.svelte"
+			]
+		},
+		{
+			"slug": "kbd",
+			"title": "Kbd",
+			"parts": [
+				"Kbd.Root"
+			],
+			"demos": [
+				{
+					"id": "shortcuts",
+					"description": "Single keys and modifier chords."
+				},
+				{
+					"id": "sizes",
+					"description": "Keycap size rungs."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/kbd.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/kbd/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/kbd/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/kbd/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/kbd/+page.svelte"
+			]
+		},
+		{
+			"slug": "label",
+			"title": "Label",
+			"parts": [
+				"Label.Root"
+			],
+			"demos": [
+				{
+					"id": "sizes",
+					"description": "every text size rung from `text-xs` to `text-3xl`."
+				},
+				{
+					"id": "colors-and-tones",
+					"description": "semantic text colors and all 5 status tones side by side."
+				},
+				{
+					"id": "control-pairing",
+					"description": "checkbox paired with `Label.Root` via `for` and `id`."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/label.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/label/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/label/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/label/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/label/+page.svelte"
+			]
+		},
+		{
+			"slug": "link-preview",
+			"title": "LinkPreview",
+			"parts": [
+				"LinkPreview.Root",
+				"LinkPreview.Trigger",
+				"LinkPreview.Portal",
+				"LinkPreview.Content",
+				"LinkPreview.Arrow"
+			],
+			"demos": [
+				{
+					"id": "inline-card",
+					"description": "inline prose links revealing avatar, description, and repository metadata preview cards on hover or focus."
+				},
+				{
+					"id": "sides",
+					"description": "link preview cards placed across `top`, `right`, `bottom`, and `left` sides."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				},
+				{
+					"id": "controlled",
+					"description": "controlled `bind:open` link preview toggled programmatically by a button."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/link-preview.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/link-preview/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/link-preview/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/link-preview/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/link-preview/+page.svelte"
+			]
+		},
+		{
+			"slug": "menubar",
+			"title": "Menubar",
+			"parts": [
+				"Menubar.Root",
+				"Menubar.Menu",
+				"Menubar.Trigger",
+				"Menubar.Portal",
+				"Menubar.Content",
+				"Menubar.Group",
+				"Menubar.GroupHeading",
+				"Menubar.Item",
+				"Menubar.CheckboxGroup",
+				"Menubar.CheckboxItem",
+				"Menubar.RadioGroup",
+				"Menubar.RadioItem",
+				"Menubar.Separator",
+				"Menubar.Sub",
+				"Menubar.SubTrigger",
+				"Menubar.SubContent",
+				"Menubar.Arrow"
+			],
+			"demos": [
+				{
+					"id": "application-bar",
+					"description": "classic File / Edit / View desktop menu bar with keyboard arrow switching across triggers."
+				},
+				{
+					"id": "checkbox-and-radio",
+					"description": "stateful checkbox toggles and radio selection inside a menubar panel."
+				},
+				{
+					"id": "submenus",
+					"description": "nested `Sub` / `SubTrigger` / `SubContent` opened from within a menubar panel."
+				},
+				{
+					"id": "surfaces",
+					"description": "outlined, elevated, paneled, and glass menubar surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/menubar.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/menubar/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/menubar/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/menubar/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/menubar/+page.svelte"
+			]
+		},
+		{
+			"slug": "meter",
+			"title": "Meter",
+			"parts": [
+				"Meter.Root"
+			],
+			"demos": [
+				{
+					"id": "values",
+					"description": "scalar readings across low, mid, and high thresholds with interactive stepping."
+				},
+				{
+					"id": "tones",
+					"description": "all 5 tones: neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "sizes-and-shapes",
+					"description": "height steps and corner shapes side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/meter.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/meter/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/meter/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/meter/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/meter/+page.svelte"
+			]
+		},
+		{
+			"slug": "navigation-menu",
+			"title": "NavigationMenu",
+			"parts": [
+				"NavigationMenu.Root",
+				"NavigationMenu.Sub",
+				"NavigationMenu.List",
+				"NavigationMenu.Item",
+				"NavigationMenu.Trigger",
+				"NavigationMenu.Content",
+				"NavigationMenu.Link",
+				"NavigationMenu.Viewport",
+				"NavigationMenu.Indicator"
+			],
+			"demos": [
+				{
+					"id": "site-header",
+					"description": "multi-item navigation bar opening rich panel content inside `NavigationMenu.Viewport` without layout shift."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, overlayed, paneled, and glass viewport surfaces."
+				},
+				{
+					"id": "direct-links-and-active",
+					"description": "inline navigation items linking directly with active `aria-current=\"page\"` state selection."
+				},
+				{
+					"id": "controlled",
+					"description": "programmatically controlled `bind:value` navigation switching panels via buttons."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/navigation-menu.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/navigation-menu/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/navigation-menu/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/navigation-menu/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/navigation-menu/+page.svelte"
+			]
+		},
+		{
+			"slug": "pagination",
+			"title": "Pagination",
+			"parts": [
+				"Pagination.Root",
+				"Pagination.PrevButton",
+				"Pagination.NextButton",
+				"Pagination.Page"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "default zero-boilerplate page bar with live range summary (`Showing X–Y of count`)."
+				},
+				{
+					"id": "sibling-count",
+					"description": "comparing `siblingCount={0}` and `siblingCount={2}` ellipsis windows."
+				},
+				{
+					"id": "custom-layout",
+					"description": "custom Prev/Next text labels and explicit page buttons via the `children` snippet."
+				},
+				{
+					"id": "compact-and-boundaries",
+					"description": "disabled Prev/Next boundary enforcement on first and last pages."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/pagination.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/pagination/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/pagination/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/pagination/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/pagination/+page.svelte"
+			]
+		},
+		{
+			"slug": "pin-input",
+			"title": "PinInput",
+			"parts": [
+				"PinInput.Root",
+				"PinInput.Cell"
+			],
+			"demos": [
+				{
+					"id": "otp-verification",
+					"description": "default 6-digit numeric verification code input triggering `onComplete` status feedback."
+				},
+				{
+					"id": "sizes-and-shapes",
+					"description": "control height steps (`h-md`, `h-lg`, `h-xl`) and corner shapes (`rect` to `round`)."
+				},
+				{
+					"id": "alphanumeric",
+					"description": "uppercase-transformed 4-character alphanumeric code with `pasteTransformer`."
+				},
+				{
+					"id": "disabled",
+					"description": "enabled PIN input contrasted with a locked disabled PIN input."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/pin-input.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/pin-input/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/pin-input/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/pin-input/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/pin-input/+page.svelte"
+			]
+		},
+		{
+			"slug": "popover",
+			"title": "Popover",
+			"parts": [
+				"Popover.Root",
+				"Popover.Trigger",
+				"Popover.Portal",
+				"Popover.Overlay",
+				"Popover.Content",
+				"Popover.Arrow",
+				"Popover.Close",
+				"createPopoverController"
+			],
+			"demos": [
+				{
+					"id": "interactive",
+					"description": "floating settings panel with interactive switches, arrow, and close button."
+				},
+				{
+					"id": "sides-and-align",
+					"description": "popovers anchored across all four `side` values and `start` / `center` / `end` alignments."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				},
+				{
+					"id": "hover-and-controlled",
+					"description": "hover-triggered `openOnHover` popover alongside a controlled `bind:open` popover."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/popover.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/popover/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/popover/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/popover/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/popover/+page.svelte"
+			]
+		},
+		{
+			"slug": "progress",
+			"title": "Progress",
+			"parts": [
+				"Progress.Root"
+			],
+			"demos": [
+				{
+					"id": "values",
+					"description": "progress tracks across 0%, 40%, 75%, and 100% with interactive +15% and Reset buttons."
+				},
+				{
+					"id": "indeterminate",
+					"description": "indeterminate loading bar when `value={null}`."
+				},
+				{
+					"id": "tones",
+					"description": "all 5 tones: neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "sizes-and-shapes",
+					"description": "height steps and corner shapes side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/progress.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/progress/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/progress/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/progress/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/progress/+page.svelte"
+			]
+		},
+		{
+			"slug": "provider",
+			"title": "Provider",
+			"parts": [
+				"Provider.Root"
+			],
+			"demos": [],
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/provider/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/provider/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/provider/comments.md"
+			]
+		},
+		{
+			"slug": "radio-group",
+			"title": "Radio Group",
+			"parts": [
+				"RadioGroup.Root",
+				"RadioGroup.Item"
+			],
+			"demos": [
+				{
+					"id": "orientations",
+					"description": "vertical and non-wrapping horizontal radio groups side by side."
+				},
+				{
+					"id": "sizes",
+					"description": "`h-sm`, `h-md`, and `h-bs` radio indicators side by side."
+				},
+				{
+					"id": "disabled",
+					"description": "whole-group disabled and single-item disabled states."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/radio-group.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/radio-group/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/radio-group/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/radio-group/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/radio-group/+page.svelte"
+			]
+		},
+		{
+			"slug": "range-calendar",
+			"title": "RangeCalendar",
+			"parts": [
+				"RangeCalendar.Root",
+				"RangeCalendar.Header",
+				"RangeCalendar.Heading",
+				"RangeCalendar.PrevButton",
+				"RangeCalendar.NextButton",
+				"RangeCalendar.MonthSelect",
+				"RangeCalendar.YearSelect",
+				"RangeCalendar.Grid",
+				"RangeCalendar.GridHead",
+				"RangeCalendar.HeadCell",
+				"RangeCalendar.GridBody",
+				"RangeCalendar.GridRow",
+				"RangeCalendar.Cell",
+				"RangeCalendar.Day"
+			],
+			"demos": [
+				{
+					"id": "basic-range",
+					"description": "pick a start and end date with a live range readout."
+				},
+				{
+					"id": "two-month-range",
+					"description": "two paged months so ranges can cross a month boundary."
+				},
+				{
+					"id": "min-max-days",
+					"description": "minimum and maximum range length enforced with minDays and maxDays."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, outlined and paneled calendar surfaces."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/range-calendar.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/range-calendar/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/range-calendar/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/range-calendar/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/range-calendar/+page.svelte"
+			]
+		},
+		{
+			"slug": "rating-group",
+			"title": "Rating Group",
+			"parts": [
+				"RatingGroup.Root",
+				"RatingGroup.Item"
+			],
+			"demos": [
+				{
+					"id": "interactive",
+					"description": "5-star interactive rating picker with live value readout and Reset action."
+				},
+				{
+					"id": "half-stars",
+					"description": "`allowHalf` enabled to support half-point ratings cleanly."
+				},
+				{
+					"id": "sizes",
+					"description": "star sizes across `h-sm`, `h-md`, `h-bs`, and `h-lg`."
+				},
+				{
+					"id": "tones",
+					"description": "active star fills across all 5 tones: neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "states",
+					"description": "read-only and disabled rating groups alongside interactive control."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/rating-group.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/rating-group/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/rating-group/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/rating-group/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/rating-group/+page.svelte"
+			]
+		},
+		{
+			"slug": "scroll-area",
+			"title": "Scroll Area",
+			"parts": [
+				"ScrollArea.Root",
+				"ScrollArea.Viewport",
+				"ScrollArea.Scrollbar",
+				"ScrollArea.Thumb",
+				"ScrollArea.Corner"
+			],
+			"demos": [
+				{
+					"id": "vertical",
+					"description": "vertically scrolling list with a custom vertical scrollbar track and thumb."
+				},
+				{
+					"id": "horizontal",
+					"description": "horizontally scrolling card rail with a horizontal bottom scrollbar."
+				},
+				{
+					"id": "both-axes",
+					"description": "two-dimensional grid scrolling with vertical, horizontal, and corner tracks."
+				},
+				{
+					"id": "visibility-types",
+					"description": "`hover`, `scroll`, `auto`, and `always` scrollbar visibility modes side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/scroll-area.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/scroll-area/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/scroll-area/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/scroll-area/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/scroll-area/+page.svelte"
+			]
+		},
+		{
+			"slug": "select",
+			"title": "Select",
+			"parts": [
+				"Select.Root",
+				"Select.Trigger",
+				"Select.Value",
+				"Select.Portal",
+				"Select.Content",
+				"Select.Viewport",
+				"Select.Group",
+				"Select.GroupHeading",
+				"Select.Item",
+				"Select.ScrollUpButton",
+				"Select.ScrollDownButton"
+			],
+			"demos": [
+				{
+					"id": "single",
+					"description": "single-value option picker using `Select.Value` placeholder and live selection readout."
+				},
+				{
+					"id": "multiple",
+					"description": "multi-selection dropdown displaying comma-joined active choices and bound array state."
+				},
+				{
+					"id": "groups-and-scroll",
+					"description": "grouped sections inside a scrollable viewport with scroll-up/down indicator buttons."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/select.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/select/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/select/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/select/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/select/+page.svelte"
+			]
+		},
+		{
+			"slug": "separator",
+			"title": "Separator",
+			"parts": [
+				"Separator.Root"
+			],
+			"demos": [
+				{
+					"id": "orientations",
+					"description": "horizontal and vertical dividers shown side by side."
+				},
+				{
+					"id": "vertical-sizes",
+					"description": "vertical dividers across every height step from `h-xs` to `h-3xl`."
+				},
+				{
+					"id": "section-and-toolbar",
+					"description": "combined section divider and vertical toolbar dividers."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/separator.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/separator/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/separator/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/separator/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/separator/+page.svelte"
+			]
+		},
+		{
+			"slug": "slider",
+			"title": "Slider",
+			"parts": [
+				"Slider.Root",
+				"Slider.Range",
+				"Slider.Thumb",
+				"Slider.Tick",
+				"Slider.TickLabel",
+				"Slider.ThumbLabel"
+			],
+			"demos": [
+				{
+					"id": "single",
+					"description": "single-value slider with live readout."
+				},
+				{
+					"id": "range",
+					"description": "two-thumb range slider (`type=\"multiple\"`) with lower/upper bounds readout."
+				},
+				{
+					"id": "steps-and-ticks",
+					"description": "discrete stepped slider using `Slider.Tick`, `Slider.TickLabel`, and `Slider.ThumbLabel`."
+				},
+				{
+					"id": "orientations",
+					"description": "horizontal and fixed-height vertical sliders shown side by side."
+				},
+				{
+					"id": "tones",
+					"description": "filled range bars across all 5 tones: neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "disabled",
+					"description": "interactive slider alongside a disabled slider."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/slider.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/slider/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/slider/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/slider/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/slider/+page.svelte"
+			]
+		},
+		{
+			"slug": "spinner",
+			"title": "Spinner",
+			"parts": [
+				"Spinner.Root"
+			],
+			"demos": [
+				{
+					"id": "sizes",
+					"description": "Spinner height rungs from `h-xs` to `h-xl`."
+				},
+				{
+					"id": "tones",
+					"description": "Spinner text color tones."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/spinner.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/spinner/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/spinner/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/spinner/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/spinner/+page.svelte"
+			]
+		},
+		{
+			"slug": "switch",
+			"title": "Switch",
+			"parts": [
+				"Switch.Root",
+				"Switch.Thumb"
+			],
+			"demos": [
+				{
+					"id": "states",
+					"description": "interactive off and on switches alongside disabled off and disabled on states."
+				},
+				{
+					"id": "settings-list",
+					"description": "labelled settings rows with live status pills."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/switch.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/switch/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/switch/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/switch/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/switch/+page.svelte"
+			]
+		},
+		{
+			"slug": "tabs",
+			"title": "Tabs",
+			"parts": [
+				"Tabs.Root",
+				"Tabs.List",
+				"Tabs.Trigger",
+				"Tabs.Content"
+			],
+			"demos": [
+				{
+					"id": "orientations",
+					"description": "horizontal and vertical tab lists shown side by side."
+				},
+				{
+					"id": "sizes-and-shapes",
+					"description": "trigger height steps and corner shapes side by side."
+				},
+				{
+					"id": "activation-mode",
+					"description": "automatic focus activation compared with manual Enter or Space activation."
+				},
+				{
+					"id": "disabled",
+					"description": "single disabled trigger alongside a disabled tab list."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/tabs.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/tabs/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/tabs/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/tabs/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/tabs/+page.svelte"
+			]
+		},
+		{
+			"slug": "textarea",
+			"title": "Textarea",
+			"parts": [
+				"Textarea.Root"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "Controlled multi-line textarea with invalid state."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/textarea.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/textarea/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/textarea/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/textarea/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/textarea/+page.svelte"
+			]
+		},
+		{
+			"slug": "time-field",
+			"title": "TimeField",
+			"parts": [
+				"TimeField.Root",
+				"TimeField.Label",
+				"TimeField.Input",
+				"TimeField.Segment"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "hour, minute and day period segments with a live value readout."
+				},
+				{
+					"id": "hour-cycle-and-seconds",
+					"description": "24 hour clock and second granularity."
+				},
+				{
+					"id": "validation-bounds",
+					"description": "min and max times that mark an out of range value invalid."
+				},
+				{
+					"id": "sizes-and-states",
+					"description": "height steps plus disabled and readonly states."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/time-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/time-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/time-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/time-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/time-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "time-range-field",
+			"title": "TimeRangeField",
+			"parts": [
+				"TimeRangeField.Root",
+				"TimeRangeField.Label",
+				"TimeRangeField.Input",
+				"TimeRangeField.Segment"
+			],
+			"demos": [
+				{
+					"id": "basic-range",
+					"description": "start and end time inputs with a live range readout."
+				},
+				{
+					"id": "hour-cycle-24",
+					"description": "a 24 hour clock range."
+				},
+				{
+					"id": "disabled-and-readonly",
+					"description": "disabled and readonly time ranges."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/time-range-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/time-range-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/time-range-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/time-range-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/time-range-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "toggle",
+			"title": "Toggle",
+			"parts": [
+				"Toggle.Root"
+			],
+			"demos": [
+				{
+					"id": "states",
+					"description": "off, pressed, disabled off, and disabled pressed toggles."
+				},
+				{
+					"id": "variants",
+					"description": "all 11 visual variants side by side."
+				},
+				{
+					"id": "sizes",
+					"description": "every height step from `h-xs` to `h-3xl`."
+				},
+				{
+					"id": "shapes",
+					"description": "every corner shape from `rect` to `round`."
+				},
+				{
+					"id": "tones",
+					"description": "all 5 status tones: neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "icon-only",
+					"description": "square icon-only toggles for formatting controls."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/toggle.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/toggle/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/toggle/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/toggle/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/toggle/+page.svelte"
+			]
+		},
+		{
+			"slug": "toggle-group",
+			"title": "Toggle Group",
+			"parts": [
+				"ToggleGroup.Root",
+				"ToggleGroup.Item"
+			],
+			"demos": [
+				{
+					"id": "single",
+					"description": "`type=\"single\"` alignment picker with live selected value badge."
+				},
+				{
+					"id": "multiple",
+					"description": "`type=\"multiple\"` formatting bar with Select All and Clear actions."
+				},
+				{
+					"id": "orientations",
+					"description": "horizontal and vertical toggle groups shown side by side."
+				},
+				{
+					"id": "disabled",
+					"description": "whole-group disabled and single-item disabled states side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/toggle-group.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/toggle-group/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/toggle-group/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/toggle-group/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/toggle-group/+page.svelte"
+			]
+		},
+		{
+			"slug": "toolbar",
+			"title": "Toolbar",
+			"parts": [
+				"Toolbar.Root",
+				"Toolbar.Button",
+				"Toolbar.Link",
+				"Toolbar.Group",
+				"Toolbar.GroupItem"
+			],
+			"demos": [
+				{
+					"id": "editor-bar",
+					"description": "rich formatting toolbar with multiple/single toggle groups, standalone action buttons, separators, and a trailing link."
+				},
+				{
+					"id": "orientations",
+					"description": "horizontal and vertical roving-focus toolbars displayed side by side."
+				},
+				{
+					"id": "surfaces",
+					"description": "elevated, outlined, vacant, paneled, and glass toolbar surfaces."
+				},
+				{
+					"id": "disabled",
+					"description": "enabled toolbar contrasted with a disabled toolbar and disabled individual controls."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/toolbar.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/toolbar/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/toolbar/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/toolbar/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/toolbar/+page.svelte"
+			]
+		},
+		{
+			"slug": "tooltip",
+			"title": "Tooltip",
+			"parts": [
+				"Tooltip.Provider",
+				"Tooltip.Root",
+				"Tooltip.Trigger",
+				"Tooltip.Portal",
+				"Tooltip.Content",
+				"Tooltip.Arrow"
+			],
+			"demos": [
+				{
+					"id": "sides",
+					"description": "tooltips anchored on `top`, `right`, `bottom`, and `left` sides with matching directional arrows."
+				},
+				{
+					"id": "surfaces-and-shapes",
+					"description": "default inverted tooltip alongside all four overlay surfaces and all four control corner shapes."
+				},
+				{
+					"id": "icon-triggers",
+					"description": "icon-only buttons composed via `child` snippets with `Button.Root` and `@fractaldesign/icons`."
+				},
+				{
+					"id": "controlled",
+					"description": "programmatically controlled `bind:open` tooltip toggled via an external switch/button."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/tooltip.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/tooltip/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/tooltip/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/tooltip/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/tooltip/+page.svelte"
+			]
+		}
+	],
+	"fractalsvelte-shadcn": [
+		{
+			"slug": "accordion",
+			"title": "Accordion",
+			"description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+			"demo": "accordion-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/accordion.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/accordion-demo.svelte"
+			]
+		},
+		{
+			"slug": "alert-dialog",
+			"title": "Alert Dialog",
+			"description": "A modal dialog that interrupts the user with important content and expects a response.",
+			"demo": "alert-dialog-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/alert-dialog.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/alert-dialog-demo.svelte"
+			]
+		},
+		{
+			"slug": "alert",
+			"title": "Alert",
+			"description": "Displays a callout for user attention.",
+			"demo": "alert-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/alert.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/alert-demo.svelte"
+			]
+		},
+		{
+			"slug": "aspect-ratio",
+			"title": "Aspect Ratio",
+			"description": "Displays content within a desired ratio.",
+			"demo": "aspect-ratio-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/aspect-ratio.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/aspect-ratio-demo.svelte"
+			]
+		},
+		{
+			"slug": "attachment",
+			"title": "Attachment",
+			"description": "Displays a file or image attachment with media, metadata, upload state, and actions.",
+			"demo": "attachment-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/attachment.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/attachment-demo.svelte"
+			]
+		},
+		{
+			"slug": "avatar",
+			"title": "Avatar",
+			"description": "An image element with a fallback for representing the user.",
+			"demo": "avatar-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/avatar.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/avatar-demo.svelte"
+			]
+		},
+		{
+			"slug": "badge",
+			"title": "Badge",
+			"description": "Displays a badge or a component that looks like a badge.",
+			"demo": "badge-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/badge.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/badge-demo.svelte"
+			]
+		},
+		{
+			"slug": "breadcrumb",
+			"title": "Breadcrumb",
+			"description": "Displays the path to the current resource using a hierarchy of links.",
+			"demo": "breadcrumb-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/breadcrumb.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/breadcrumb-demo.svelte"
+			]
+		},
+		{
+			"slug": "bubble",
+			"title": "Bubble",
+			"description": "Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.",
+			"demo": "bubble-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/bubble.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/bubble-demo.svelte"
+			]
+		},
+		{
+			"slug": "button-group",
+			"title": "Button Group",
+			"description": "A container that groups related buttons together with consistent styling.",
+			"demo": "button-group-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/button-group.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/button-group-demo.svelte"
+			]
+		},
+		{
+			"slug": "button",
+			"title": "Button",
+			"description": "Displays a button or a component that looks like a button.",
+			"demo": "button-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/button.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/button-demo.svelte"
+			]
+		},
+		{
+			"slug": "calendar",
+			"title": "Calendar",
+			"description": "A calendar component that allows users to select a date or a range of dates.",
+			"demo": "calendar-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/calendar.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/calendar-demo.svelte"
+			]
+		},
+		{
+			"slug": "card",
+			"title": "Card",
+			"description": "Displays a card with header, content, and footer.",
+			"demo": "card-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/card.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/card-demo.svelte"
+			]
+		},
+		{
+			"slug": "carousel",
+			"title": "Carousel",
+			"description": "A carousel with motion and swipe built using Embla.",
+			"demo": "carousel-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/carousel.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/carousel-demo.svelte"
+			]
+		},
+		{
+			"slug": "chart",
+			"title": "Chart",
+			"description": "Beautiful charts. Built using LayerChart. Copy and paste into your apps.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/chart.md"
+			]
+		},
+		{
+			"slug": "checkbox",
+			"title": "Checkbox",
+			"description": "A control that allows the user to toggle between checked and not checked.",
+			"demo": "checkbox-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/checkbox.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/checkbox-demo.svelte"
+			]
+		},
+		{
+			"slug": "code-block",
+			"title": "Code Block",
+			"description": "Displays code, terminal output and diffs with an optional header, line numbers and a copy button.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/code-block.md"
+			]
+		},
+		{
+			"slug": "collapsible",
+			"title": "Collapsible",
+			"description": "An interactive component which expands/collapses a panel.",
+			"demo": "collapsible-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/collapsible.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/collapsible-demo.svelte"
+			]
+		},
+		{
+			"slug": "combobox",
+			"title": "Combobox",
+			"description": "Autocomplete input with a list of suggestions.",
+			"demo": "combobox-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/combobox.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/combobox-demo.svelte"
+			]
+		},
+		{
+			"slug": "command",
+			"title": "Command",
+			"description": "Command menu for search and quick actions.",
+			"demo": "command-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/command.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/command-demo.svelte"
+			]
+		},
+		{
+			"slug": "context-menu",
+			"title": "Context Menu",
+			"description": "Displays a menu of actions triggered by a right click.",
+			"demo": "context-menu-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/context-menu.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/context-menu-demo.svelte"
+			]
+		},
+		{
+			"slug": "data-table",
+			"title": "Data Table",
+			"description": "Powerful table and datagrids built using TanStack Table.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/data-table.md"
+			]
+		},
+		{
+			"slug": "date-picker",
+			"title": "Date Picker",
+			"description": "A date picker component with range and presets.",
+			"demo": "date-picker-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/date-picker.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/date-picker-demo.svelte"
+			]
+		},
+		{
+			"slug": "dialog",
+			"title": "Dialog",
+			"description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+			"demo": "dialog-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/dialog.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/dialog-demo.svelte"
+			]
+		},
+		{
+			"slug": "drawer",
+			"title": "Drawer",
+			"description": "A drawer component for Svelte.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/drawer.md"
+			]
+		},
+		{
+			"slug": "dropdown-menu",
+			"title": "Dropdown Menu",
+			"description": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
+			"demo": "dropdown-menu-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/dropdown-menu.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/dropdown-menu-demo.svelte"
+			]
+		},
+		{
+			"slug": "empty",
+			"title": "Empty",
+			"description": "Use the Empty component to display an empty state.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/empty.md"
+			]
+		},
+		{
+			"slug": "field",
+			"title": "Field",
+			"description": "Combine labels, controls, and help text to compose accessible form fields and grouped inputs.",
+			"demo": "field-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/field.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/field-demo.svelte"
+			]
+		},
+		{
+			"slug": "hover-card",
+			"title": "Hover Card",
+			"description": "For sighted users to preview content available behind a link.",
+			"demo": "hover-card-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/hover-card.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/hover-card-demo.svelte"
+			]
+		},
+		{
+			"slug": "input-group",
+			"title": "Input Group",
+			"description": "Add addons, buttons, and helper content to inputs.",
+			"demo": "input-group-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/input-group.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/input-group-demo.svelte"
+			]
+		},
+		{
+			"slug": "input-otp",
+			"title": "Input OTP",
+			"description": "Accessible one-time password component with copy-paste functionality.",
+			"demo": "input-otp-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/input-otp.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/input-otp-demo.svelte"
+			]
+		},
+		{
+			"slug": "input",
+			"title": "Input",
+			"description": "A text input component for forms and user data entry with built-in styling and accessibility features.",
+			"demo": "input-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/input.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/input-demo.svelte"
+			]
+		},
+		{
+			"slug": "item",
+			"title": "Item",
+			"description": "A versatile component for displaying content with media, title, description, and actions.",
+			"demo": "item-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/item.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/item-demo.svelte"
+			]
+		},
+		{
+			"slug": "kbd",
+			"title": "Kbd",
+			"description": "Used to display textual user input from keyboard.",
+			"demo": "kbd-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/kbd.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/kbd-demo.svelte"
+			]
+		},
+		{
+			"slug": "label",
+			"title": "Label",
+			"description": "Renders an accessible label associated with controls.",
+			"demo": "label-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/label.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/label-demo.svelte"
+			]
+		},
+		{
+			"slug": "marker",
+			"title": "Marker",
+			"description": "Displays an inline status, system note, bordered row, or labeled separator in a conversation.",
+			"demo": "marker-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/marker.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/marker-demo.svelte"
+			]
+		},
+		{
+			"slug": "menubar",
+			"title": "Menubar",
+			"description": "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
+			"demo": "menubar-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/menubar.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/menubar-demo.svelte"
+			]
+		},
+		{
+			"slug": "message-scroller",
+			"title": "Message Scroller",
+			"description": "A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/message-scroller.md"
+			]
+		},
+		{
+			"slug": "message",
+			"title": "Message",
+			"description": "Displays a message in a conversation, with optional avatar, header, footer, and alignment.",
+			"demo": "message-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/message.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/message-demo.svelte"
+			]
+		},
+		{
+			"slug": "native-select",
+			"title": "Native Select",
+			"description": "A styled native HTML select element with consistent design system integration.",
+			"demo": "native-select-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/native-select.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/native-select-demo.svelte"
+			]
+		},
+		{
+			"slug": "navigation-menu",
+			"title": "Navigation Menu",
+			"description": "A collection of links for navigating websites.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/navigation-menu.md"
+			]
+		},
+		{
+			"slug": "pagination",
+			"title": "Pagination",
+			"description": "Pagination with page navigation, next and previous links.",
+			"demo": "pagination-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/pagination.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/pagination-demo.svelte"
+			]
+		},
+		{
+			"slug": "popover",
+			"title": "Popover",
+			"description": "Displays rich content in a portal, triggered by a button.",
+			"demo": "popover-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/popover.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/popover-demo.svelte"
+			]
+		},
+		{
+			"slug": "progress",
+			"title": "Progress",
+			"description": "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+			"demo": "progress-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/progress.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/progress-demo.svelte"
+			]
+		},
+		{
+			"slug": "questionnaire",
+			"title": "Questionnaire",
+			"description": "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/questionnaire.md"
+			]
+		},
+		{
+			"slug": "radio-group",
+			"title": "Radio Group",
+			"description": "A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.",
+			"demo": "radio-group-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/radio-group.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/radio-group-demo.svelte"
+			]
+		},
+		{
+			"slug": "range-calendar",
+			"title": "Range Calendar",
+			"description": "A calendar component that allows users to select a range of dates.",
+			"demo": "range-calendar-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/range-calendar.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/range-calendar-demo.svelte"
+			]
+		},
+		{
+			"slug": "resizable",
+			"title": "Resizable",
+			"description": "Accessible resizable panel groups and layouts with keyboard support.",
+			"demo": "resizable-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/resizable.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/resizable-demo.svelte"
+			]
+		},
+		{
+			"slug": "scroll-area",
+			"title": "Scroll Area",
+			"description": "Augments native scroll functionality for custom, cross-browser styling.",
+			"demo": "scroll-area-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/scroll-area.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/scroll-area-demo.svelte"
+			]
+		},
+		{
+			"slug": "select",
+			"title": "Select",
+			"description": "Displays a list of options for the user to pick from—triggered by a button.",
+			"demo": "select-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/select.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/select-demo.svelte"
+			]
+		},
+		{
+			"slug": "separator",
+			"title": "Separator",
+			"description": "Visually or semantically separates content.",
+			"demo": "separator-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/separator.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/separator-demo.svelte"
+			]
+		},
+		{
+			"slug": "sheet",
+			"title": "Sheet",
+			"description": "Extends the Dialog component to display content that complements the main content of the screen.",
+			"demo": "sheet-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/sheet.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/sheet-demo.svelte"
+			]
+		},
+		{
+			"slug": "sidebar",
+			"title": "Sidebar",
+			"description": "A composable, themeable and customizable sidebar component.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/sidebar.md"
+			]
+		},
+		{
+			"slug": "skeleton",
+			"title": "Skeleton",
+			"description": "Use to show a placeholder while content is loading.",
+			"demo": "skeleton-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/skeleton.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/skeleton-demo.svelte"
+			]
+		},
+		{
+			"slug": "slider",
+			"title": "Slider",
+			"description": "An input where the user selects a value from within a given range.",
+			"demo": "slider-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/slider.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/slider-demo.svelte"
+			]
+		},
+		{
+			"slug": "sonner",
+			"title": "Sonner",
+			"description": "An opinionated toast component for Svelte.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/sonner.md"
+			]
+		},
+		{
+			"slug": "spinner",
+			"title": "Spinner",
+			"description": "An indicator that can be used to show a loading state.",
+			"demo": "spinner-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/spinner.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/spinner-demo.svelte"
+			]
+		},
+		{
+			"slug": "switch",
+			"title": "Switch",
+			"description": "A control that allows the user to toggle between checked and not checked.",
+			"demo": "switch-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/switch.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/switch-demo.svelte"
+			]
+		},
+		{
+			"slug": "table",
+			"title": "Table",
+			"description": "A responsive table component.",
+			"demo": "table-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/table.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/table-demo.svelte"
+			]
+		},
+		{
+			"slug": "tabs",
+			"title": "Tabs",
+			"description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+			"demo": "tabs-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/tabs.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/tabs-demo.svelte"
+			]
+		},
+		{
+			"slug": "textarea",
+			"title": "Textarea",
+			"description": "Displays a form textarea or a component that looks like a textarea.",
+			"demo": "textarea-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/textarea.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/textarea-demo.svelte"
+			]
+		},
+		{
+			"slug": "toggle-group",
+			"title": "Toggle Group",
+			"description": "A set of two-state buttons that can be toggled on or off.",
+			"demo": "toggle-group-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/toggle-group.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/toggle-group-demo.svelte"
+			]
+		},
+		{
+			"slug": "toggle",
+			"title": "Toggle",
+			"description": "A two-state button that can be either on or off.",
+			"demo": "toggle-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/toggle.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/toggle-demo.svelte"
+			]
+		},
+		{
+			"slug": "tooltip",
+			"title": "Tooltip",
+			"description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+			"demo": "tooltip-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/tooltip.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/tooltip-demo.svelte"
+			]
+		},
+		{
+			"slug": "trace",
+			"title": "Trace",
+			"description": "The building block for reasoning, tool calls, sources and more.",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/trace.md"
+			]
+		},
+		{
+			"slug": "typography",
+			"title": "Typography",
+			"description": "Styles for headings, paragraphs, lists, etc.",
+			"demo": "typography-demo",
+			"sources": [
+				"packages/fractalsvelte-shadcn/docs/content/components/typography.md",
+				"packages/fractalsvelte-shadcn/docs/src/lib/registry/examples/typography-demo.svelte"
+			]
+		}
+	],
+	"negentropy-ui": [
+		{
+			"slug": "button",
+			"title": "Button",
+			"description": "Run an action, show that it's working, and keep it reachable when disabled.",
+			"category": "General",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/button.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/button.md",
+				"packages/negentropy-ui/src/demos/button"
+			]
+		},
+		{
+			"slug": "autocomplete",
+			"title": "Autocomplete",
+			"description": "A text field that suggests as you type. The text itself is the value.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/autocomplete.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/autocomplete.md",
+				"packages/negentropy-ui/src/demos/autocomplete"
+			]
+		},
+		{
+			"slug": "checkbox",
+			"title": "Checkbox",
+			"description": "Choose one or more options, on their own or as a group with a select-all parent.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/checkbox.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/checkbox.md",
+				"packages/negentropy-ui/src/demos/checkbox"
+			]
+		},
+		{
+			"slug": "color-picker",
+			"title": "Color Picker",
+			"description": "Choose a color by dragging an area and sliders, typing any CSS color, or picking a preset.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/color-picker.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/color-picker.md",
+				"packages/negentropy-ui/src/demos/color-picker"
+			]
+		},
+		{
+			"slug": "combobox",
+			"title": "Combobox",
+			"description": "A text input that filters a list as you type, with chips for several values.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/combobox.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/combobox.md",
+				"packages/negentropy-ui/src/demos/combobox"
+			]
+		},
+		{
+			"slug": "field",
+			"title": "Field",
+			"description": "Connect a form control to its label, description and validation errors.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/field.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/field.md",
+				"packages/negentropy-ui/src/demos/field"
+			]
+		},
+		{
+			"slug": "file-input",
+			"title": "File Input",
+			"description": "Choose, drop or paste files, validate them, and submit them with a form.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/file-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/file-input.md",
+				"packages/negentropy-ui/src/demos/file-input"
+			]
+		},
+		{
+			"slug": "input",
+			"title": "Input",
+			"description": "A single-line text field with a clear button and text around it.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/input.md",
+				"packages/negentropy-ui/src/demos/input"
+			]
+		},
+		{
+			"slug": "label",
+			"title": "Label",
+			"description": "Name any control with a label, and let a press on the label reach it.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/label.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/label.md",
+				"packages/negentropy-ui/src/demos/label"
+			]
+		},
+		{
+			"slug": "listbox",
+			"title": "Listbox",
+			"description": "An always-visible list to choose one option from, or several with multiple.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/listbox.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/listbox.md",
+				"packages/negentropy-ui/src/demos/listbox"
+			]
+		},
+		{
+			"slug": "number-input",
+			"title": "Number Input",
+			"description": "A numeric field with step buttons, keyboard stepping, locale formatting and a drag-to-scrub label.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/number-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/number-input.md",
+				"packages/negentropy-ui/src/demos/number-input"
+			]
+		},
+		{
+			"slug": "otp-input",
+			"title": "OTP Input",
+			"description": "Enter a one-time code with support for pasting, autofill, and native form validation.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/otp-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/otp-input.md",
+				"packages/negentropy-ui/src/demos/otp-input"
+			]
+		},
+		{
+			"slug": "password-input",
+			"title": "Password Input",
+			"description": "A password field with a reveal toggle that keeps the caret, offers the right password to managers and hides again on submit.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/password-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/password-input.md",
+				"packages/negentropy-ui/src/demos/password-input"
+			]
+		},
+		{
+			"slug": "radio",
+			"title": "Radio",
+			"description": "Choose one option from a short list, with arrow keys and a single tab stop.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/radio.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/radio.md",
+				"packages/negentropy-ui/src/demos/radio"
+			]
+		},
+		{
+			"slug": "rating",
+			"title": "Rating",
+			"description": "Pick a score from a row of stars, whole or half, with a preview as the pointer moves over them.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/rating.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/rating.md",
+				"packages/negentropy-ui/src/demos/rating"
+			]
+		},
+		{
+			"slug": "select",
+			"title": "Select",
+			"description": "Choose one value or several from a popup list, with typeahead, search and groups.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/select.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/select.md",
+				"packages/negentropy-ui/src/demos/select"
+			]
+		},
+		{
+			"slug": "slider",
+			"title": "Slider",
+			"description": "Adjust a number or a range with draggable thumbs and keyboard controls.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/slider.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/slider.md",
+				"packages/negentropy-ui/src/demos/slider"
+			]
+		},
+		{
+			"slug": "switch",
+			"title": "Switch",
+			"description": "Turn a setting on or off, with a thumb that slides to show its state.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/switch.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/switch.md",
+				"packages/negentropy-ui/src/demos/switch"
+			]
+		},
+		{
+			"slug": "textarea",
+			"title": "Textarea",
+			"description": "A multi-line text field that can grow with its text and submit from the keyboard.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/textarea.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/textarea.md",
+				"packages/negentropy-ui/src/demos/textarea"
+			]
+		},
+		{
+			"slug": "toggle",
+			"title": "Toggle",
+			"description": "A button that stays pressed, alone or in a group with arrow-key navigation.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/toggle.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/toggle.md",
+				"packages/negentropy-ui/src/demos/toggle"
+			]
+		},
+		{
+			"slug": "token-input",
+			"title": "Token Input",
+			"description": "Mix editable text with tokens for files, people, tags, and other references.",
+			"category": "Forms",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/token-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/token-input.md",
+				"packages/negentropy-ui/src/demos/token-input"
+			]
+		},
+		{
+			"slug": "calendar",
+			"title": "Calendar",
+			"description": "A month grid for choosing one date, several dates, or a range.",
+			"category": "Date & Time",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/calendar.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/calendar.md",
+				"packages/negentropy-ui/src/demos/calendar"
+			]
+		},
+		{
+			"slug": "date-input",
+			"title": "Date Input",
+			"description": "A segmented field for typing a date one part at a time, in the locale's order.",
+			"category": "Date & Time",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/date-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/date-input.md",
+				"packages/negentropy-ui/src/demos/date-input"
+			]
+		},
+		{
+			"slug": "date-picker",
+			"title": "Date Picker",
+			"description": "Type a date or choose one from a calendar popup, with ranges and forms.",
+			"category": "Date & Time",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/date-picker.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/date-picker.md",
+				"packages/negentropy-ui/src/demos/date-picker"
+			]
+		},
+		{
+			"slug": "time-input",
+			"title": "Time Input",
+			"description": "A segmented field for typing a time, on the clock your user's language uses.",
+			"category": "Date & Time",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/time-input.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/time-input.md",
+				"packages/negentropy-ui/src/demos/time-input"
+			]
+		},
+		{
+			"slug": "avatar",
+			"title": "Avatar",
+			"description": "An image with initials or an icon while it loads, and after it fails.",
+			"category": "Data Display",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/avatar.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/avatar.md",
+				"packages/negentropy-ui/src/demos/avatar"
+			]
+		},
+		{
+			"slug": "meter",
+			"title": "Meter",
+			"description": "Show a measurement within a known range, such as storage used or an account quota.",
+			"category": "Data Display",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/meter.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/meter.md",
+				"packages/negentropy-ui/src/demos/meter"
+			]
+		},
+		{
+			"slug": "timeline",
+			"title": "Timeline",
+			"description": "Dated events in order, with one tab stop and arrow keys between them.",
+			"category": "Data Display",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/timeline.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/timeline.md",
+				"packages/negentropy-ui/src/demos/timeline"
+			]
+		},
+		{
+			"slug": "tree",
+			"title": "Tree",
+			"description": "A hierarchy of items that expand, collapse, select and check.",
+			"category": "Data Display",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/tree.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/tree.md",
+				"packages/negentropy-ui/src/demos/tree"
+			]
+		},
+		{
+			"slug": "progress",
+			"title": "Progress",
+			"description": "Show how far a task has come, or that it's under way when the amount is unknown.",
+			"category": "Feedback",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/progress.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/progress.md",
+				"packages/negentropy-ui/src/demos/progress"
+			]
+		},
+		{
+			"slug": "toast",
+			"title": "Toast",
+			"description": "Brief messages that stack in a corner, announce themselves, and can be swiped, acted on or dismissed.",
+			"category": "Feedback",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/toast.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/toast.md",
+				"packages/negentropy-ui/src/demos/toast"
+			]
+		},
+		{
+			"slug": "alert-dialog",
+			"title": "Alert Dialog",
+			"description": "A modal question that waits for an answer before an action continues.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/alert-dialog.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/alert-dialog.md",
+				"packages/negentropy-ui/src/demos/alert-dialog"
+			]
+		},
+		{
+			"slug": "command",
+			"title": "Command",
+			"description": "A search field over an always-open list of commands, with keyboard navigation, pages and shortcuts.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/command.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/command.md",
+				"packages/negentropy-ui/src/demos/command"
+			]
+		},
+		{
+			"slug": "dialog",
+			"title": "Dialog",
+			"description": "A window over the page that asks for the user's attention.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/dialog.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/dialog.md",
+				"packages/negentropy-ui/src/demos/dialog"
+			]
+		},
+		{
+			"slug": "drawer",
+			"title": "Drawer",
+			"description": "A sheet that slides in from an edge and can rest at several heights.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/drawer.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/drawer.md",
+				"packages/negentropy-ui/src/demos/drawer"
+			]
+		},
+		{
+			"slug": "hover-card",
+			"title": "Hover Card",
+			"description": "A preview of what a link points to, shown when the pointer rests on it or keyboard focus stays on it.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/hover-card.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/hover-card.md",
+				"packages/negentropy-ui/src/demos/hover-card"
+			]
+		},
+		{
+			"slug": "popover",
+			"title": "Popover",
+			"description": "Rich content in a floating panel, opened from a button and anchored to it.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/popover.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/popover.md",
+				"packages/negentropy-ui/src/demos/popover"
+			]
+		},
+		{
+			"slug": "tooltip",
+			"title": "Tooltip",
+			"description": "A short label or hint that appears on hover or keyboard focus.",
+			"category": "Overlay",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/tooltip.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/tooltip.md",
+				"packages/negentropy-ui/src/demos/tooltip"
+			]
+		},
+		{
+			"slug": "accordion",
+			"title": "Accordion",
+			"description": "Show and hide sections of content from their headings.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/accordion.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/accordion.md",
+				"packages/negentropy-ui/src/demos/accordion"
+			]
+		},
+		{
+			"slug": "menu",
+			"title": "Menu",
+			"description": "Choose actions and settings from a button or a right-click.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/menu.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/menu.md",
+				"packages/negentropy-ui/src/demos/menu"
+			]
+		},
+		{
+			"slug": "menubar",
+			"title": "Menubar",
+			"description": "A row of application menus with one tab stop and arrow keys between them.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/menubar.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/menubar.md",
+				"packages/negentropy-ui/src/demos/menubar"
+			]
+		},
+		{
+			"slug": "navigation-menu",
+			"title": "Navigation Menu",
+			"description": "A site navigation landmark whose triggers reveal panels of links.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/navigation-menu.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/navigation-menu.md",
+				"packages/negentropy-ui/src/demos/navigation-menu"
+			]
+		},
+		{
+			"slug": "pagination",
+			"title": "Pagination",
+			"description": "Navigate pages with buttons, links, or your router.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/pagination.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/pagination.md",
+				"packages/negentropy-ui/src/demos/pagination"
+			]
+		},
+		{
+			"slug": "segmented-control",
+			"title": "Segmented Control",
+			"description": "Pick one of a few options, with an indicator that slides to the choice.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/segmented-control.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/segmented-control.md",
+				"packages/negentropy-ui/src/demos/segmented-control"
+			]
+		},
+		{
+			"slug": "tabs",
+			"title": "Tabs",
+			"description": "Layered sections of content, one shown at a time.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/tabs.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/tabs.md",
+				"packages/negentropy-ui/src/demos/tabs"
+			]
+		},
+		{
+			"slug": "toolbar",
+			"title": "Toolbar",
+			"description": "Group buttons, links and fields behind one tab stop with arrow-key navigation.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/toolbar.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/toolbar.md",
+				"packages/negentropy-ui/src/demos/toolbar"
+			]
+		},
+		{
+			"slug": "trigger-menu",
+			"title": "Trigger Menu",
+			"description": "Suggestions at the caret when you type a trigger like @, / or #.",
+			"category": "Navigation",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/trigger-menu.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/trigger-menu.md",
+				"packages/negentropy-ui/src/demos/trigger-menu"
+			]
+		},
+		{
+			"slug": "collapsible",
+			"title": "Collapsible",
+			"description": "Show and hide one panel of content, and animate its height.",
+			"category": "Layout",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/collapsible.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/collapsible.md",
+				"packages/negentropy-ui/src/demos/collapsible"
+			]
+		},
+		{
+			"slug": "resizable",
+			"title": "Resizable",
+			"description": "Panel layouts you can drag, key or collapse to resize.",
+			"category": "Layout",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/resizable.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/resizable.md",
+				"packages/negentropy-ui/src/demos/resizable"
+			]
+		},
+		{
+			"slug": "scroll-area",
+			"title": "Scroll Area",
+			"description": "A scrolling region with styled scrollbars, edge state and follow-to-end.",
+			"category": "Layout",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/scroll-area.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/scroll-area.md",
+				"packages/negentropy-ui/src/demos/scroll-area"
+			]
+		},
+		{
+			"slug": "separator",
+			"title": "Separator",
+			"description": "Divide groups of content with a horizontal or vertical line.",
+			"category": "Layout",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/separator.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/separator.md",
+				"packages/negentropy-ui/src/demos/separator"
+			]
+		},
+		{
+			"slug": "waterfall",
+			"title": "Waterfall",
+			"description": "A trace's spans as bars on a shared time axis, in a treegrid you can walk.",
+			"category": "Layout",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/waterfall.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/waterfall.md",
+				"packages/negentropy-ui/src/demos/waterfall"
+			]
+		},
+		{
+			"slug": "carousel",
+			"title": "Carousel",
+			"description": "Page through slides with native scrolling, arrow keys and optional rotation.",
+			"category": "Media",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/carousel.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/carousel.md",
+				"packages/negentropy-ui/src/demos/carousel"
+			]
+		},
+		{
+			"slug": "image-cropper",
+			"title": "Image Cropper",
+			"description": "Choose the part of an image to keep by moving a selection, or panning and zooming under a still one.",
+			"category": "Media",
+			"status": "stable",
+			"page": "negentropy-ui/docs/pages/image-cropper.md",
+			"sections": [
+				{
+					"id": "installation",
+					"title": "Installation"
+				},
+				{
+					"id": "usage",
+					"title": "Usage"
+				},
+				{
+					"id": "demos",
+					"title": "Demos"
+				},
+				{
+					"id": "variants",
+					"title": "Variants"
+				},
+				{
+					"id": "api",
+					"title": "API reference"
+				},
+				{
+					"id": "accessibility",
+					"title": "Accessibility"
+				}
+			],
+			"sources": [
+				"packages/negentropy-ui/src/docs/pages/image-cropper.md",
+				"packages/negentropy-ui/src/demos/image-cropper"
+			]
+		}
+	]
+}

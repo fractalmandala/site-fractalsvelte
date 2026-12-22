@@ -64,7 +64,7 @@
 </script>
 
 <div class="box gap-bs">
-	<div class="box bg-sunken pad-sm" style="border-radius: var(--radius-sm)">
+	<div class="box pad-sm" style="border-radius: var(--radius-sm)">
 		<svg
 			bind:this={svgEl}
 			class="bezier-editor-svg"

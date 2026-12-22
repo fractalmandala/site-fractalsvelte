@@ -1,8 +1,8 @@
 import { sveltekitOG } from '@ethercorps/sveltekit-og/plugin';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { mdsvex } from 'mdsvex';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vite';
 import { mdsvexOptions } from './src/lib/mdsvex/config.js';
 
@@ -14,20 +14,28 @@ export default defineConfig({
 		noExternal: ['@fractaldesign/pop-svelte']
 	},
 	plugins: [
+		// Package docs are markdown, compiled by mdsvex 1.x (highlighted by fractalpop).
+		mdsvex(mdsvexOptions),
 		sveltekit({
-			// Package docs are markdown, compiled by mdsvex (highlighted by fractalpop).
-			extensions: ['.svelte', '.md'],
-			preprocess: [vitePreprocess(), mdsvex(mdsvexOptions)],
+			preprocess: [vitePreprocess()],
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
-				// mdsvex still emits <script context="module"> for frontmatter; nothing to fix on our side
-				warningFilter: (w) =>
-					!(w.code === 'script_context_deprecated' && w.filename?.endsWith('.md'))
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-
-			adapter: adapter()
+			adapter: adapter({ runtime: 'nodejs22.x' }),
+			prerender: {
+				handleHttpError: ({ path, message }) => {
+					// fractalsvelte-ui's avatar demo loads an image that doesn't exist, to show its fallback.
+					if (path === '/missing-avatar.png') return;
+					throw new Error(message);
+				},
+				handleMissingId: ({ path, message }) => {
+					// The packages' own demos use placeholder links (href="##", "#fractaldesign").
+					if (/^\/(fractalsvelte-shadcn\/demo|fractalsvelte-ui|negentropy-ui)\//.test(path)) return;
+					throw new Error(message);
+				}
+			}
 		}),
 		// share images and icons are rendered at build time by sveltekit-og (satori + resvg)
 		sveltekitOG()

@@ -68,4 +68,4 @@ Only `Gear` and `Heart` should appear in the output for this file.
 
 ## Icons from `@fractaldesign/icons`
 
-The `icon` prop on `AnimatedIcon` takes any icon object with `body` and `viewBox`. Import only the icon you pass, and the rest of `@fractaldesign/icons` stays out of your bundle. See [Usage](/icons-animated/docs/04-usage).
+The `icon` prop on `AnimatedIcon` takes any icon object with `body` and `viewBox`. Import only the icon you pass, and the rest of `@fractaldesign/icons` stays out of your bundle. See [Usage](/fractalicons/animated/docs/04-usage).
