@@ -277,8 +277,8 @@
 				src={imgSrc}
 				srcset={imgSrcset}
 				sizes="32px"
-				width=32
-				height=24
+				width="32"
+				height="24"
 				{alt}
 				draggable="false"
 				decoding="async"
@@ -286,8 +286,8 @@
 			<svg
 				class="mascot-overlay"
 				viewBox="0 0 1024 1024"
-				width=32
-				height=24
+				width="32"
+				height="24"
 				aria-hidden="true"
 				focusable="false"
 			>

@@ -12,13 +12,13 @@
   let enabled = $state(true)
 </script>
 
-<div class="flex w-full max-w-sm flex-col gap-4">
-  <div class="flex flex-wrap items-center gap-3">
+<div class="box gap-md wfull measure-sm">
+  <div class="row wrap ycenter gap-md">
     <Button>Primary</Button>
     <Button tone="outline">Outline</Button>
     <Button tone="danger">Delete</Button>
   </div>
-  <label class="flex items-center gap-3 text-sm text-fg">
+  <label class="row ycenter gap-md text-sm text-primary">
     <Switch bind:checked={enabled} />
     Enabled {enabled ? "yes" : "no"}
   </label>

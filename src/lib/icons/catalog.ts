@@ -62,118 +62,118 @@ export function toExportName(prefix: string, name: string): string {
 }
 
 export const licenses = [
-		{
-			family: 'Lucide',
-			author: 'Lucide Contributors / Cole Bemis',
-			license: 'ISC',
-			href: 'https://github.com/lucide-icons/lucide/blob/main/LICENSE'
-		},
-		{
-			family: 'Phosphor Icons',
-			author: 'Tobias Fried & Helena Zhang',
-			license: 'MIT',
-			href: 'https://github.com/phosphor-icons/core/blob/main/LICENSE'
-		},
-		{
-			family: 'Remix Icon',
-			author: 'Remix Design',
-			license: 'Apache 2.0',
-			href: 'https://github.com/Remix-Design/RemixIcon/blob/master/License'
-		},
-		{
-			family: 'Iconoir',
-			author: 'Luca Burgio & Iconoir Team',
-			license: 'MIT',
-			href: 'https://github.com/iconoir-icons/iconoir/blob/main/LICENSE'
-		},
-		{
-			family: 'Ant Design Icons',
-			author: 'Ant Financial / Ant Design Team',
-			license: 'MIT',
-			href: 'https://github.com/ant-design/ant-design-icons/blob/master/LICENSE'
-		},
-		{
-			family: 'CoreUI Icons',
-			author: 'CoreUI (Łukasz Holeczek)',
-			license: 'CC BY 4.0',
-			href: 'https://github.com/coreui/coreui-icons/blob/main/LICENSE'
-		},
-		{
-			family: 'Famicons',
-			author: 'Family.js Team (fork of Ionicons)',
-			license: 'MIT',
-			href: 'https://github.com/familyjs/famicons/blob/main/LICENSE'
-		},
-		{
-			family: 'Circum Icons',
-			author: 'Klarr Agency / Klaus Nygård',
-			license: 'MPL 2.0',
-			href: 'https://github.com/Klarr-Agency/Circum-Icons/blob/main/LICENSE'
-		},
-		{
-			family: 'Boxicons',
-			author: 'Atisa (atisawd)',
-			license: 'MIT',
-			href: 'https://github.com/atisawd/boxicons/blob/master/LICENSE'
-		},
-		{
-			family: 'css.gg',
-			author: 'Astrit Malsija',
-			license: 'MIT',
-			href: 'https://github.com/astrit/css.gg/blob/master/LICENSE'
-		},
-		{
-			family: 'Feather',
-			author: 'Cole Bemis & Feather Contributors',
-			license: 'MIT',
-			href: 'https://github.com/feathericons/feather/blob/main/LICENSE'
-		},
-		{
-			family: 'Font Awesome Free',
-			author: 'Fonticons, Inc.',
-			license: 'CC BY 4.0 · OFL 1.1 · MIT',
-			href: 'https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt'
-		},
-		{
-			family: 'Heroicons',
-			author: 'Tailwind Labs',
-			license: 'MIT',
-			href: 'https://github.com/tailwindlabs/heroicons/blob/master/LICENSE'
-		},
-		{
-			family: 'Octicons',
-			author: 'GitHub, Inc.',
-			license: 'MIT',
-			href: 'https://github.com/primer/octicons/blob/main/LICENSE'
-		},
-		{
-			family: 'Simple Icons',
-			author: 'Simple Icons Contributors',
-			license: 'CC0 1.0',
-			href: 'https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md'
-		},
-		{
-			family: 'Simple Line Icons',
-			author: 'Sabbir Ahmed',
-			license: 'MIT',
-			href: 'https://github.com/thesabbir/simple-line-icons/blob/master/LICENSE.md'
-		},
-		{
-			family: 'Tabler Icons',
-			author: 'Paweł Kuna',
-			license: 'MIT',
-			href: 'https://github.com/tabler/tabler-icons/blob/master/LICENSE'
-		},
-		{
-			family: 'Material Line Icons (line-md)',
-			author: 'Vjacheslav Trushkin',
-			license: 'MIT',
-			href: 'https://github.com/cyberalien/line-md/blob/main/license.txt'
-		},
-		{
-			family: 'Keyline Icons',
-			author: 'Keyline Icons',
-			license: 'MIT',
-			href: 'https://github.com/keyline-icons/keyline-icons/blob/main/LICENSE'
-		}
-]
+	{
+		family: 'Lucide',
+		author: 'Lucide Contributors / Cole Bemis',
+		license: 'ISC',
+		href: 'https://github.com/lucide-icons/lucide/blob/main/LICENSE'
+	},
+	{
+		family: 'Phosphor Icons',
+		author: 'Tobias Fried & Helena Zhang',
+		license: 'MIT',
+		href: 'https://github.com/phosphor-icons/core/blob/main/LICENSE'
+	},
+	{
+		family: 'Remix Icon',
+		author: 'Remix Design',
+		license: 'Apache 2.0',
+		href: 'https://github.com/Remix-Design/RemixIcon/blob/master/License'
+	},
+	{
+		family: 'Iconoir',
+		author: 'Luca Burgio & Iconoir Team',
+		license: 'MIT',
+		href: 'https://github.com/iconoir-icons/iconoir/blob/main/LICENSE'
+	},
+	{
+		family: 'Ant Design Icons',
+		author: 'Ant Financial / Ant Design Team',
+		license: 'MIT',
+		href: 'https://github.com/ant-design/ant-design-icons/blob/master/LICENSE'
+	},
+	{
+		family: 'CoreUI Icons',
+		author: 'CoreUI (Łukasz Holeczek)',
+		license: 'CC BY 4.0',
+		href: 'https://github.com/coreui/coreui-icons/blob/main/LICENSE'
+	},
+	{
+		family: 'Famicons',
+		author: 'Family.js Team (fork of Ionicons)',
+		license: 'MIT',
+		href: 'https://github.com/familyjs/famicons/blob/main/LICENSE'
+	},
+	{
+		family: 'Circum Icons',
+		author: 'Klarr Agency / Klaus Nygård',
+		license: 'MPL 2.0',
+		href: 'https://github.com/Klarr-Agency/Circum-Icons/blob/main/LICENSE'
+	},
+	{
+		family: 'Boxicons',
+		author: 'Atisa (atisawd)',
+		license: 'MIT',
+		href: 'https://github.com/atisawd/boxicons/blob/master/LICENSE'
+	},
+	{
+		family: 'css.gg',
+		author: 'Astrit Malsija',
+		license: 'MIT',
+		href: 'https://github.com/astrit/css.gg/blob/master/LICENSE'
+	},
+	{
+		family: 'Feather',
+		author: 'Cole Bemis & Feather Contributors',
+		license: 'MIT',
+		href: 'https://github.com/feathericons/feather/blob/main/LICENSE'
+	},
+	{
+		family: 'Font Awesome Free',
+		author: 'Fonticons, Inc.',
+		license: 'CC BY 4.0 · OFL 1.1 · MIT',
+		href: 'https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt'
+	},
+	{
+		family: 'Heroicons',
+		author: 'Tailwind Labs',
+		license: 'MIT',
+		href: 'https://github.com/tailwindlabs/heroicons/blob/master/LICENSE'
+	},
+	{
+		family: 'Octicons',
+		author: 'GitHub, Inc.',
+		license: 'MIT',
+		href: 'https://github.com/primer/octicons/blob/main/LICENSE'
+	},
+	{
+		family: 'Simple Icons',
+		author: 'Simple Icons Contributors',
+		license: 'CC0 1.0',
+		href: 'https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md'
+	},
+	{
+		family: 'Simple Line Icons',
+		author: 'Sabbir Ahmed',
+		license: 'MIT',
+		href: 'https://github.com/thesabbir/simple-line-icons/blob/master/LICENSE.md'
+	},
+	{
+		family: 'Tabler Icons',
+		author: 'Paweł Kuna',
+		license: 'MIT',
+		href: 'https://github.com/tabler/tabler-icons/blob/master/LICENSE'
+	},
+	{
+		family: 'Material Line Icons (line-md)',
+		author: 'Vjacheslav Trushkin',
+		license: 'MIT',
+		href: 'https://github.com/cyberalien/line-md/blob/main/license.txt'
+	},
+	{
+		family: 'Keyline Icons',
+		author: 'Keyline Icons',
+		license: 'MIT',
+		href: 'https://github.com/keyline-icons/keyline-icons/blob/main/LICENSE'
+	}
+];

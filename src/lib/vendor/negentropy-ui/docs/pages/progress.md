@@ -109,7 +109,7 @@ as storage used rather than a task that finishes, use Meter.
 
 <DemoShow
   title="Tones"
-  description="tone on the track recolours the indicator through the group/progress scope."
+  description="tone on the track recolours the indicator through its data-tone attribute."
   source={progressTonesRaw}
   component={ProgressTones}
 />
@@ -143,9 +143,9 @@ as storage used rather than a task that finishes, use Meter.
 
 <PropsTable caption="ProgressTrack tone" rows={toneRows} />
 
-`tone` is published on the track as `data-tone` inside a `group/progress`
-scope, so the indicator picks it up with
-`group-data-[tone=success]/progress:bg-success`.
+`tone` is published on the track as `data-tone`, and `fractalstyler.css` colours
+the indicator from it:
+`[data-slot="progress-track"][data-tone="success"] [data-slot="progress-indicator"]`.
 
 State attributes for styling, present on every part: `data-indeterminate`
 while the value is null, `data-progressing` while it is below `max`, and

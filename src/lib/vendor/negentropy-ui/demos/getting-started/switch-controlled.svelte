@@ -4,7 +4,7 @@
   let notifications = $state(true)
 </script>
 
-<label class="flex items-center gap-3 text-sm text-fg">
+<label class="row ycenter gap-md text-sm text-primary">
   <Switch bind:checked={notifications} />
   Notifications {notifications ? "on" : "off"}
 </label>

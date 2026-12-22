@@ -117,8 +117,9 @@ the first enabled radio.
 
 <Section id="variants" title="Variants">
 
-Radio has one visual axis, `size`; the dot reads it through a named Tailwind group.
-The group stacks vertically by default — pass `class="flex-row"` for a horizontal row.
+Radio has one visual axis, `size`, set on each Radio as `data-size`; the dot's
+diameter follows it. The group stacks vertically by default (`box`) — pass
+`class="row"` for a horizontal row.
 
 <PropsTable caption="size" rows={sizeRows} />
 

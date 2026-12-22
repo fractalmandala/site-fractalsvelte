@@ -26,7 +26,7 @@ export const rootRows: PropRow[] = [
 
 export const trackRows: PropRow[] = [
   { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Height and inner padding of the rail." },
-  { name: "tone", type: '"accent" | "success" | "warning" | "danger"', default: '"accent"', description: "Colour handed to the indicator through group/progress." },
+  { name: "tone", type: '"accent" | "success" | "warning" | "danger"', default: '"accent"', description: "Colour of the indicator, set on the track as data-tone." },
   { name: "class", type: "string", description: "Merged with the wrapper classes through cn()." },
 ]
 

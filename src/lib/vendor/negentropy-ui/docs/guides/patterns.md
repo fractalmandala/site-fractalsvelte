@@ -14,10 +14,12 @@
   import PatternControlledDialog from "../../demos/patterns/controlled-dialog.svelte"
   import patternControlledDialogRaw from "../../demos/patterns/controlled-dialog.svelte?raw"
 
-  const stateCode = `<!-- ui-sdk exposes state as data attributes; style them in class. -->
-<Switch class="data-[checked]:bg-accent data-[disabled]:opacity-50" />
-<Button class="data-[pending]:cursor-wait">Save</Button>
-<TabsTab class="data-[selected]:text-accent">Account</TabsTab>`
+  const stateCode = `/* your-app.css, after the three Negentropy imports — select on the part's
+   data-slot and its state attribute. */
+[data-slot="switch"][data-checked] { background-color: var(--success); }
+[data-slot="switch"][data-disabled] { opacity: 0.5; }
+[data-slot="button"][data-pending] { cursor: wait; }
+[data-slot="tabs-tab"][data-selected] { color: var(--theme-color); }`
 </script>
 
 <Section id="overview" title="The shape">
@@ -46,9 +48,12 @@ list of tabs and a panel per tab, matched by `value`.
 
 <Section id="styling" title="Class merging and variants">
 
-Variant props like `tone` and `size` pick a preset. Your `class` is merged
-with `cn()` (clsx + tailwind-merge), and on a conflict your class wins — so
-you can override any preset without forking the component.
+Variant props like `tone` and `size` pick a preset of Fractalstyler classes.
+Your `class` is joined to it with `cn()` (clsx), which keeps every class.
+Fractalstyler settles a conflict by cascade order, not by order in `class`:
+within one scale, the larger steps come later, so `radius-full` beats the
+preset's `radius-md` and `px-lg` beats `px-bs`. To override a preset, add the
+class for the step you want, without forking the component.
 
 <DemoShow
   title="Override a preset"
@@ -108,10 +113,11 @@ wrapper to the ui-sdk part. Change callbacks like
 <Section id="state" title="Styling from data attributes">
 
 ui-sdk exposes state as data attributes, not JavaScript. Style them with
-attribute selectors in `class`. There is no `data-state` — the attributes are
-specific, like `data-open` and `data-checked`.
+attribute selectors in your own CSS, loaded after the Negentropy imports. There
+is no `data-state` — the attributes are specific, like `data-open` and
+`data-checked`.
 
-<CodeBlock code={stateCode} lang="svelte" />
+<CodeBlock code={stateCode} lang="css" />
 
 | Attribute                | Meaning                                                        |
 | ------------------------ | -------------------------------------------------------------- |

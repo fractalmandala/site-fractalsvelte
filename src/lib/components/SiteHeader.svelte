@@ -23,9 +23,9 @@
 <header class="app-header bg-surface row ycenter xbetween gap-lg">
 	<a class="logo-link" href="/">
 		{#if dark}
-		<img class="logotype" src="/images/logotype-dark.png" alt="logo"/>
+			<img class="logotype" src="/images/logotype-dark.png" alt="logo" />
 		{:else}
-		<img class="logotype" src="/images/logotype-light.png" alt="logo"/>
+			<img class="logotype" src="/images/logotype-light.png" alt="logo" />
 		{/if}
 	</a>
 	<nav class="header-nav row ycenter gap-bs" aria-label="Packages">

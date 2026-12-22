@@ -99,12 +99,48 @@
 	];
 
 	const motions = [
-		{ name: 'in1', kind: 'in', dur: '50ms', curve: 'cubic-bezier(0.470, 0.000, 0.745, 0.715)', pts: [0.47, 0, 0.745, 0.715] },
-		{ name: 'in2', kind: 'in', dur: '140ms', curve: 'cubic-bezier(0.550, 0.055, 0.675, 0.190)', pts: [0.55, 0.055, 0.675, 0.19] },
-		{ name: 'in3', kind: 'in', dur: '220ms', curve: 'cubic-bezier(0.755, 0.050, 0.855, 0.060)', pts: [0.755, 0.05, 0.855, 0.06] },
-		{ name: 'out1', kind: 'out', dur: '90ms', curve: 'cubic-bezier(0.390, 0.575, 0.565, 1.000)', pts: [0.39, 0.575, 0.565, 1] },
-		{ name: 'out2', kind: 'out', dur: '140ms', curve: 'cubic-bezier(0.215, 0.610, 0.355, 1.000)', pts: [0.215, 0.61, 0.355, 1] },
-		{ name: 'out3', kind: 'out', dur: '220ms', curve: 'cubic-bezier(0.230, 1.000, 0.320, 1.000)', pts: [0.23, 1, 0.32, 1] }
+		{
+			name: 'in1',
+			kind: 'in',
+			dur: '50ms',
+			curve: 'cubic-bezier(0.470, 0.000, 0.745, 0.715)',
+			pts: [0.47, 0, 0.745, 0.715]
+		},
+		{
+			name: 'in2',
+			kind: 'in',
+			dur: '140ms',
+			curve: 'cubic-bezier(0.550, 0.055, 0.675, 0.190)',
+			pts: [0.55, 0.055, 0.675, 0.19]
+		},
+		{
+			name: 'in3',
+			kind: 'in',
+			dur: '220ms',
+			curve: 'cubic-bezier(0.755, 0.050, 0.855, 0.060)',
+			pts: [0.755, 0.05, 0.855, 0.06]
+		},
+		{
+			name: 'out1',
+			kind: 'out',
+			dur: '90ms',
+			curve: 'cubic-bezier(0.390, 0.575, 0.565, 1.000)',
+			pts: [0.39, 0.575, 0.565, 1]
+		},
+		{
+			name: 'out2',
+			kind: 'out',
+			dur: '140ms',
+			curve: 'cubic-bezier(0.215, 0.610, 0.355, 1.000)',
+			pts: [0.215, 0.61, 0.355, 1]
+		},
+		{
+			name: 'out3',
+			kind: 'out',
+			dur: '220ms',
+			curve: 'cubic-bezier(0.230, 1.000, 0.320, 1.000)',
+			pts: [0.23, 1, 0.32, 1]
+		}
 	];
 
 	let runs = $state<Record<string, boolean>>(
@@ -165,8 +201,16 @@
 						data-variant="primary"
 						data-shape="square">DOCS</a
 					>
-                    <a href="https://www.npmjs.com/package/@fractaldesign/fractalstyler" target="_blank" rel="noreferrer" class="btn tt-u weight-500" data-variant="outline">NPM</a>
-					<a href="/fractalstyler/classes" class="btn tt-u weight-500" data-variant="outline">CLASSES</a>
+					<a
+						href="https://www.npmjs.com/package/@fractaldesign/fractalstyler"
+						target="_blank"
+						rel="noreferrer"
+						class="btn tt-u weight-500"
+						data-variant="outline">NPM</a
+					>
+					<a href="/fractalstyler/classes" class="btn tt-u weight-500" data-variant="outline"
+						>CLASSES</a
+					>
 				</div>
 				<h2 class="page-heading-bs pt-lg">Install</h2>
 				<InstallTabs lines={[{ names: ['@fractaldesign/fractalstyler'], dev: true }]} />
@@ -277,10 +321,7 @@
 								<div class="height-row">
 									{#each heightScale as h (h.name)}
 										<div class="height-item">
-											<div
-												class="height-bar"
-												style:height={`var(--height-${h.name})`}
-											></div>
+											<div class="height-bar" style:height={`var(--height-${h.name})`}></div>
 											<code class="token">--height-{h.name}</code>
 											<span class="text-muted text-xs">{h.value}</span>
 										</div>
@@ -295,13 +336,24 @@
 					<header class="scale-head">
 						<span class="scale-eyebrow">Motion</span>
 						<div class="row ycenter gap-sm">
-							<button type="button" class="btn tt-u weight-500" data-variant="primary" data-shape="square" onclick={() => setAll(true)}>Play all</button>
-							<button type="button" class="btn tt-u weight-500" data-shape="square" onclick={() => setAll(false)}>Reset</button>
+							<button
+								type="button"
+								class="btn tt-u weight-500"
+								data-variant="primary"
+								data-shape="square"
+								onclick={() => setAll(true)}>Play all</button
+							>
+							<button
+								type="button"
+								class="btn tt-u weight-500"
+								data-shape="square"
+								onclick={() => setAll(false)}>Reset</button
+							>
 						</div>
 					</header>
 					<p class="text-muted text-xs">
-						Click a track to run it. Dots travel with the easing and duration of their token;
-						"in" curves accelerate, "out" curves decelerate.
+						Click a track to run it. Dots travel with the easing and duration of their token; "in"
+						curves accelerate, "out" curves decelerate.
 					</p>
 					<div class="grid-3 gap-md">
 						{#each motions as m (m.name)}
@@ -316,7 +368,12 @@
 										{m.dur} · {m.kind === 'in' ? 'accelerates' : 'decelerates'}
 									</span>
 								</div>
-								<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+								<svg
+									class="curve"
+									viewBox="0 0 100 100"
+									preserveAspectRatio="none"
+									aria-hidden="true"
+								>
 									<path d="M0,0 L0,100 L100,100" class="curve-axis" />
 									<path d="M0,100 L100,0" class="curve-ref" />
 									<path d={curvePath(m.pts)} class="curve-line" />

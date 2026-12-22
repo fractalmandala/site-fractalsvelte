@@ -94,9 +94,10 @@ local portrait, so nothing is fetched from the network.
 
 <PropsTable caption="data-loading-status (every part)" rows={loadingStatusRows} />
 
-The wrapper tints the root with `bg-accent-soft` on
-`data-[loading-status=error]`. Override any of it with `class`, which always
-wins.
+`fractalstyler.css` tints the root with the theme colour when
+`data-loading-status="error"`. To change it, add a
+`[data-slot="avatar"][data-loading-status="error"]` rule in your CSS after the
+Negentropy imports.
 
 </Section>
 

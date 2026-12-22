@@ -10,7 +10,8 @@ export const load: PageLoad = ({ params }) => {
 	if (!doc) error(404, 'No such doc');
 
 	const index = animatedDocs.indexOf(doc);
-	const neighbour = (i: number) => (animatedDocs[i] ? { slug: animatedDocs[i].slug, title: animatedDocs[i].title } : null);
+	const neighbour = (i: number) =>
+		animatedDocs[i] ? { slug: animatedDocs[i].slug, title: animatedDocs[i].title } : null;
 
 	const path = `/fractalicons/animated/docs/${doc.slug}`;
 	const seo: Seo = {

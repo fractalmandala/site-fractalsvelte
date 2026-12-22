@@ -6,13 +6,13 @@
   import SwitchControlled from "../../demos/getting-started/switch-controlled.svelte"
   import switchControlledRaw from "../../demos/getting-started/switch-controlled.svelte?raw"
 
-  const npmInstallCode = `# in your own SvelteKit + Tailwind v4 app
-npm install @fractaldesign/negentropy-ui`
+  const npmInstallCode = `# in your own Svelte 5 / SvelteKit app
+npm install @fractaldesign/negentropy-ui @fractaldesign/fractalstyler`
 
-  const npmCssCode = `/* src/app.css — processed by Tailwind v4 */
-@import "tailwindcss";
-@import "@fractaldesign/negentropy-ui/theme.css";
-@source "../node_modules/@fractaldesign/negentropy-ui/dist";`
+  const npmCssCode = `/* src/app.css, or your root layout — once, in this order */
+@import "@fractaldesign/fractalstyler/styles";          /* the system */
+@import "@fractaldesign/negentropy-ui/theme.css";        /* Negentropy's palette, radii and fonts */
+@import "@fractaldesign/negentropy-ui/fractalstyler.css"; /* component parts: states, motion, placement */`
 
   const npmUseCode = `<script lang="ts">
   import { Button } from "@fractaldesign/negentropy-ui/button"
@@ -39,26 +39,28 @@ build. The pages you are reading are the proof.
 
 | Tool | Minimum | Why |
 | --- | --- | --- |
-| Node.js | `20.19+ / 22.12+` | Vite 7 runtime |
-| pnpm | `10+` | workspace install and scripts |
-| Svelte | `5` | runes: `$props`, `$state`, `$bindable` |
-| SvelteKit | `2` | routing and prerender for the docs |
-| Tailwind CSS | `4` | the `@theme inline` token mapping |
+| Svelte | `5.40` | peer dependency; runes: `$props`, `$state`, `$bindable` |
+| Fractalstyler | `2.2` | the classes and roles every component is styled with |
+| Node.js | `20.19+ / 22.12+` | Vite 8, to build your app (and this docs site) |
+| pnpm | `10+` | only to work on this repo |
+
+There is no Tailwind and no CSS build step.
 
 </Section>
 
 <Section id="installation" title="Installation">
 
-To use Negentropy UI in your own SvelteKit + Tailwind v4 app, install it from
-npm. `svelte ^5` is a peer dependency; the ui-sdk pair and the two class-merging
-helpers, `clsx` and `tailwind-merge`, come in as dependencies. There are no
-other runtime dependencies.
+To use Negentropy UI in your own Svelte 5 or SvelteKit app, install it from npm
+with Fractalstyler. `svelte ^5` is a peer dependency; the ui-sdk pair, `clsx` and
+Fractalstyler come in as dependencies. Your app imports Fractalstyler's
+stylesheet itself, so install it alongside: strict installers such as pnpm do
+not expose a dependency's dependencies to your app.
 
 <CodeBlock code={npmInstallCode} lang="bash" />
 
-Import the theme and scan the package in your Tailwind-processed CSS so its
-utility classes are generated, then import a component from its subpath (or the
-root entry).
+Import the three stylesheets once, in this order. `fractalstyler.css` resets
+native button and input paint and styles the ui-sdk states, so it goes last.
+Then import a component from its subpath (or the root entry).
 
 <CodeBlock code={npmCssCode} lang="css" />
 

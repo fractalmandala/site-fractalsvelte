@@ -202,7 +202,6 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 	IconSize,
 	AnimationTrigger
 } from '@fractaldesign/icons';`;
-
 </script>
 
 <section class="content-section narrow-half">
@@ -266,8 +265,8 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 			</table>
 		</div>
 		<p>
-			Names are camelCased from the upstream file name. An icon whose name starts with a digit
-			gets an <em>icon</em> prefix, so a <em>24-hours</em> file becomes
+			Names are camelCased from the upstream file name. An icon whose name starts with a digit gets
+			an <em>icon</em> prefix, so a <em>24-hours</em> file becomes
 			<em>re24HoursLine</em>. Counts are per family and do not include the alias copy.
 		</p>
 		<h2>Props</h2>
@@ -316,30 +315,26 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 		</p>
 		<ul>
 			<li>
-				Color is automatic. Every icon paints with <em>currentColor</em>,
-				both fill and stroke, so it inherits the surrounding text color. Change <em>color</em> anywhere
-				up the tree and the icon follows.
+				Color is automatic. Every icon paints with <em>currentColor</em>, both fill and stroke, so
+				it inherits the surrounding text color. Change <em>color</em> anywhere up the tree and the icon
+				follows.
 			</li>
 			<li>
-				A <em>.fractalicon</em> class sits on every icon's SVG, plus <em>part="icon"</em> for shadow-DOM <em>::part()</em> styling. Easy targetting without the <em>:global</em> gymnastics.
+				A <em>.fractalicon</em> class sits on every icon's SVG, plus <em>part="icon"</em> for
+				shadow-DOM <em>::part()</em> styling. Easy targetting without the <em>:global</em> gymnastics.
 			</li>
 		</ul>
 		<CodeBlock title="Styling from the parent" code={styling} lang="svelte" />
 		<h2>Advanced Usage</h2>
-		<p>
-			Store icons in variables, arrays, maps or props and render them dynamically.
-		</p>
+		<p>Store icons in variables, arrays, maps or props and render them dynamically.</p>
 		<CodeBlock title="Dynamic icon" code={asData} lang="svelte" />
 		<h2>Licenses</h2>
 		<p>
 			The wrapping code, Svelte components and generation tooling are
-			<a
-				class="link"
-				href="https://opensource.org/licenses/MIT"
-				target="_blank"
-				rel="noreferrer">MIT licensed</a
-			>. Every icon set stays under its own upstream license — retain the relevant attribution
-			when redistributing.
+			<a class="link" href="https://opensource.org/licenses/MIT" target="_blank" rel="noreferrer"
+				>MIT licensed</a
+			>. Every icon set stays under its own upstream license — retain the relevant attribution when
+			redistributing.
 		</p>
 		<div class="scroll-x border radius-sm">
 			<table class="wfull text-md">
@@ -373,9 +368,8 @@ import { luActivity } from '@fractaldesign/icons/lucide';
 			</table>
 		</div>
 		<p>
-			<strong>Simple Icons</strong> — the icon files are CC0, but the brands
-			they depict are trademarks of their respective owners. Use them to refer to the brand, not to
-			imply endorsement.
+			<strong>Simple Icons</strong> — the icon files are CC0, but the brands they depict are trademarks
+			of their respective owners. Use them to refer to the brand, not to imply endorsement.
 		</p>
 	</article>
 </section>

@@ -23,11 +23,15 @@ const external = /^(fp(__|-lang--|$)|fractalicon$|footnotes$|svelte-[a-z0-9]+$)/
 // The site's own stylesheet partials and the few components that keep a scoped
 // <style> block define classes too; they're the site's, not hallucinated names.
 for (const file of fs.readdirSync('src/lib/styles'))
-	for (const m of fs.readFileSync(path.join('src/lib/styles', file), 'utf8').matchAll(/\.([a-zA-Z][\w-]*)/g))
+	for (const m of fs
+		.readFileSync(path.join('src/lib/styles', file), 'utf8')
+		.matchAll(/\.([a-zA-Z][\w-]*)/g))
 		allowed.add(m[1]);
 for (const file of fs.readdirSync('src', { recursive: true, encoding: 'utf8' })) {
 	if (!file.endsWith('.svelte') || file.startsWith('lib/vendor/')) continue;
-	for (const [, css] of fs.readFileSync(path.join('src', file), 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g))
+	for (const [, css] of fs
+		.readFileSync(path.join('src', file), 'utf8')
+		.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g))
 		for (const m of css.matchAll(/\.([a-zA-Z][\w-]*)/g)) allowed.add(m[1]);
 }
 // The component libraries' pages render each library's own markup: its published
@@ -49,14 +53,16 @@ function collect(names: Set<string>, source: string, file: string) {
 	const css = file.endsWith('.css')
 		? source
 		: [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
-	for (const [, name] of css.matchAll(/\.((?:\\.|[a-zA-Z0-9_-])+)/g)) names.add(name.replace(/\\/g, ''));
+	for (const [, name] of css.matchAll(/\.((?:\\.|[a-zA-Z0-9_-])+)/g))
+		names.add(name.replace(/\\/g, ''));
 }
 for (const lib of LIBRARIES) {
 	const names = new Set<string>();
 	for (const root of [`node_modules/@fractaldesign/${lib}/dist`, `src/lib/vendor/${lib}`]) {
 		if (!fs.existsSync(root)) continue;
 		for (const file of fs.readdirSync(root, { recursive: true, encoding: 'utf8' }))
-			if (/\.(svelte|css|js|ts|md)$/.test(file)) collect(names, fs.readFileSync(path.join(root, file), 'utf8'), file);
+			if (/\.(svelte|css|js|ts|md)$/.test(file))
+				collect(names, fs.readFileSync(path.join(root, file), 'utf8'), file);
 	}
 	libraryClasses.set(lib, names);
 }
@@ -95,4 +101,6 @@ if (unknown.size) {
 		console.error(`unknown class .${name} in ${[...where].join(', ')}`);
 	process.exit(1);
 }
-console.log(`✔ ${pages.length} pages: every class resolves to fractalstyler, the site's styles, or (on a library's pages) that library`);
+console.log(
+	`✔ ${pages.length} pages: every class resolves to fractalstyler, the site's styles, or (on a library's pages) that library`
+);

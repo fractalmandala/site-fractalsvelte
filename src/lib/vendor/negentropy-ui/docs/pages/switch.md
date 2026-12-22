@@ -117,9 +117,9 @@ it's on. `SwitchThumb` stays mounted and slides with the state.
 
 <Section id="variants" title="Variants">
 
-Switch has one visual axis, `size`. The thumb reads the track's size through a named
-Tailwind group, so it always fits and travels the right distance — and it reverses
-under `dir="rtl"`.
+Switch has one visual axis, `size`. The track sets it as `data-size`, and the
+thumb's size and travel follow it, so it always fits and travels the right
+distance — and it reverses under `dir="rtl"`.
 
 <PropsTable caption="size" rows={sizeRows} />
 

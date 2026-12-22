@@ -12,9 +12,12 @@ through.
 Compose the parts inside the root. Tabs is a typical multi-part component: a
 list of tabs and a panel per tab, matched by `value`.
 
-Variant props like `tone` and `size` pick a preset. Your `class` is merged
-with `cn()` (clsx + tailwind-merge), and on a conflict your class wins — so
-you can override any preset without forking the component.
+Variant props like `tone` and `size` pick a preset of Fractalstyler classes.
+Your `class` is joined to it with `cn()` (clsx), which keeps every class.
+Fractalstyler settles a conflict by cascade order, not by order in `class`:
+within one scale, the larger steps come later, so `radius-full` beats the
+preset's `radius-md` and `px-lg` beats `px-bs`. To override a preset, add the
+class for the step you want, without forking the component.
 
 Two snippets give you full control. `render` swaps the element a part renders
 — spread the provided `props` onto your own element to keep the behavior.
@@ -27,8 +30,9 @@ wrapper to the ui-sdk part. Change callbacks like
 `details.cancel()` can stop it.
 
 ui-sdk exposes state as data attributes, not JavaScript. Style them with
-attribute selectors in `class`. There is no `data-state` — the attributes are
-specific, like `data-open` and `data-checked`.
+attribute selectors in your own CSS, loaded after the Negentropy imports. There
+is no `data-state` — the attributes are specific, like `data-open` and
+`data-checked`.
 
 | Attribute                | Meaning                                                        |
 | ------------------------ | -------------------------------------------------------------- |

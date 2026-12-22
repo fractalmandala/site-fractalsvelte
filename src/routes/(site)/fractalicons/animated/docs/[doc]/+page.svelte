@@ -1,5 +1,4 @@
 <script lang="ts">
-
 	import { Icon } from '@fractaldesign/icons';
 	import { luArrowLeft, luArrowRight } from '@fractaldesign/icons/lucide';
 
@@ -13,11 +12,13 @@
 	</header>
 	<!--do not edit "class=sitedocs" do not add to it don't touch it-->
 	<article class="sitedocs">
-		<data.component/>
+		<data.component />
 		<nav class="docs-pagination" aria-label="Animated icons docs">
 			{#if data.previous}
 				<a href="/fractalicons/animated/docs/{data.previous.slug}" class="link-parent box gap-xs">
-					<span class="row ycenter gap-xs text-body text-muted"><Icon icon={luArrowLeft} size={14} /> Previous</span>
+					<span class="row ycenter gap-xs text-body text-muted"
+						><Icon icon={luArrowLeft} size={14} /> Previous</span
+					>
 					<span class="link-title page-heading-bs">{data.previous.title}</span>
 				</a>
 			{:else}
@@ -25,7 +26,9 @@
 			{/if}
 			{#if data.next}
 				<a href="/fractalicons/animated/docs/{data.next.slug}" class="box xright gap-xs">
-					<span class="row ycenter gap-xs text-sm text-muted">Next <Icon icon={luArrowRight} size={14} /></span>
+					<span class="row ycenter gap-xs text-sm text-muted"
+						>Next <Icon icon={luArrowRight} size={14} /></span
+					>
 					<span class="link-title page-heading-bs">{data.next.title}</span>
 				</a>
 			{/if}

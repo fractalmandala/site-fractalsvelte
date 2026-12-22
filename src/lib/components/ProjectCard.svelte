@@ -21,12 +21,22 @@
 			Docs <Icon icon={luArrowRight} size={16} />
 		</a>
 		{#if project.npmlink}
-			<a href={project.npmlink} target="_blank" rel="noreferrer" class="row ycenter gap-sm text-secondary">
+			<a
+				href={project.npmlink}
+				target="_blank"
+				rel="noreferrer"
+				class="row ycenter gap-sm text-secondary"
+			>
 				<Icon icon={reNpmjsLine} size={16} /> npm
 			</a>
 		{/if}
 		{#if project.gitlink}
-			<a href={project.gitlink} target="_blank" rel="noreferrer" class="row ycenter gap-sm text-secondary">
+			<a
+				href={project.gitlink}
+				target="_blank"
+				rel="noreferrer"
+				class="row ycenter gap-sm text-secondary"
+			>
 				<Icon icon={reGithubLine} size={16} /> GitHub
 			</a>
 		{/if}

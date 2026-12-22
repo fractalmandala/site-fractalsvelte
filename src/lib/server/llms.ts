@@ -65,12 +65,25 @@ export function llmsFull() {
 	for (const slug of ['fractalsvelte-ui', 'fractalsvelte-shadcn', 'negentropy-ui']) {
 		out.push(`## ${slug} component reference`, '');
 		for (const c of componentsFor(slug)) {
-			out.push(`### ${c.title}`, '', c.description ?? '', `Docs: ${absolute(`/${slug}/${c.slug}`)}`, '');
+			out.push(
+				`### ${c.title}`,
+				'',
+				c.description ?? '',
+				`Docs: ${absolute(`/${slug}/${c.slug}`)}`,
+				''
+			);
 			if (slug === 'fractalsvelte-ui') {
 				const api = vendorRaw[`/src/lib/vendor/fractalsvelte-ui/docs/${c.slug}/api.md`] ?? '';
-				out.push(api.replace(/^# .*\n/, '').replace(/^## /gm, '#### ').trim(), '');
+				out.push(
+					api
+						.replace(/^# .*\n/, '')
+						.replace(/^## /gm, '#### ')
+						.trim(),
+					''
+				);
 			}
-			if (slug === 'fractalsvelte-shadcn') out.push(plain(`/src/content/components/${slug}/${c.slug}.md`), '');
+			if (slug === 'fractalsvelte-shadcn')
+				out.push(plain(`/src/content/components/${slug}/${c.slug}.md`), '');
 		}
 	}
 	return out.join('\n');

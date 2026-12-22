@@ -51,7 +51,8 @@ function build(): SitePage[] {
 		{
 			path: '/',
 			name: 'fractalsvelte',
-			description: 'Svelte 5 and SvelteKit packages: a styling system, two component libraries, icons and negentropy-ui.',
+			description:
+				'Svelte 5 and SvelteKit packages: a styling system, two component libraries, icons and negentropy-ui.',
 			section: 'Overview',
 			card: {
 				caption: 'The suite',
@@ -78,7 +79,12 @@ function build(): SitePage[] {
 	];
 
 	// Overview pages for the other four packages (fractalstyler's is above).
-	for (const slug of ['fractalsvelte-ui', 'fractalsvelte-shadcn', 'fractalicons', 'negentropy-ui']) {
+	for (const slug of [
+		'fractalsvelte-ui',
+		'fractalsvelte-shadcn',
+		'fractalicons',
+		'negentropy-ui'
+	]) {
 		const project = findProject(slug);
 		if (!project) throw new Error(`${slug} is missing from projects.json`);
 		pages.push({
@@ -99,7 +105,8 @@ function build(): SitePage[] {
 	pages.push({
 		path: '/fractalstyler/classes',
 		name: 'fractalstyler: class registry',
-		description: 'Search every fractalstyler class by name, stylesheet, declaration or description.',
+		description:
+			'Search every fractalstyler class by name, stylesheet, declaration or description.',
 		section: 'fractalstyler docs',
 		card: {
 			caption: 'Reference',

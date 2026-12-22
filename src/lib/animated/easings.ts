@@ -47,8 +47,8 @@ export const EASING_PRESETS: EasingPreset[] = [
 	{ id: 'easeInOutBack', label: 'easeInOutBack', group: 'Back', bezier: [0.68, -0.6, 0.32, 1.6] }
 ];
 
-export const EASING_GROUPS: { group: string; presets: EasingPreset[] }[] =
-	EASING_PRESETS.reduce((acc, p) => {
+export const EASING_GROUPS: { group: string; presets: EasingPreset[] }[] = EASING_PRESETS.reduce(
+	(acc, p) => {
 		let g = acc.find((x) => x.group === p.group);
 		if (!g) {
 			g = { group: p.group, presets: [] };
@@ -56,7 +56,9 @@ export const EASING_GROUPS: { group: string; presets: EasingPreset[] }[] =
 		}
 		g.presets.push(p);
 		return acc;
-	}, [] as { group: string; presets: EasingPreset[] }[]);
+	},
+	[] as { group: string; presets: EasingPreset[] }[]
+);
 
 const r2 = (n: number): number => Math.round(n * 100) / 100;
 

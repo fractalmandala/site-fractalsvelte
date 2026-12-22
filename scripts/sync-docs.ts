@@ -62,8 +62,10 @@ type NpmDoc = {
 	readme?: string;
 };
 
-const registry: Record<string, { version: string; description: string; license: string; published: string }> =
-	{};
+const registry: Record<
+	string,
+	{ version: string; description: string; license: string; published: string }
+> = {};
 for (const [name, blobBase] of Object.entries(PACKAGES)) {
 	const res = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2f')}`);
 	if (!res.ok) throw new Error(`${name}: registry responded ${res.status}`);

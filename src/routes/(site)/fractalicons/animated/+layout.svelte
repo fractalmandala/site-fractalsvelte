@@ -5,14 +5,13 @@
 	import Toc from '#lib/components/Toc.svelte';
 	import { rail } from '#lib/animated/rail.svelte.js';
 	import type { TocEntry } from '#lib/content.js';
-	import RightShare from '#lib/components/RightShareButtons.svelte'
+	import RightShare from '#lib/components/RightShareButtons.svelte';
 
 	let { children } = $props();
 
 	const current = $derived(page.params.family as string | undefined);
 	const isDocRoute = $derived(page.route.id === '/(site)/fractalicons/animated/docs/[doc]');
 	const toc = $derived((page.data as { toc?: TocEntry[] }).toc ?? []);
-
 </script>
 
 <aside class="sidebar-left py-xl pr-md">
@@ -21,7 +20,8 @@
 			<div class="box">
 				<a
 					href="/fractalicons/animated"
-					class="nav-link {page.url.pathname === '/fractalicons/animated' ? 'text-theme' : ''}">Overview</a
+					class="nav-link {page.url.pathname === '/fractalicons/animated' ? 'text-theme' : ''}"
+					>Overview</a
 				>
 				{#each FAMILIES as fam (fam.id)}
 					{@const active = current === fam.id}
@@ -63,11 +63,10 @@
 		{#if toc.length}
 			<Toc entries={toc} />
 		{/if}
-		<RightShare/>
+		<RightShare />
 	</aside>
 {:else if rail.content}
 	<aside class="sidebar-right py-xl">
 		{@render rail.content()}
 	</aside>
 {/if}
-

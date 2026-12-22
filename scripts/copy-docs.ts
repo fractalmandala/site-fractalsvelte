@@ -498,6 +498,12 @@ const noDemo: string[] = [];
 
 	// Its theme sets the palette on :root, which would recolour the whole site; scope it
 	// to [data-negentropy], the attribute on every live demo.
+	// The demos' utility classes (flex, gap-3, text-fg …), generated in the package by
+	// scripts/build-utilities.mjs; their names don't collide with fractalstyler's.
+	const utilities = need('negentropy-ui/src/lib/utilities.css');
+	if (existsSync(abs(utilities)))
+		vendored.push({ rel: 'negentropy-ui/utilities.css', contents: await read(utilities) });
+
 	const theme = need('negentropy-ui/src/lib/theme.css');
 	if (existsSync(abs(theme))) {
 		const scoped = (await read(theme))

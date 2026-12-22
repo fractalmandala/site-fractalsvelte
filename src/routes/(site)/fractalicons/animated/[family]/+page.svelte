@@ -373,12 +373,4 @@
 	.icon-tile:hover {
 		background: var(--state-hover);
 	}
-	.icon-tile.selected {
-		background: var(--state-selected);
-		outline: 2px solid var(--theme-color);
-		outline-offset: -1px;
-	}
-	.preview-box {
-		flex-shrink: 0;
-	}
 </style>

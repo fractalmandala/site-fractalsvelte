@@ -19,7 +19,7 @@
     "status": "published",
     "gitlink": "https://github.com/fractalmandala/fractalsvelte-ui",
     "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalsvelte-ui",
-    "description": "Zero-CSS, accessible Svelte 5 compound components built on Bits UI and styled only with fractalstyler classes. 50 component families, each on its own subpath.",
+    "description": "Zero-CSS, accessible Svelte 5 compound components built on Bits UI and styled only with fractalstyler classes. Use it when your app uses fractalstyler, or will: it is the fractaldesign component library going forward.",
     "install": [
       "@fractaldesign/fractalsvelte-ui",
       "@fractaldesign/fractalstyler"
@@ -34,7 +34,7 @@
     "status": "published",
     "gitlink": "https://github.com/fractalmandala/fractalsvelte-shadcn",
     "npmlink": "https://www.npmjs.com/package/@fractaldesign/fractalsvelte-shadcn",
-    "description": "The shadcn-svelte components rebuilt with zero Tailwind: Bits UI, plain CSS and bundled fractalstyler layers, with unified variant, size and shape props plus an agent skill and MCP server.",
+    "description": "The shadcn-svelte components rebuilt with zero Tailwind, styles bundled in, plus an agent skill and MCP server. Use it when your app does not use fractalstyler; its components are moving into fractalsvelte-ui over time.",
     "install": [
       "@fractaldesign/fractalsvelte-shadcn"
     ],

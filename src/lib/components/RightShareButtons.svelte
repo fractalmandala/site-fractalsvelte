@@ -1,5 +1,4 @@
 <script lang="ts">
-
 	import { page } from '$app/state';
 	import MDLogo from '#lib/icons/md-logo.svelte';
 	import CopyButton from '#lib/icons/copy.svelte';
@@ -12,7 +11,9 @@
 
 	async function copyPage() {
 		const data = page.data as { title?: string; description?: string };
-		const source = await fetch(`/fractalicons/animated/docs/${page.params.doc}.md`).then((r) => r.text());
+		const source = await fetch(`/fractalicons/animated/docs/${page.params.doc}.md`).then((r) =>
+			r.text()
+		);
 		const body = source.replace(/^---\n[\s\S]*?\n---\n/, '').trimStart();
 		await navigator.clipboard.writeText(`# ${data.title}\n\n${data.description}\n\n${body}`);
 		notify('Page copied as Markdown.');
@@ -24,40 +25,39 @@ Help me understand how to use it. Be ready to explain concepts, give examples, s
 		await navigator.clipboard.writeText(prompt);
 		notify('Prompt copied! Open your Agent app and paste prompt.');
 	}
-
 </script>
 
-	{#if page.params.doc}
-		<div class="nav-section mt-lg bt pt-bs">
-			<a
-				class="btn row gap-xs ycenter text-secondary"
-				data-variant="ghost"
-				data-size="sm"
-				href="/fractalicons/animated/docs/{page.params.doc}.md"
-				target="_blank"
-				rel="noopener"
-			>
-				<MDLogo />
-				View as Markdown
-			</a>
-			<button
-				class="button row gap-xs ycenter xleft text-secondary mt-sm"
-				data-variant="ghost"
-				data-size="sm"
-				onclick={copyPage}
-			>
-				<CopyButton />
-				Copy this Page
-			</button>
-			<button
-				class="button row gap-xs ycenter xleft text-secondary mt-sm"
-				data-variant="ghost"
-				data-size="sm"
-				onclick={sharePrompt}
-			>
-				<Agent />
-				Share with Agent
-			</button>
-			<p class="text-sm text-muted mt-sm" aria-live="polite">{status}</p>
-		</div>
-	{/if}
+{#if page.params.doc}
+	<div class="nav-section mt-lg bt pt-bs">
+		<a
+			class="btn row gap-xs ycenter text-secondary"
+			data-variant="ghost"
+			data-size="sm"
+			href="/fractalicons/animated/docs/{page.params.doc}.md"
+			target="_blank"
+			rel="noopener"
+		>
+			<MDLogo />
+			View as Markdown
+		</a>
+		<button
+			class="button row gap-xs ycenter xleft text-secondary mt-sm"
+			data-variant="ghost"
+			data-size="sm"
+			onclick={copyPage}
+		>
+			<CopyButton />
+			Copy this Page
+		</button>
+		<button
+			class="button row gap-xs ycenter xleft text-secondary mt-sm"
+			data-variant="ghost"
+			data-size="sm"
+			onclick={sharePrompt}
+		>
+			<Agent />
+			Share with Agent
+		</button>
+		<p class="text-sm text-muted mt-sm" aria-live="polite">{status}</p>
+	</div>
+{/if}

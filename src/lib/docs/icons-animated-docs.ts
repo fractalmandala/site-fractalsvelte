@@ -14,8 +14,14 @@ type DocMeta = {
 };
 type DocModule = { default: Component; metadata: DocMeta; plugin_data?: PluginData };
 
-const modules = import.meta.glob<DocModule>(['/docs/fractalicons/icons-animated/*.md', '!/docs/fractalicons/icons-animated/README.md'], { eager: true });
-const rawModules = import.meta.glob<string>(['/docs/fractalicons/icons-animated/*.md', '!/docs/fractalicons/icons-animated/README.md'], { query: '?raw', import: 'default', eager: true });
+const modules = import.meta.glob<DocModule>(
+	['/docs/fractalicons/icons-animated/*.md', '!/docs/fractalicons/icons-animated/README.md'],
+	{ eager: true }
+);
+const rawModules = import.meta.glob<string>(
+	['/docs/fractalicons/icons-animated/*.md', '!/docs/fractalicons/icons-animated/README.md'],
+	{ query: '?raw', import: 'default', eager: true }
+);
 
 export type AnimatedDoc = {
 	slug: string;
@@ -44,18 +50,21 @@ export const animatedDocs: AnimatedDoc[] = Object.entries(modules)
 export const findAnimatedDoc = (slug: string) => animatedDocs.find((d) => d.slug === slug);
 
 /** The docs grouped in reading order: a group appears where its first page does. */
-export const animatedDocGroups = animatedDocs.reduce<{ name: string; label: string; docs: AnimatedDoc[] }[]>(
-	(groups, doc) => {
-		let group = groups.find((g) => g.name === doc.group);
-		if (!group) {
-			group = { name: doc.group, label: doc.group.charAt(0).toUpperCase() + doc.group.slice(1), docs: [] };
-			groups.push(group);
-		}
-		group.docs.push(doc);
-		return groups;
-	},
-	[]
-);
+export const animatedDocGroups = animatedDocs.reduce<
+	{ name: string; label: string; docs: AnimatedDoc[] }[]
+>((groups, doc) => {
+	let group = groups.find((g) => g.name === doc.group);
+	if (!group) {
+		group = {
+			name: doc.group,
+			label: doc.group.charAt(0).toUpperCase() + doc.group.slice(1),
+			docs: []
+		};
+		groups.push(group);
+	}
+	group.docs.push(doc);
+	return groups;
+}, []);
 
 /** The markdown source of one doc, as written in the repository. */
 export const findRawMarkdown = (slug: string): string | undefined => {

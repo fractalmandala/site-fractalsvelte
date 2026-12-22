@@ -429,7 +429,7 @@
 
 <span class="mascotgl {className}" class:mascotgl-compact={compact}>
 	{#if useGL && ready}
-		<svg class="mascotgl-spacer" width=32 height=32 role="img" aria-label={alt}></svg>
+		<svg class="mascotgl-spacer" width="32" height="32" role="img" aria-label={alt}></svg>
 	{:else}
 		<Mascot {size} {alt} />
 	{/if}

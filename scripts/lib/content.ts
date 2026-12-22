@@ -12,7 +12,7 @@ export const INTERNAL_LINKS: Record<string, string> = {
 	'https://www.npmjs.com/package/@fractaldesign/fractalsvelte-shadcn': '/fractalsvelte-shadcn',
 	'https://www.npmjs.com/package/@fractaldesign/icons': '/fractalicons',
 	'https://www.npmjs.com/package/@fractaldesign/icons-animated': '/fractalicons',
-	'https://www.npmjs.com/package/@fractaldesign/negentropy-ui': '/negentropy-ui',
+	'https://www.npmjs.com/package/@fractaldesign/negentropy-ui': '/negentropy-ui'
 };
 
 const yaml = (value: unknown) => JSON.stringify(value);

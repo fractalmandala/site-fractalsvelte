@@ -27,9 +27,9 @@
 				{#each group.links as link (link.slug)}
 					{@const href = `${base}/${link.slug}`}
 					{@const active = normalizedPath === href.replace(/\/+$/, '')}
-						<a {href} class={linkClass(active, true)} aria-current={active ? 'page' : undefined}>
-							<span class="truncate">{link.name}</span>
-						</a>
+					<a {href} class={linkClass(active, true)} aria-current={active ? 'page' : undefined}>
+						<span class="truncate">{link.name}</span>
+					</a>
 				{/each}
 			</div>
 		</div>

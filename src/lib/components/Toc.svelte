@@ -12,5 +12,5 @@
 				<a href="#{entry.id}" class="toc-link">{entry.text}</a>
 			</div>
 		{/each}
-		</div>
+	</div>
 </nav>
