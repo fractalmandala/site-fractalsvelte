@@ -6,10 +6,10 @@
 		"published": "2026-12-22T17:49:33.460Z"
 	},
 	"@fractaldesign/fractalsvelte-ui": {
-		"version": "3.0.0",
+		"version": "3.1.0",
 		"description": "Zero-CSS accessible Svelte 5 compound component library built on Bits UI and styled strictly with Fractalstyler.",
 		"license": "MIT",
-		"published": "2026-12-20T02:02:47.032Z"
+		"published": "2026-12-25T14:20:23.202Z"
 	},
 	"@fractaldesign/fractalsvelte-shadcn": {
 		"version": "0.0.2",

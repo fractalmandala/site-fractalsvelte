@@ -12,8 +12,8 @@ importers:
         specifier: ^0.0.2
         version: 0.0.2(@sveltejs/kit@3.0.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(zod@4.6.7)
       '@fractaldesign/fractalsvelte-ui':
-        specifier: ^3.0.0
-        version: 3.0.0(@fractaldesign/fractalstyler@2.2.1(svelte@5.57.2)(zod@4.6.7))(@internationalized/date@3.12.4)(@sveltejs/kit@3.0.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)
+        specifier: ^3.1.0
+        version: 3.1.0(@fractaldesign/fractalstyler@2.2.1(svelte@5.57.2)(zod@4.6.7))(@internationalized/date@3.12.4)(@sveltejs/kit@3.0.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)
       '@fractaldesign/icons':
         specifier: ^0.1.1
         version: 0.1.1(svelte@5.57.2)
@@ -132,8 +132,8 @@ packages:
     peerDependencies:
       svelte: ^5.0.0
 
-  '@fractaldesign/fractalsvelte-ui@3.0.0':
-    resolution: {integrity: sha512-7n6T7eK+wt6n5WUHK9d9IUTMEoJvkPGD9bLFqP00pM3K9IJWv32aQgazXegHuRpwYlhCYzhv2m7eAvPRP7HwrA==}
+  '@fractaldesign/fractalsvelte-ui@3.1.0':
+    resolution: {integrity: sha512-GXBsmfvihVh8CrjJJROJw16p/cEDGd09sQdveJSa+TJMvhkI/AlcTz5Y3VWFlGMr6lbiHmPgQhoPAuhoa1T6ww==}
     engines: {node: '>=22.18'}
     peerDependencies:
       '@fractaldesign/fractalstyler': ^2.0.0
@@ -145,12 +145,6 @@ packages:
 
   '@fractaldesign/icons-animated@0.2.0':
     resolution: {integrity: sha512-R+GJH2cQSmi1v04Wza6pC4r/ZYYC7MrsrwrxMwe8hEXk6jGq8DalHorOrvmD/z4+rriKmnKILVnEnmg4h3AxfQ==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      svelte: ^5.0.0
-
-  '@fractaldesign/icons@0.1.0':
-    resolution: {integrity: sha512-lNeQKb3dfVvHvfGND4+9F3dmM60h7Ni2JYPKrmIgzrUMCeQth4LsV1Rzt5q2daqjc1JIno6s/Er+RYpTzDckQg==}
     engines: {node: '>=18'}
     peerDependencies:
       svelte: ^5.0.0
@@ -1845,10 +1839,10 @@ snapshots:
       - '@sveltejs/kit'
       - zod
 
-  '@fractaldesign/fractalsvelte-ui@3.0.0(@fractaldesign/fractalstyler@2.2.1(svelte@5.57.2)(zod@4.6.7))(@internationalized/date@3.12.4)(@sveltejs/kit@3.0.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)':
+  '@fractaldesign/fractalsvelte-ui@3.1.0(@fractaldesign/fractalstyler@2.2.1(svelte@5.57.2)(zod@4.6.7))(@internationalized/date@3.12.4)(@sveltejs/kit@3.0.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)':
     dependencies:
       '@fractaldesign/fractalstyler': 2.2.1(svelte@5.57.2)(zod@4.6.7)
-      '@fractaldesign/icons': 0.1.0(svelte@5.57.2)
+      '@fractaldesign/icons': 0.1.1(svelte@5.57.2)
       bits-ui: 2.24.2(@internationalized/date@3.12.4)(@sveltejs/kit@3.0.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(sass@1.105.1)))(svelte@5.57.2)
       svelte: 5.57.2
     optionalDependencies:
@@ -1857,10 +1851,6 @@ snapshots:
       - '@sveltejs/kit'
 
   '@fractaldesign/icons-animated@0.2.0(svelte@5.57.2)':
-    dependencies:
-      svelte: 5.57.2
-
-  '@fractaldesign/icons@0.1.0(svelte@5.57.2)':
     dependencies:
       svelte: 5.57.2
 

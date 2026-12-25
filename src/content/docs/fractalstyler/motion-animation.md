@@ -42,6 +42,12 @@ The composite tokens pair them, and are what the rest of the system uses (`trans
 
 Spring-timed motion multiplies its duration by `--motion-scale`. Under `prefers-reduced-motion: reduce`, and with `data-motion="off"`, that scale is 0.
 
+```css
+--stagger: 60ms;
+```
+
+`.anim-in` and `.reveal` offset each item by `calc(var(--i) * var(--stagger) * var(--motion-scale))` — the caller writes `--i` from a `{@const}` index, and reduced motion collapses the whole delay ladder along with the durations.
+
 ## Springs
 
 `.spring` is a spring-timed transition on the common animating properties (translate, scale, rotate, transform, opacity, colours, box-shadow, filter, width, height, and grid-template rows/columns). Duration is `calc(var(--spring-ms) * var(--motion-scale))`, easing is `var(--spring)`.
@@ -54,6 +60,13 @@ JavaScript writes the registered custom properties; these classes own the CSS pr
 
 - `.motion` — `translate` from `--mx`/`--my` (CSS pixels), `scale` from `--ms`, `rotate` from `--mr` (degrees), `opacity` from `--mo`
 - `.tilt` — a perspective rotateX/rotateY from `--rx`/`--ry` (degrees)
+
+Rotation on its own, for anything that points at an angle:
+
+- `.rot-45`, `.rot-90`, `.rot-135`, `.rot-180`, `.rot-270` — the fixed steps (a chevron flipped, a plus turned into a cross, an arrow doubled back)
+- `.rot` — `rotate: calc(var(--rot) * 1deg)`, the angle a knob, dial or needle sets at runtime. `--rot` is a bare number of degrees, the same convention as `--mr` in `.motion`
+
+`.motion` rotates too, but it owns translate, scale and opacity along with it, so a dial written through `--mr` would move and fade. Use `.rot` when the only thing that changes is the angle.
 
 ## Enter, pop and reveal
 
@@ -97,7 +110,7 @@ Four original keyframes, plus the enter and indicator set, exposed as classes:
 - `.anim-wave` / `.anim-stretch` - looping scale pulses, staggered by `--i` (for a row of dots or bars)
 - `.anim-slide` - a bar that travels across its box
 
-`.anim-spin`, `.anim-pulse`, and the looping set (`.anim-in`, `.anim-ping`, `.anim-blink`, `.anim-shimmer`, `.anim-wave`, `.anim-stretch`, `.anim-slide`) stop automatically under `prefers-reduced-motion: reduce`.
+`.anim-spin`, `.anim-pulse`, `.anim-fade-in`, `.anim-fade-out`, and the looping set (`.anim-in`, `.anim-ping`, `.anim-blink`, `.anim-shimmer`, `.anim-wave`, `.anim-stretch`, `.anim-slide`) stop automatically under `prefers-reduced-motion: reduce`, which also sets `--motion-scale: 0` for every spring-timed duration.
 
 The keyframes themselves (`spin`, `pulse`, `fade-in`, `fade-out`, and the others in this file) are reusable in your own CSS. There is also a `vibrating` keyframe used by `components.css` for feedback pops.
 

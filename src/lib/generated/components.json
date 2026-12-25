@@ -99,6 +99,86 @@
 			]
 		},
 		{
+			"slug": "animated-counter",
+			"title": "Animated Counter",
+			"parts": [
+				"AnimatedCounter.Root",
+				"AnimatedCounter.Value",
+				"AnimatedCounter.Digits",
+				"AnimatedCounter.Trend"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "Tweens from zero to a target on mount."
+				},
+				{
+					"id": "formats",
+					"description": "Grouped, percent, currency and compact number styles."
+				},
+				{
+					"id": "trend",
+					"description": "Value with an up/down trend chip and signed delta."
+				},
+				{
+					"id": "digits",
+					"description": "Per-character reveal with a stagger."
+				},
+				{
+					"id": "live",
+					"description": "Re-tween whenever the target changes from the controls."
+				},
+				{
+					"id": "enter",
+					"description": "Count only once the value scrolls into view."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/animated-counter.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/animated-counter/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/animated-counter/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/animated-counter/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/animated-counter/+page.svelte"
+			]
+		},
+		{
+			"slug": "app-shell",
+			"title": "AppShell",
+			"parts": [
+				"AppShell.Root",
+				"AppShell.Header",
+				"AppShell.Body",
+				"AppShell.Sidebar",
+				"AppShell.Main",
+				"AppShell.Footer"
+			],
+			"demos": [
+				{
+					"id": "canonical",
+					"description": "header, left rail, main area and footer at full page height."
+				},
+				{
+					"id": "collapsible-rails",
+					"description": "`bind:sidebarOpen` driven by a header toggle, with `dismissable` Escape close."
+				},
+				{
+					"id": "dual-rails",
+					"description": "left navigation rail plus a right table-of-contents rail, clamped content width."
+				},
+				{
+					"id": "contained",
+					"description": "a `fit` shell inside a bounded panel, composed with `Header.Root` as the top strip."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/app-shell.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/app-shell/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/app-shell/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/app-shell/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/app-shell/+page.svelte"
+			]
+		},
+		{
 			"slug": "aspect-ratio",
 			"title": "Aspect Ratio",
 			"parts": [
@@ -124,6 +204,47 @@
 				"packages/fractalsvelte-ui/src/lib/components/aspect-ratio/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/aspect-ratio/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/aspect-ratio/+page.svelte"
+			]
+		},
+		{
+			"slug": "autocomplete",
+			"title": "Autocomplete",
+			"parts": [
+				"Autocomplete.Root",
+				"Autocomplete.Input",
+				"Autocomplete.Empty",
+				"Autocomplete.Portal",
+				"Autocomplete.Content",
+				"Autocomplete.Viewport",
+				"Autocomplete.Group",
+				"Autocomplete.GroupHeading",
+				"Autocomplete.Item",
+				"Autocomplete.Arrow"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "single-value autocomplete with live filtering, leading search icon, and clear button."
+				},
+				{
+					"id": "multiple",
+					"description": "multi-value tag picker accumulating selections in a bound array."
+				},
+				{
+					"id": "groups",
+					"description": "categorized suggestions under group headings with `Autocomplete.Arrow`."
+				},
+				{
+					"id": "empty-state",
+					"description": "`Autocomplete.Empty` row shown when no suggestion matches the typed text."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/autocomplete.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/autocomplete/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/autocomplete/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/autocomplete/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/autocomplete/+page.svelte"
 			]
 		},
 		{
@@ -186,6 +307,187 @@
 				"packages/fractalsvelte-ui/src/lib/components/badge/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/badge/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/badge/+page.svelte"
+			]
+		},
+		{
+			"slug": "banner",
+			"title": "Banner",
+			"parts": [
+				"Banner.Root",
+				"Banner.Media",
+				"Banner.Content",
+				"Banner.Actions"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "a plain info strip with `Media`, a titled `Content` block and the default modern shape; the minimal page-level announcement."
+				},
+				{
+					"id": "tones",
+					"description": "all five tones stacked in one column to compare the filled surfaces and the tone-mapped glyphs."
+				},
+				{
+					"id": "dismissible",
+					"description": "`dismissible` plus `bind:open`: close button, Escape and an event log, with a restore action once dismissed."
+				},
+				{
+					"id": "sticky",
+					"description": "a `sticky` strip inside the stage's own scroll region above a tall body of text."
+				},
+				{
+					"id": "actions",
+					"description": "a success strip whose `Actions` row carries a primary button and a quiet link next to the content."
+				},
+				{
+					"id": "custom-media",
+					"description": "the `leading` snippet with a custom `icon` override on `Media` and a `tone` override, proving both glyph seams."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/banner.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/banner/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/banner/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/banner/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/banner/+page.svelte"
+			]
+		},
+		{
+			"slug": "before-after",
+			"title": "BeforeAfter",
+			"parts": [
+				"BeforeAfter.Root",
+				"BeforeAfter.Before",
+				"BeforeAfter.After",
+				"BeforeAfter.Divider",
+				"BeforeAfter.Handle"
+			],
+			"demos": [
+				{
+					"id": "images",
+					"description": "a photo pair compared across the draggable divider with corner labels."
+				},
+				{
+					"id": "content",
+					"description": "two styled content panes swapped at the split."
+				},
+				{
+					"id": "controlled",
+					"description": "bindable value driven by an external Slider with a disabled toggle."
+				},
+				{
+					"id": "frames",
+					"description": "the same comparison in square, portrait, and wide frames."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/before-after.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/before-after/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/before-after/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/before-after/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/before-after/+page.svelte"
+			]
+		},
+		{
+			"slug": "blockquote",
+			"title": "Blockquote",
+			"parts": [
+				"Blockquote.Root"
+			],
+			"demos": [
+				{
+					"id": "quote",
+					"description": "a lead quotation with an author string and a citation."
+				},
+				{
+					"id": "rules",
+					"description": "the left-rule axis, from strong to no rule at all."
+				},
+				{
+					"id": "accent",
+					"description": "the glyph accent steps and dropping the icon entirely."
+				},
+				{
+					"id": "rich",
+					"description": "children and an `authorSnippet` in place of the plain strings."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/blockquote.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/blockquote/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/blockquote/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/blockquote/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/blockquote/+page.svelte"
+			]
+		},
+		{
+			"slug": "bottom-nav",
+			"title": "BottomNav",
+			"parts": [
+				"BottomNav.Root",
+				"BottomNav.Item"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "mobile tab bar with glyph icons, captions and a bound active value."
+				},
+				{
+					"id": "badges",
+					"description": "neutral and danger badge tones, a disabled tab and a custom caption."
+				},
+				{
+					"id": "non-roving",
+					"description": "`roving={false}` tab-through bar centred instead of spread."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/bottom-nav.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/bottom-nav/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/bottom-nav/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/bottom-nav/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/bottom-nav/+page.svelte"
+			]
+		},
+		{
+			"slug": "breadcrumb",
+			"title": "Breadcrumb",
+			"parts": [
+				"Breadcrumb.Root",
+				"Breadcrumb.Item"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "a four level trail of anchors; the last crumb resolves to `aria-current=\"page\"` on its own and a readout prints the resolved ordinal, total and current label."
+				},
+				{
+					"id": "separators",
+					"description": "a trail-wide dot separator, one crumb overriding it with a slash glyph, and buttons cycling `separatorSpacing` through `BREADCRUMB_SEPARATOR_SPACINGS`."
+				},
+				{
+					"id": "collapsing",
+					"description": "eight crumbs against `maxItems={4}`: the middle hides behind the ellipsis toggle, the first crumb and the tail always survive, and expanding is one-way until the page resets it."
+				},
+				{
+					"id": "controlled",
+					"description": "the page owns `bind:expanded` plus a `maxItems` stepper, and `onExpandedChange` / `onKeydown` both write to the event log."
+				},
+				{
+					"id": "states",
+					"description": "a disabled crumb, a truncated long label capped by a width class, a current crumb rendered as a button and another kept as a live link, plus per-crumb `leading` glyphs."
+				},
+				{
+					"id": "composition",
+					"description": "`leading` slot content on the root, `children` overrides inside crumb faces, and the same trail at three `textSize` steps."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/breadcrumb.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/breadcrumb/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/breadcrumb/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/breadcrumb/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/breadcrumb/+page.svelte"
 			]
 		},
 		{
@@ -287,6 +589,42 @@
 			]
 		},
 		{
+			"slug": "canvas",
+			"title": "Canvas",
+			"parts": [
+				"Canvas.Root",
+				"Canvas.Surface",
+				"Canvas.Toolbar",
+				"Canvas.ToolButton",
+				"Canvas.ActionButton"
+			],
+			"demos": [
+				{
+					"id": "drawing",
+					"description": "a plain pen board with an undo/clear/download toolbar."
+				},
+				{
+					"id": "tools",
+					"description": "pen and eraser tool buttons with a stroke-width slider and color swatches."
+				},
+				{
+					"id": "frames",
+					"description": "the same board framed square, portrait, and wide."
+				},
+				{
+					"id": "actions",
+					"description": "every history action exposed plus a controlled stroke read-out and a disabled toggle."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/canvas.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/canvas/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/canvas/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/canvas/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/canvas/+page.svelte"
+			]
+		},
+		{
 			"slug": "card",
 			"title": "Card",
 			"parts": [
@@ -307,6 +645,84 @@
 				"packages/fractalsvelte-ui/src/lib/components/card/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/card/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/card/+page.svelte"
+			]
+		},
+		{
+			"slug": "carousel",
+			"title": "Carousel",
+			"parts": [
+				"Carousel.Root",
+				"Carousel.Track",
+				"Carousel.Slide",
+				"Carousel.Previous",
+				"Carousel.Next",
+				"Carousel.Pips"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "single-slide rail with arrow buttons, pips and a spring-loaded pip."
+				},
+				{
+					"id": "per-view",
+					"description": "three slides per view at fixed widths, pips only, no arrows."
+				},
+				{
+					"id": "autoplay-loop",
+					"description": "looping autoplay at a custom interval that pauses on hover and focus."
+				},
+				{
+					"id": "still-drag",
+					"description": "bare draggable reel with uneven slide widths and no controls at all."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/carousel.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/carousel/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/carousel/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/carousel/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/carousel/+page.svelte"
+			]
+		},
+		{
+			"slug": "chat-bubble",
+			"title": "Chat Bubble",
+			"parts": [
+				"ChatBubble.Root",
+				"ChatBubble.Avatar",
+				"ChatBubble.Name",
+				"ChatBubble.Body",
+				"ChatBubble.Meta",
+				"ChatBubble.Actions"
+			],
+			"demos": [
+				{
+					"id": "sides",
+					"description": "Own and other bubbles, each with an avatar, name and timestamp."
+				},
+				{
+					"id": "surfaces",
+					"description": "Every bubble surface: panel, button, surface, theme, outlined and glass."
+				},
+				{
+					"id": "status",
+					"description": "The delivery ladder from sending through read, with the status glyph."
+				},
+				{
+					"id": "actions",
+					"description": "Action row under a bubble for copy, reply and react controls."
+				},
+				{
+					"id": "tail",
+					"description": "The plain-corner stand-in for a speech tail, next to the rounded default."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/chat-bubble.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/chat-bubble/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/chat-bubble/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/chat-bubble/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/chat-bubble/+page.svelte"
 			]
 		},
 		{
@@ -348,6 +764,71 @@
 			]
 		},
 		{
+			"slug": "chip-group",
+			"title": "ChipGroup",
+			"parts": [
+				"ChipGroup.Root",
+				"ChipGroup.Chip"
+			],
+			"demos": [
+				{
+					"id": "multiple",
+					"description": "multi-select topic chips with the check affordance on selected chips."
+				},
+				{
+					"id": "single",
+					"description": "exclusive single-choice chips, press again to clear."
+				},
+				{
+					"id": "overflow",
+					"description": "more chips than `maxVisible`, folded behind a \"+N more\" chip that pins the selection."
+				},
+				{
+					"id": "axes",
+					"description": "the inherited `variant`, `size` and `shape` type axes across three groups."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/chip-group.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/chip-group/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/chip-group/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/chip-group/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/chip-group/+page.svelte"
+			]
+		},
+		{
+			"slug": "code",
+			"title": "Code",
+			"parts": [
+				"Code.Root"
+			],
+			"demos": [
+				{
+					"id": "inline",
+					"description": "code runs sitting inside a sentence and inside a stacked list of identifiers."
+				},
+				{
+					"id": "surfaces",
+					"description": "the surface axis, including the two control-state fills."
+				},
+				{
+					"id": "borders",
+					"description": "the ring weights available around a chip."
+				},
+				{
+					"id": "shapes",
+					"description": "corner radius, height rung and font step composed together."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/code.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/code/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/code/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/code/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/code/+page.svelte"
+			]
+		},
+		{
 			"slug": "collapsible",
 			"title": "Collapsible",
 			"parts": [
@@ -371,6 +852,36 @@
 				"packages/fractalsvelte-ui/src/lib/components/collapsible/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/collapsible/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/collapsible/+page.svelte"
+			]
+		},
+		{
+			"slug": "color-picker",
+			"title": "ColorPicker",
+			"parts": [
+				"ColorPicker.Root",
+				"ColorPicker.Native",
+				"ColorPicker.Input"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "native colour well plus live hex text field bound to one shared value."
+				},
+				{
+					"id": "sizes",
+					"description": "height and shape rungs across the native swatch and hex field."
+				},
+				{
+					"id": "form-field",
+					"description": "named hidden input so the colour submits with a native form."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/color-picker.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/color-picker/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/color-picker/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/color-picker/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/color-picker/+page.svelte"
 			]
 		},
 		{
@@ -460,6 +971,34 @@
 			]
 		},
 		{
+			"slug": "container",
+			"title": "Container",
+			"parts": [
+				"Container.Root"
+			],
+			"demos": [
+				{
+					"id": "sizes",
+					"description": "centred containers clamped at three different measure steps."
+				},
+				{
+					"id": "fluid",
+					"description": "an uncapped `measure-full` container filling the available line."
+				},
+				{
+					"id": "stacking",
+					"description": "gap and pad composing inside a container of stacked blocks."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/container.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/container/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/container/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/container/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/container/+page.svelte"
+			]
+		},
+		{
 			"slug": "context-menu",
 			"title": "ContextMenu",
 			"parts": [
@@ -504,6 +1043,76 @@
 				"packages/fractalsvelte-ui/src/lib/components/context-menu/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/context-menu/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/context-menu/+page.svelte"
+			]
+		},
+		{
+			"slug": "copy-button",
+			"title": "Copy Button",
+			"parts": [
+				"CopyButton.Root"
+			],
+			"demos": [
+				{
+					"id": "icon-only",
+					"description": "square icon buttons that morph to a check while copied, with a live readout."
+				},
+				{
+					"id": "with-label",
+					"description": "labelled buttons whose children swap to the copied label for one second."
+				},
+				{
+					"id": "feedback-log",
+					"description": "`onCopy` events recorded in a capped log strip."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/copy-button.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/copy-button/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/copy-button/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/copy-button/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/copy-button/+page.svelte"
+			]
+		},
+		{
+			"slug": "data-table",
+			"title": "Data Table",
+			"parts": [
+				"DataTable.Root",
+				"DataTable.ColumnHeader",
+				"DataTable.Row",
+				"DataTable.Cell",
+				"DataTable.Toolbar",
+				"DataTable.Pagination",
+				"DataTable.Empty"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "sortable columns over a captioned table; clicking a header cycles ascending, descending, unsorted, and a readout shows the live `bind:sort` state."
+				},
+				{
+					"id": "toolbar-filter",
+					"description": "the `toolbar` slot carries a search field bound to `bind:query`; filtering runs across visible columns, resets the page, and the empty row offers a clear action."
+				},
+				{
+					"id": "selection",
+					"description": "`selection=\"multiple\"` adds a select-all checkbox and per-row checkboxes; whole rows toggle on click while inner buttons stay inert, with an id readout."
+				},
+				{
+					"id": "slots",
+					"description": "`header`, `cell` and `empty` render snippets add status dots and action buttons; a hidden column and a truncated text cell round out the column model."
+				},
+				{
+					"id": "controlled",
+					"description": "the page owns `sort`, `page`, `pageSize` and `paginate`; page-size buttons drive `DATA_TABLE_PAGE_SIZES` and every callback is logged."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/data-table.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/data-table/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/data-table/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/data-table/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/data-table/+page.svelte"
 			]
 		},
 		{
@@ -724,6 +1333,53 @@
 			]
 		},
 		{
+			"slug": "drawer",
+			"title": "Drawer",
+			"parts": [
+				"Drawer.Root",
+				"Drawer.Trigger",
+				"Drawer.Portal",
+				"Drawer.Overlay",
+				"Drawer.Content",
+				"Drawer.Header",
+				"Drawer.Title",
+				"Drawer.Description",
+				"Drawer.Body",
+				"Drawer.Footer",
+				"Drawer.Close",
+				"createDrawerController"
+			],
+			"demos": [
+				{
+					"id": "sides",
+					"description": "the same sheet anchored to start, end, top, and bottom edges."
+				},
+				{
+					"id": "sizes",
+					"description": "width rungs for side drawers and height rungs for top and bottom sheets."
+				},
+				{
+					"id": "scrolling",
+					"description": "pinned header and footer around a scrollable body."
+				},
+				{
+					"id": "persistent",
+					"description": "dismissal guard blocking Escape and backdrop clicks via `dismissible={false}` and `onDismissAttempt`."
+				},
+				{
+					"id": "controller",
+					"description": "imperative `createDrawerController()` opening a detail sheet with a payload."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/drawer.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/drawer/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/drawer/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/drawer/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/drawer/+page.svelte"
+			]
+		},
+		{
 			"slug": "dropdown-menu",
 			"title": "DropdownMenu",
 			"parts": [
@@ -771,6 +1427,90 @@
 			]
 		},
 		{
+			"slug": "empty-state",
+			"title": "Empty-state",
+			"parts": [
+				"EmptyState.Root",
+				"EmptyState.Media",
+				"EmptyState.Title",
+				"EmptyState.Description",
+				"EmptyState.Action"
+			],
+			"demos": [
+				{
+					"id": "classic",
+					"description": "the default centred vertical state: framed media, title, description and one action."
+				},
+				{
+					"id": "sizes",
+					"description": "`size=\"sm\"`, `md` and `lg` side by side, showing the pad, gap, media and type ladders."
+				},
+				{
+					"id": "inline",
+					"description": "`orientation=\"horizontal\"` banner variant with the action pushed to the trailing edge."
+				},
+				{
+					"id": "search",
+					"description": "custom `Media` children, an unframed glyph and `live` announcements for a filtered list."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/empty-state.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/empty-state/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/empty-state/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/empty-state/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/empty-state/+page.svelte"
+			]
+		},
+		{
+			"slug": "fader",
+			"title": "Fader",
+			"parts": [
+				"Fader.Root",
+				"Fader.Track",
+				"Fader.Fill",
+				"Fader.Thumb",
+				"Fader.Scale"
+			],
+			"demos": [
+				{
+					"id": "vertical-default",
+					"description": "three upright faders with bindable values, per-fader cap size, tone, and step."
+				},
+				{
+					"id": "horizontal",
+					"description": "`orientation=\"horizontal\"` channel with a live percentage readout."
+				},
+				{
+					"id": "caps-and-channels",
+					"description": "every `size` step against the three `channel` thickness steps."
+				},
+				{
+					"id": "thumb-shapes",
+					"description": "the five `shape` presets on the cap, proving they beat `.thumb`'s layered radius."
+				},
+				{
+					"id": "tones",
+					"description": "the filled channel across all 5 tones: neutral, info, success, warning, and danger."
+				},
+				{
+					"id": "scale-divisions",
+					"description": "hand-composed parts with a `bipolar` fill and a labelled `Fader.Scale`."
+				},
+				{
+					"id": "disabled-and-commits",
+					"description": "enabled fader logging `onValueCommit` events next to a disabled one."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/fader.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/fader/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/fader/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/fader/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/fader/+page.svelte"
+			]
+		},
+		{
 			"slug": "field",
 			"title": "Field",
 			"parts": [
@@ -790,6 +1530,459 @@
 				"packages/fractalsvelte-ui/src/lib/components/field/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/field/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/field/+page.svelte"
+			]
+		},
+		{
+			"slug": "file-upload",
+			"title": "File Upload",
+			"parts": [
+				"FileUpload.Root",
+				"FileUpload.Dropzone",
+				"FileUpload.Item"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "single-file picker with dropzone, item row and live count."
+				},
+				{
+					"id": "multi-accept",
+					"description": "`multiple` with `accept=\"image/*,.pdf\"` filtering drops and picks."
+				},
+				{
+					"id": "limits",
+					"description": "`maxFiles` and `maxFileSize` rejections surfaced as an alert line."
+				},
+				{
+					"id": "disabled",
+					"description": "whole upload disabled: zone, picker and item removal locked."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/file-upload.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/file-upload/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/file-upload/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/file-upload/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/file-upload/+page.svelte"
+			]
+		},
+		{
+			"slug": "flow",
+			"title": "Flow",
+			"parts": [
+				"Flow.Root",
+				"Flow.Node",
+				"Flow.Handle",
+				"Flow.Edge",
+				"Flow.Controls"
+			],
+			"demos": [
+				{
+					"id": "auto-placed",
+					"description": "three nodes in a two-column grid, edges resolved between node ids, and a live selection readout."
+				},
+				{
+					"id": "placed",
+					"description": "nodes given explicit `x` and `y` canvas coordinates, so the graph keeps an authored shape."
+				},
+				{
+					"id": "ports",
+					"description": "`Flow.Handle` ports with edges attached to handle ids, plus a dashed labelled edge and end caps."
+				},
+				{
+					"id": "viewport",
+					"description": "`Flow.Controls` cluster with zoom, fit and reset, drag-to-pan and multi-select with Cmd or Ctrl click."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/flow.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/flow/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/flow/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/flow/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/flow/+page.svelte"
+			]
+		},
+		{
+			"slug": "frame",
+			"title": "Frame",
+			"parts": [
+				"Frame.Root",
+				"Frame.Media",
+				"Frame.Caption"
+			],
+			"demos": [
+				{
+					"id": "ratios",
+					"description": "Aspect boxes built from the registered `.frame-*` ladder."
+				},
+				{
+					"id": "surface",
+					"description": "Surface token, corner shape and `pad` inset."
+				},
+				{
+					"id": "caption",
+					"description": "Growable media region with a caption bar underneath."
+				},
+				{
+					"id": "free",
+					"description": "Free-height surface with explicit clipping."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/frame.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/frame/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/frame/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/frame/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/frame/+page.svelte"
+			]
+		},
+		{
+			"slug": "graphs",
+			"title": "Graphs",
+			"parts": [
+				"Graphs.Root",
+				"Graphs.Bars",
+				"Graphs.Stacked",
+				"Graphs.Spark",
+				"Graphs.Bullet",
+				"Graphs.Gauge",
+				"Graphs.Axis",
+				"Graphs.Legend"
+			],
+			"demos": [
+				{
+					"id": "columns",
+					"description": "`Graphs.Bars` in vertical orientation inside a `Graphs.Root` figure, with selectable columns, a value axis and a live highlight readout."
+				},
+				{
+					"id": "bars",
+					"description": "the same series flipped to horizontal bar rows with printed values and per-datum tones."
+				},
+				{
+					"id": "stacked",
+					"description": "`Graphs.Stacked` rows normalized per row, a tone-cycled legend and one accented segment."
+				},
+				{
+					"id": "sparkline",
+					"description": "three compact `Graphs.Spark` cards with latest value and first-to-last trend delta."
+				},
+				{
+					"id": "bullet",
+					"description": "`Graphs.Bullet` rows with dimmed qualitative ranges and a `.thumb` target marker each."
+				},
+				{
+					"id": "gauges",
+					"description": "`Graphs.Gauge` ring dials, including a 270-degree sweep starting at 135 degrees."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/graphs.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/graphs/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/graphs/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/graphs/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/graphs/+page.svelte"
+			]
+		},
+		{
+			"slug": "grid",
+			"title": "Grid",
+			"parts": [
+				"Grid.Root",
+				"Grid.Cell"
+			],
+			"demos": [
+				{
+					"id": "columns",
+					"description": "two, three and four track grids folding responsively."
+				},
+				{
+					"id": "spans",
+					"description": "`Grid.Cell` spans covering multiple tracks of a six column grid."
+				},
+				{
+					"id": "gaps",
+					"description": "gap steps between the cells of a four track grid."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/grid.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/grid/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/grid/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/grid/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/grid/+page.svelte"
+			]
+		},
+		{
+			"slug": "header",
+			"title": "Header",
+			"parts": [
+				"Header.Root",
+				"Header.Leading",
+				"Header.Title",
+				"Header.Trailing"
+			],
+			"demos": [
+				{
+					"id": "anatomy",
+					"description": "leading brand, centre title and trailing actions in one strip."
+				},
+				{
+					"id": "surfaces",
+					"description": "the four surface recipes with and without the hairline."
+				},
+				{
+					"id": "sizes",
+					"description": "height and font-size steps against a fixed label column."
+				},
+				{
+					"id": "rich-title",
+					"description": "`Header.Title` with a leading icon, a second meta line and a trailing action group."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/header.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/header/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/header/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/header/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/header/+page.svelte"
+			]
+		},
+		{
+			"slug": "heading",
+			"title": "Heading",
+			"parts": [
+				"Heading.Root"
+			],
+			"demos": [
+				{
+					"id": "levels",
+					"description": "all six levels, each showing the tag it renders and the default size and weight rung."
+				},
+				{
+					"id": "scale",
+					"description": "`size` moving the visual scale independently of the semantic `level`."
+				},
+				{
+					"id": "overrides",
+					"description": "explicit `textSize`, `weight` and `tracking` replacing the per-level defaults."
+				},
+				{
+					"id": "eyebrow",
+					"description": "a small heading dressed as an uppercase eyebrow through `class` and `tracking`."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/heading.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/heading/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/heading/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/heading/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/heading/+page.svelte"
+			]
+		},
+		{
+			"slug": "hover-card",
+			"title": "HoverCard",
+			"parts": [
+				"HoverCard.Root",
+				"HoverCard.Trigger",
+				"HoverCard.Portal",
+				"HoverCard.Content",
+				"HoverCard.Arrow",
+				"HoverCard.Close"
+			],
+			"demos": [
+				{
+					"id": "inline-cards",
+					"description": "pointer-hover profile and package preview cards opened from inline triggers in prose."
+				},
+				{
+					"id": "sides",
+					"description": "hover cards placed across `top`, `right`, `bottom`, and `left` sides of the trigger."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				},
+				{
+					"id": "pinned-and-controlled",
+					"description": "controlled `bind:open` card pinned by a button, dismissed by `HoverCard.Close`."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/hover-card.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/hover-card/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/hover-card/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/hover-card/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/hover-card/+page.svelte"
+			]
+		},
+		{
+			"slug": "icon",
+			"title": "Icon",
+			"parts": [
+				"Icon.Root"
+			],
+			"demos": [
+				{
+					"id": "sizes",
+					"description": "the height ladder next to `inherit`, which follows the surrounding text."
+				},
+				{
+					"id": "tones",
+					"description": "the semantic tone steps against an untinted glyph that inherits `currentColor`."
+				},
+				{
+					"id": "weights",
+					"description": "`light` / `regular` / `bold` stroke rewriting on the same lucide glyph."
+				},
+				{
+					"id": "in-text",
+					"description": "labelled and decorative icons inside sentences and beside a button-sized label."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/icon.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/icon/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/icon/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/icon/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/icon/+page.svelte"
+			]
+		},
+		{
+			"slug": "image",
+			"title": "Image",
+			"parts": [
+				"Image.Root"
+			],
+			"demos": [
+				{
+					"id": "fit",
+					"description": "the same photo in a 4-3 frame rendered with each object-fit mode."
+				},
+				{
+					"id": "frames",
+					"description": "common aspect-ratio frames at a fixed width."
+				},
+				{
+					"id": "shapes",
+					"description": "the shape radius steps applied to a square image."
+				},
+				{
+					"id": "placeholder",
+					"description": "a failed source showing the default alt-text placeholder and a custom fallback snippet."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/image.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/image/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/image/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/image/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/image/+page.svelte"
+			]
+		},
+		{
+			"slug": "image-cropper",
+			"title": "ImageCropper",
+			"parts": [
+				"ImageCropper.Root",
+				"ImageCropper.Viewport",
+				"ImageCropper.Image",
+				"ImageCropper.Selection",
+				"ImageCropper.Handle"
+			],
+			"demos": [
+				{
+					"id": "free",
+					"description": "unrestricted crop rectangle with corner handles, pan, and scrim."
+				},
+				{
+					"id": "aspects",
+					"description": "portrait and square aspect locks side by side."
+				},
+				{
+					"id": "grid",
+					"description": "rule-of-thirds grid over a 4-3 locked crop."
+				},
+				{
+					"id": "controls",
+					"description": "external Slider for zoom, rotate stepper Buttons, and a live crop readout."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/image-cropper.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/image-cropper/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/image-cropper/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/image-cropper/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/image-cropper/+page.svelte"
+			]
+		},
+		{
+			"slug": "in-view-title",
+			"title": "InViewTitle",
+			"parts": [
+				"InViewTitle.Root",
+				"InViewTitle.Segment"
+			],
+			"demos": [
+				{
+					"id": "scroll",
+					"description": "titles in a scrollable stage that reveal as they cross the threshold."
+				},
+				{
+					"id": "variants",
+					"description": "all five variants side by side, re-armed by one button."
+				},
+				{
+					"id": "replay",
+					"description": "`once={false}` so the same title hides and re-reveals as it leaves and enters the stage."
+				},
+				{
+					"id": "compose",
+					"description": "explicit `lines` for the wipe recipe, plus `InViewTitle.Segment` parts stepped one letter at a time from outside."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/in-view-title.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/in-view-title/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/in-view-title/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/in-view-title/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/in-view-title/+page.svelte"
+			]
+		},
+		{
+			"slug": "inline-edit",
+			"title": "InlineEdit",
+			"parts": [
+				"InlineEdit.Root",
+				"InlineEdit.Display",
+				"InlineEdit.Field",
+				"InlineEdit.Actions",
+				"InlineEdit.Message"
+			],
+			"demos": [
+				{
+					"id": "title",
+					"description": "click, Enter or F2 opens the field; Enter or blur commits, Escape cancels, and the Actions row mirrors both."
+				},
+				{
+					"id": "async",
+					"description": "promise-backed save with the pending state blocking re-entry and a rejected save rolling the value back."
+				},
+				{
+					"id": "validate",
+					"description": "a validator that holds the field open, marks it `aria-invalid` and reports through `InlineEdit.Message`."
+				},
+				{
+					"id": "multiline",
+					"description": "`Textarea.Root` editing where Shift+Enter breaks a line, plus an `editable={false}` read-only face."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/inline-edit.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/inline-edit/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/inline-edit/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/inline-edit/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/inline-edit/+page.svelte"
 			]
 		},
 		{
@@ -905,6 +2098,140 @@
 			]
 		},
 		{
+			"slug": "listbox",
+			"title": "Listbox",
+			"parts": [
+				"Listbox.Root",
+				"Listbox.Item",
+				"Listbox.Group",
+				"Listbox.GroupHeading",
+				"Listbox.Separator",
+				"Listbox.Empty",
+				"Listbox.Value"
+			],
+			"demos": [
+				{
+					"id": "single",
+					"description": "inline single-select listbox with keyboard highlight, follow-focus selection and a `Listbox.Value` readout."
+				},
+				{
+					"id": "multiple",
+					"description": "multi-select listbox using additive clicks, Shift+Arrow range extension and Ctrl+A select-all."
+				},
+				{
+					"id": "grouped",
+					"description": "option groups with `Listbox.GroupHeading`, a `Listbox.Separator` and per-group labelling."
+				},
+				{
+					"id": "custom-rows",
+					"description": "`leading`, `trailing` and `children` row slots for icons, meta text and rich bodies."
+				},
+				{
+					"id": "states",
+					"description": "disabled listbox, disabled options, empty state and an unstyled bounded viewport."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/listbox.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/listbox/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/listbox/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/listbox/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/listbox/+page.svelte"
+			]
+		},
+		{
+			"slug": "mention-input",
+			"title": "MentionInput",
+			"parts": [
+				"MentionInput.Root",
+				"MentionInput.Field",
+				"MentionInput.Popup",
+				"MentionInput.Item",
+				"MentionInput.Empty"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "single-line input with a filtered team roster; live text and last insertion readouts."
+				},
+				{
+					"id": "symbols",
+					"description": "two trigger symbols (`@` for people, `:` for emoji) switching the option source."
+				},
+				{
+					"id": "multiline",
+					"description": "textarea composer with `spaceAfter`, Enter accepting the highlight and Shift+Enter newlines."
+				},
+				{
+					"id": "custom-rows",
+					"description": "`leading`, `trailing` and `detail` option slots for initials, roles and shortcuts."
+				},
+				{
+					"id": "states",
+					"description": "disabled options, `showWhenEmpty` with `MentionInput.Empty`, a disabled root and `placement=\"top\"`."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/mention-input.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/mention-input/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/mention-input/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/mention-input/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/mention-input/+page.svelte"
+			]
+		},
+		{
+			"slug": "menu",
+			"title": "Menu",
+			"parts": [
+				"Menu.Root",
+				"Menu.Trigger",
+				"Menu.Portal",
+				"Menu.Content",
+				"Menu.Group",
+				"Menu.GroupHeading",
+				"Menu.Item",
+				"Menu.CheckboxGroup",
+				"Menu.CheckboxItem",
+				"Menu.RadioGroup",
+				"Menu.RadioItem",
+				"Menu.Separator",
+				"Menu.Sub",
+				"Menu.SubTrigger",
+				"Menu.SubContent",
+				"Menu.Arrow",
+				"Menu.Shortcut"
+			],
+			"demos": [
+				{
+					"id": "action-list",
+					"description": "grouped action items with leading icons, separators, shortcut hints, and a destructive tone item."
+				},
+				{
+					"id": "checkbox-and-radio",
+					"description": "stateful checkbox items and a mutually exclusive radio group inside one menu."
+				},
+				{
+					"id": "submenus",
+					"description": "nested `Sub` / `SubTrigger` / `SubContent` cascade opened by hover or ArrowRight."
+				},
+				{
+					"id": "surfaces-and-widths",
+					"description": "overlay surfaces (`elevated`, `overlayed`, `paneled`, `glass`) and `width-xs` through `width-md` rungs."
+				},
+				{
+					"id": "icon-only-trigger",
+					"description": "compact `iconOnly` trigger plus controlled `bind:open` with an event readout."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/menu.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/menu/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/menu/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/menu/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/menu/+page.svelte"
+			]
+		},
+		{
 			"slug": "menubar",
 			"title": "Menubar",
 			"parts": [
@@ -981,6 +2308,41 @@
 			]
 		},
 		{
+			"slug": "mobile-nav",
+			"title": "MobileNav",
+			"parts": [
+				"MobileNav.Root",
+				"MobileNav.Trigger",
+				"MobileNav.Panel",
+				"MobileNav.Link"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "hamburger trigger opening a left sheet with a bound `activeId`, a custom header snippet, links with icons, a badge and a footer."
+				},
+				{
+					"id": "placement",
+					"description": "the same sheet anchored to all four edges via `side`, with `width` on the rails and `height` on the top and bottom bars."
+				},
+				{
+					"id": "controller",
+					"description": "imperative open and close through `createMobileNavController()`, with an `onActiveChange` readout of the current page."
+				},
+				{
+					"id": "persistent",
+					"description": "`dismissible={false}` blocks Escape and backdrop clicks, `onDismissAttempt` counts the blocked attempts, and closing is logged to the stage console."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/mobile-nav.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/mobile-nav/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/mobile-nav/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/mobile-nav/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/mobile-nav/+page.svelte"
+			]
+		},
+		{
 			"slug": "navigation-menu",
 			"title": "NavigationMenu",
 			"parts": [
@@ -1021,6 +2383,85 @@
 			]
 		},
 		{
+			"slug": "notification-center",
+			"title": "Notification Center",
+			"parts": [
+				"NotificationCenter.Root",
+				"NotificationCenter.Trigger",
+				"NotificationCenter.Portal",
+				"NotificationCenter.Panel",
+				"NotificationCenter.List"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "bell trigger with a capped unread badge opening a panel of expandable, dismissible entries."
+				},
+				{
+					"id": "counts",
+					"description": "the three unread affordances side by side: none, bare dot, numeric badge."
+				},
+				{
+					"id": "grouped",
+					"description": "consecutive `group` keys rendered as rule-topped headings with actor avatars."
+				},
+				{
+					"id": "filters",
+					"description": "panel arriving on the unread filter, with the close and mark-all chrome disabled."
+				},
+				{
+					"id": "empty",
+					"description": "caught-up state: read entries only, plus a cleared feed with custom copy."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/notification-center.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/notification-center/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/notification-center/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/notification-center/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/notification-center/+page.svelte"
+			]
+		},
+		{
+			"slug": "number-field",
+			"title": "NumberField",
+			"parts": [
+				"NumberField.Root",
+				"NumberField.Input",
+				"NumberField.Decrement",
+				"NumberField.Increment"
+			],
+			"demos": [
+				{
+					"id": "quantity",
+					"description": "seat counter bounded by `min`/`max` with hold-to-repeat step buttons and the live clamped value read back."
+				},
+				{
+					"id": "currency-affixes",
+					"description": "US dollars with a `prefix`, thousands grouping, and a function-form `suffix`."
+				},
+				{
+					"id": "locales-precision",
+					"description": "the same value formatted through `en-US`, `de-DE`, and `en-IN` locales plus a fractional `0.25` step."
+				},
+				{
+					"id": "sizes-states",
+					"description": "field height rungs, corner shapes, and the disabled, readonly, and invalid states."
+				},
+				{
+					"id": "custom-layout",
+					"description": "the four parts composed manually through the `children` snippet with centered digits."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/number-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/number-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/number-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/number-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/number-field/+page.svelte"
+			]
+		},
+		{
 			"slug": "pagination",
 			"title": "Pagination",
 			"parts": [
@@ -1053,6 +2494,71 @@
 				"packages/fractalsvelte-ui/src/lib/components/pagination/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/pagination/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/pagination/+page.svelte"
+			]
+		},
+		{
+			"slug": "password-field",
+			"title": "PasswordField",
+			"parts": [
+				"PasswordField.Root",
+				"PasswordField.Toggle"
+			],
+			"demos": [
+				{
+					"id": "reveal",
+					"description": "a single password field whose eye button flips the input type; the announcement line mirrors the reveal state."
+				},
+				{
+					"id": "composed",
+					"description": "Label plus PasswordField inside a Field.Root, pairing a current and a new password with the right autocomplete hints."
+				},
+				{
+					"id": "bound-visibility",
+					"description": "`bind:visible` driving a global \"show passwords\" switch, with `showToggle={false}` on the fields."
+				},
+				{
+					"id": "sizes-states",
+					"description": "field height rungs, corner shapes, and the disabled, readonly, and invalid treatments."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/password-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/password-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/password-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/password-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/password-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "phone-input",
+			"title": "PhoneInput",
+			"parts": [
+				"PhoneInput.Root"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "a single phone input with a bound readout of the E.164 value and the parsed status."
+				},
+				{
+					"id": "country-scoping",
+					"description": "`countries` restricts the picker pool and `preferredCountries` reorders the suggested section."
+				},
+				{
+					"id": "validation",
+					"description": "built-in digit-length feedback on blur, plus an externally supplied `error` string."
+				},
+				{
+					"id": "form-submit",
+					"description": "a native `<form>` where the hidden `name` input posts E.164 while the visible field shows national formatting."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/phone-input.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/phone-input/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/phone-input/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/phone-input/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/phone-input/+page.svelte"
 			]
 		},
 		{
@@ -1247,6 +2753,54 @@
 			]
 		},
 		{
+			"slug": "range-slider",
+			"title": "RangeSlider",
+			"parts": [
+				"RangeSlider.Root",
+				"RangeSlider.Track",
+				"RangeSlider.Fill",
+				"RangeSlider.Thumb",
+				"RangeSlider.Scale"
+			],
+			"demos": [
+				{
+					"id": "price-range",
+					"description": "dual-thumb horizontal slider with a live lower–upper readout."
+				},
+				{
+					"id": "ordering",
+					"description": "default clamped thumbs against a `gap` pair and an `allowCross` pair."
+				},
+				{
+					"id": "vertical",
+					"description": "two upright range channels with different tones and cap sizes."
+				},
+				{
+					"id": "tones-and-sizes",
+					"description": "all 5 tones plus the `size`, `channel`, and `shape` ladder."
+				},
+				{
+					"id": "scale-divisions",
+					"description": "`divisions` with a labelled `RangeSlider.Scale` on both axes."
+				},
+				{
+					"id": "composed-parts",
+					"description": "explicit `Track`, `Fill`, `Thumb`, and `Scale` with value bubbles on the thumbs."
+				},
+				{
+					"id": "disabled-and-commits",
+					"description": "enabled slider logging `onRangeCommit` events beside a disabled one."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/range-slider.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/range-slider/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/range-slider/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/range-slider/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/range-slider/+page.svelte"
+			]
+		},
+		{
 			"slug": "rating-group",
 			"title": "Rating Group",
 			"parts": [
@@ -1284,6 +2838,87 @@
 			]
 		},
 		{
+			"slug": "resizable",
+			"title": "Resizable",
+			"parts": [
+				"Resizable.Root",
+				"Resizable.Panel",
+				"Resizable.Handle"
+			],
+			"demos": [
+				{
+					"id": "two-pane",
+					"description": "horizontal split of two panes dragged apart by the grip handle."
+				},
+				{
+					"id": "three-pane",
+					"description": "three panes with per-pane default, min and max shares."
+				},
+				{
+					"id": "vertical-stack",
+					"description": "stacked panes resized vertically by drag or arrow keys."
+				},
+				{
+					"id": "sizes-readout",
+					"description": "bound `sizes` array echoed live in a numeric readout and event log."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/resizable.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/resizable/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/resizable/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/resizable/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/resizable/+page.svelte"
+			]
+		},
+		{
+			"slug": "rotary-dial",
+			"title": "RotaryDial",
+			"parts": [
+				"RotaryDial.Root",
+				"RotaryDial.Ring",
+				"RotaryDial.Pointer",
+				"RotaryDial.Readout"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "bindable dial with a live readout and pointer drag plus arrow-key stepping."
+				},
+				{
+					"id": "sizes",
+					"description": "the six diameter presets, plus an explicit pixel diameter."
+				},
+				{
+					"id": "arcs",
+					"description": "full-turn, half-turn and narrow arcs via `sweep` and `startAngle`."
+				},
+				{
+					"id": "drag-modes",
+					"description": "bearing drag next to fine vertical-trim drag on the same value."
+				},
+				{
+					"id": "tones",
+					"description": "all five status tones on the swept arc and pointer."
+				},
+				{
+					"id": "custom-parts",
+					"description": "dial face composed from `RotaryDial.Ring`, `.Pointer`, `.Readout` with custom marker content."
+				},
+				{
+					"id": "disabled",
+					"description": "enabled dial alongside a locked, non-focusable dial."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/rotary-dial.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/rotary-dial/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/rotary-dial/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/rotary-dial/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/rotary-dial/+page.svelte"
+			]
+		},
+		{
 			"slug": "scroll-area",
 			"title": "Scroll Area",
 			"parts": [
@@ -1317,6 +2952,75 @@
 				"packages/fractalsvelte-ui/src/lib/components/scroll-area/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/scroll-area/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/scroll-area/+page.svelte"
+			]
+		},
+		{
+			"slug": "search-field",
+			"title": "SearchField",
+			"parts": [
+				"SearchField.Root"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "Controlled search field with live value readout."
+				},
+				{
+					"id": "states",
+					"description": "Loading, disabled, and invalid variants of the field."
+				},
+				{
+					"id": "sizes",
+					"description": "Height rungs from `h-md` to `h-xl` plus a shortcut hint chip."
+				},
+				{
+					"id": "submit",
+					"description": "Enter-to-submit callback with an event log."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/search-field.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/search-field/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/search-field/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/search-field/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/search-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "segmented-control",
+			"title": "Segmented Control",
+			"parts": [
+				"SegmentedControl.Root",
+				"SegmentedControl.Item"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "single-choice view switcher with a live readout of the active segment."
+				},
+				{
+					"id": "icon-segments",
+					"description": "icon-only square segments named through `aria-label`."
+				},
+				{
+					"id": "sizes",
+					"description": "height rungs from `h-sm` to `h-lg` stacked side by side."
+				},
+				{
+					"id": "vertical",
+					"description": "`orientation=\"vertical\"` track next to its horizontal twin."
+				},
+				{
+					"id": "disabled",
+					"description": "whole-control disabled compared with one disabled segment."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/segmented-control.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/segmented-control/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/segmented-control/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/segmented-control/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/segmented-control/+page.svelte"
 			]
 		},
 		{
@@ -1390,6 +3094,114 @@
 			]
 		},
 		{
+			"slug": "shortcut-recorder",
+			"title": "ShortcutRecorder",
+			"parts": [
+				"ShortcutRecorder.Root",
+				"ShortcutRecorder.Trigger",
+				"ShortcutRecorder.Chord",
+				"ShortcutRecorder.Clear",
+				"ShortcutRecorder.Hint"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "click-to-record field bound with `bind:value`, showing the canonical string, the structured `detail` and the cleared state."
+				},
+				{
+					"id": "guardrails",
+					"description": "`requireModifier`, a `reserved` list and a `disabled` recorder, with the rejection message surfaced by the hint line."
+				},
+				{
+					"id": "platform-glyphs",
+					"description": "the same stored chord rendered under `platform=\"mac\"` and `platform=\"other\"` to compare the normalised glyph sets."
+				},
+				{
+					"id": "custom-slots",
+					"description": "`Trigger` children snippet, a standalone `Chord` reading its own `value`, and a `Hint` with a fixed tone."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/shortcut-recorder.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/shortcut-recorder/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/shortcut-recorder/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/shortcut-recorder/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/shortcut-recorder/+page.svelte"
+			]
+		},
+		{
+			"slug": "side-nav",
+			"title": "SideNav",
+			"parts": [
+				"SideNav.Root",
+				"SideNav.Item",
+				"SideNav.Group",
+				"SideNav.GroupHeading",
+				"SideNav.Separator"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "grouped rail with header and footer slots, icons, badges and a current item."
+				},
+				{
+					"id": "collapsed",
+					"description": "bindable icon-rail mode toggled from the header, with announced labels and titles."
+				},
+				{
+					"id": "keyboard",
+					"description": "vertical roving focus notes beside a `roving={false}` rail with disabled items and a separator."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/side-nav.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/side-nav/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/side-nav/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/side-nav/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/side-nav/+page.svelte"
+			]
+		},
+		{
+			"slug": "skeleton",
+			"title": "Skeleton",
+			"parts": [
+				"Skeleton.Root",
+				"Skeleton.Block",
+				"Skeleton.Text",
+				"Skeleton.Avatar",
+				"Skeleton.Button"
+			],
+			"demos": [
+				{
+					"id": "text-lines",
+					"description": "paragraph and heading placeholders built from `Skeleton.Text` line rungs."
+				},
+				{
+					"id": "shapes",
+					"description": "`Skeleton.Block` across every `Shape` preset and the `Size` rungs."
+				},
+				{
+					"id": "fills-motion",
+					"description": "the four `fill` tones under each `motion` setting, including the static fallback."
+				},
+				{
+					"id": "composed",
+					"description": "profile card, list rows and toolbar built by composing the parts."
+				},
+				{
+					"id": "toggle",
+					"description": "`loading` swapping the placeholder region for the real `content` snippet."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/skeleton.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/skeleton/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/skeleton/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/skeleton/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/skeleton/+page.svelte"
+			]
+		},
+		{
 			"slug": "slider",
 			"title": "Slider",
 			"parts": [
@@ -1459,6 +3271,209 @@
 			]
 		},
 		{
+			"slug": "split-button",
+			"title": "Split Button",
+			"parts": [
+				"SplitButton.Root",
+				"SplitButton.Action",
+				"SplitButton.Trigger",
+				"SplitButton.Portal",
+				"SplitButton.Content",
+				"SplitButton.Group",
+				"SplitButton.GroupHeading",
+				"SplitButton.Item",
+				"SplitButton.Separator"
+			],
+			"demos": [
+				{
+					"id": "basic-save",
+					"description": "primary Save action fused with a chevron disclosure of save variants."
+				},
+				{
+					"id": "visual-axes",
+					"description": "group variants, tones and height steps shared by both halves."
+				},
+				{
+					"id": "grouped-menu",
+					"description": "menu with group headings, a separator and a danger-tone item."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/split-button.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/split-button/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/split-button/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/split-button/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/split-button/+page.svelte"
+			]
+		},
+		{
+			"slug": "stack",
+			"title": "Stack",
+			"parts": [
+				"Stack.Root"
+			],
+			"demos": [
+				{
+					"id": "directions",
+					"description": "horizontal and vertical stacks of the same three blocks."
+				},
+				{
+					"id": "alignment",
+					"description": "cross-axis `align` and main-axis `justify` combinations."
+				},
+				{
+					"id": "wrapping",
+					"description": "a wrapping horizontal stack that folds onto extra lines."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/stack.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/stack/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/stack/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/stack/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/stack/+page.svelte"
+			]
+		},
+		{
+			"slug": "stamp",
+			"title": "Stamp",
+			"parts": [
+				"Stamp.Root",
+				"Stamp.Frame"
+			],
+			"demos": [
+				{
+					"id": "inline-status",
+					"description": "icon and dot stamps flowing inline with text, across the tone steps."
+				},
+				{
+					"id": "pills",
+					"description": "date and age stamps built from `text`, with the pill and tile shapes side by side."
+				},
+				{
+					"id": "variants",
+					"description": "`solid`, `soft` and `plain` treatments of the same tone ladder."
+				},
+				{
+					"id": "pinned",
+					"description": "corner stamps over `Stamp.Frame` hosts at fixed aspect ratios."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/stamp.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/stamp/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/stamp/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/stamp/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/stamp/+page.svelte"
+			]
+		},
+		{
+			"slug": "status",
+			"title": "Status",
+			"parts": [
+				"Status.Root",
+				"Status.Dot"
+			],
+			"demos": [
+				{
+					"id": "tones",
+					"description": "a pill per semantic tone, each with an integrated dot and text label."
+				},
+				{
+					"id": "lite",
+					"description": "outline-only pills without the tinted surface."
+				},
+				{
+					"id": "animated",
+					"description": "a live server status pill pulsing its dot, next to a static one."
+				},
+				{
+					"id": "dot",
+					"description": "standalone `Status.Dot` indicators across variants, with and without a screen-reader label."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/status.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/status/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/status/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/status/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/status/+page.svelte"
+			]
+		},
+		{
+			"slug": "stepper",
+			"title": "Stepper",
+			"parts": [
+				"Stepper.Root",
+				"Stepper.Step",
+				"Stepper.Trigger",
+				"Stepper.Indicator",
+				"Stepper.Content"
+			],
+			"demos": [
+				{
+					"id": "wizard",
+					"description": "a four-step checkout wizard: bound `value`, `Stepper.Content` panels and real Back / Continue buttons."
+				},
+				{
+					"id": "vertical",
+					"description": "`orientation=\"vertical\"` with the connector rail beside each trigger and per-step status ink."
+				},
+				{
+					"id": "linear",
+					"description": "`linear` gating, a disabled step, an `error` step and the locked-tab-stop behaviour it produces."
+				},
+				{
+					"id": "controlled",
+					"description": "externally bound index with jump buttons, a live status readout and the roving tab stop described."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/stepper.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/stepper/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/stepper/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/stepper/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/stepper/+page.svelte"
+			]
+		},
+		{
+			"slug": "swipe-actions",
+			"title": "SwipeActions",
+			"parts": [
+				"SwipeActions.Root",
+				"SwipeActions.Row"
+			],
+			"demos": [
+				{
+					"id": "trailing",
+					"description": "inbox rows with Archive and Delete trailing actions and a pointer-captured rubber-banded swipe."
+				},
+				{
+					"id": "both-sides",
+					"description": "leading Pin/Flag and trailing Delete on the same rows; opening one side snaps the other closed."
+				},
+				{
+					"id": "full-swipe",
+					"description": "fullSwipe releases past the reveal run the side's primary action instead of staying open."
+				},
+				{
+					"id": "keyboard",
+					"description": "no-swipe operation: Tab into a row, ArrowLeft/ArrowRight toggle reveal, Tab walks the buttons, Enter runs, Escape hides."
+				},
+				{
+					"id": "tones",
+					"description": "every action tone plus keepRow so the stay-open editing row never snaps back."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/swipe-actions.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/swipe-actions/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/swipe-actions/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/swipe-actions/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/swipe-actions/+page.svelte"
+			]
+		},
+		{
 			"slug": "switch",
 			"title": "Switch",
 			"parts": [
@@ -1481,6 +3496,43 @@
 				"packages/fractalsvelte-ui/src/lib/components/switch/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/switch/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/switch/+page.svelte"
+			]
+		},
+		{
+			"slug": "table",
+			"title": "Table",
+			"parts": [
+				"Table.Root",
+				"Table.Caption",
+				"Table.Head",
+				"Table.Body",
+				"Table.Row",
+				"Table.Cell"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "a plain records table with a header row of scoped `th` cells and data cells."
+				},
+				{
+					"id": "striped",
+					"description": "alternating row shading with one selected row marked."
+				},
+				{
+					"id": "alignment",
+					"description": "centre- and right-aligned columns alongside the default start-aligned column."
+				},
+				{
+					"id": "caption",
+					"description": "a captioned table, including a full-span empty-state cell in the body."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/table.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/table/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/table/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/table/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/table/+page.svelte"
 			]
 		},
 		{
@@ -1519,6 +3571,213 @@
 			]
 		},
 		{
+			"slug": "tag",
+			"title": "Tag",
+			"parts": [
+				"Tag.Root",
+				"Tag.Item",
+				"Tag.Group"
+			],
+			"demos": [
+				{
+					"id": "tones",
+					"description": "a row of display chips across the `tone` and `variant` axes, with a leading icon."
+				},
+				{
+					"id": "removable",
+					"description": "chips backed by a state array; the `.tag-remove` button drops them and the readout follows."
+				},
+				{
+					"id": "selectable",
+					"description": "`selectable` chips as real `aria-pressed` buttons carrying `data-selected`, across size and shape rungs."
+				},
+				{
+					"id": "grouped",
+					"description": "`Tag.Group` sections labelling two independent rows, one disabled and one heading-less."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/tag.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/tag/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/tag/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/tag/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/tag/+page.svelte"
+			]
+		},
+		{
+			"slug": "tag-input",
+			"title": "Tag Input",
+			"parts": [
+				"TagInput.Root"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "bindable tag list with a live readout of the committed values."
+				},
+				{
+					"id": "limits",
+					"description": "`max` cap and case-insensitive duplicate rejection with announcements."
+				},
+				{
+					"id": "tones",
+					"description": "tag chip fills across the five semantic tones."
+				},
+				{
+					"id": "sizes",
+					"description": "field frames at `h-md`, `h-lg` and `h-xl` with matching chips."
+				},
+				{
+					"id": "states",
+					"description": "disabled and invalid fields side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/tag-input.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/tag-input/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/tag-input/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/tag-input/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/tag-input/+page.svelte"
+			]
+		},
+		{
+			"slug": "text",
+			"title": "Text",
+			"parts": [
+				"Text.Root"
+			],
+			"demos": [
+				{
+					"id": "tones",
+					"description": "the full semantic tone axis, including the accent ink."
+				},
+				{
+					"id": "sizes",
+					"description": "every font size rung on one line of copy."
+				},
+				{
+					"id": "weights",
+					"description": "the weight axis from light to extra bold."
+				},
+				{
+					"id": "mono",
+					"description": "monospace runs, next to an inline code element for contrast."
+				},
+				{
+					"id": "truncate",
+					"description": "single-line ellipsis inside a width-capped container."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/text.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/text/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/text/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/text/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/text/+page.svelte"
+			]
+		},
+		{
+			"slug": "text-morph",
+			"title": "TextMorph",
+			"parts": [
+				"TextMorph.Root",
+				"TextMorph.Segment"
+			],
+			"demos": [
+				{
+					"id": "label-swap",
+					"description": "a char-level morph between mode names, driven by buttons that rewrite `text`."
+				},
+				{
+					"id": "word-unit",
+					"description": "the same swap at word granularity, where untouched words never move."
+				},
+				{
+					"id": "entrances",
+					"description": "one label changed across every `enter` origin, plus the `spring` recipes."
+				},
+				{
+					"id": "compose",
+					"description": "`TextMorph.Segment` used by hand to sequence an arbitrary list of tokens."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/text-morph.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/text-morph/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/text-morph/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/text-morph/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/text-morph/+page.svelte"
+			]
+		},
+		{
+			"slug": "text-reveal",
+			"title": "TextReveal",
+			"parts": [
+				"TextReveal.Root",
+				"TextReveal.Line",
+				"TextReveal.Segment"
+			],
+			"demos": [
+				{
+					"id": "headline",
+					"description": "a three-line headline whose words rise out of their own clip, staggered across lines."
+				},
+				{
+					"id": "characters",
+					"description": "`unit=\"char\"` with `gap=\"\"`, so a short line assembles letter by letter."
+				},
+				{
+					"id": "enters",
+					"description": "the same copy re-revealed through every `enter` origin."
+				},
+				{
+					"id": "compose",
+					"description": "`TextReveal.Line` and `TextReveal.Segment` placed by hand inside a `clip={false}` root."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/text-reveal.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/text-reveal/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/text-reveal/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/text-reveal/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/text-reveal/+page.svelte"
+			]
+		},
+		{
+			"slug": "text-shimmer",
+			"title": "TextShimmer",
+			"parts": [
+				"TextShimmer.Root",
+				"TextShimmer.Label",
+				"TextShimmer.Sweep"
+			],
+			"demos": [
+				{
+					"id": "status",
+					"description": "a working status line with a switch that mounts and unmounts the sweep band."
+				},
+				{
+					"id": "layers",
+					"description": "the same label with the band painted over the glyphs and under them."
+				},
+				{
+					"id": "live",
+					"description": "`role=\"status\"` copy that advances through messages as a job proceeds."
+				},
+				{
+					"id": "compose",
+					"description": "`TextShimmer.Sweep` swept across custom content instead of a label."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/text-shimmer.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/text-shimmer/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/text-shimmer/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/text-shimmer/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/text-shimmer/+page.svelte"
+			]
+		},
+		{
 			"slug": "textarea",
 			"title": "Textarea",
 			"parts": [
@@ -1536,6 +3795,41 @@
 				"packages/fractalsvelte-ui/src/lib/components/textarea/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/textarea/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/textarea/+page.svelte"
+			]
+		},
+		{
+			"slug": "theme-switch",
+			"title": "ThemeSwitch",
+			"parts": [
+				"ThemeSwitch.Root",
+				"ThemeSwitch.Group",
+				"ThemeSwitch.Option",
+				"ThemeSwitch.Toggle"
+			],
+			"demos": [
+				{
+					"id": "cycle-toggle",
+					"description": "single button cycling light → dark → system with a live resolved-mode readout."
+				},
+				{
+					"id": "mode-group",
+					"description": "`ThemeSwitch.Group` radiogroup of the three ordered options with arrow-key roving."
+				},
+				{
+					"id": "compact-set",
+					"description": "restricted `['light', 'dark']` order, icon-only options and a vertical group."
+				},
+				{
+					"id": "persist-sync",
+					"description": "`restore`, `persist` and `onModeChange` against the real `localStorage` key, plus the cross-tab sync contract."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/theme-switch.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/theme-switch/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/theme-switch/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/theme-switch/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/theme-switch/+page.svelte"
 			]
 		},
 		{
@@ -1602,6 +3896,87 @@
 				"packages/fractalsvelte-ui/src/lib/components/time-range-field/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/time-range-field/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/time-range-field/+page.svelte"
+			]
+		},
+		{
+			"slug": "timeline",
+			"title": "Timeline",
+			"parts": [
+				"Timeline.Root",
+				"Timeline.Item",
+				"Timeline.Date",
+				"Timeline.Title",
+				"Timeline.Description",
+				"Timeline.Content"
+			],
+			"demos": [
+				{
+					"id": "vertical",
+					"description": "the default ruled column: dot markers, tone accents, a current event and mono timestamps."
+				},
+				{
+					"id": "numbered",
+					"description": "`marker=\"number\"` with `dense` and a `dashed` connector, for build pipelines and audit trails."
+				},
+				{
+					"id": "horizontal",
+					"description": "the same events laid out along a wrapping row, where the connector runs between beads."
+				},
+				{
+					"id": "cards",
+					"description": "`Timeline.Content` panels carrying commits, authors and actions, plus a custom `marker` snippet."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/timeline.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/timeline/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/timeline/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/timeline/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/timeline/+page.svelte"
+			]
+		},
+		{
+			"slug": "toast",
+			"title": "Toast",
+			"parts": [
+				"Toast.Root",
+				"Toast.Stack",
+				"Toast.Item",
+				"Toast.Title",
+				"Toast.Description",
+				"Toast.Action",
+				"Toast.Close",
+				"Toast.Progress",
+				"createToastController"
+			],
+			"demos": [
+				{
+					"id": "tones",
+					"description": "one toast per tone fired from buttons, showing icon, colour, and the danger alert role."
+				},
+				{
+					"id": "queue",
+					"description": "imperative controller: push, cap at the limit, update-in-place turning a loading toast into success, and dismiss-all."
+				},
+				{
+					"id": "declarative",
+					"description": "`Toast.Item` children written directly in markup with `bind:open` and custom content."
+				},
+				{
+					"id": "pause-progress",
+					"description": "sticky-duration toasts with visible countdown bars that pause on hover and on focus within."
+				},
+				{
+					"id": "actions",
+					"description": "undo-style action toast, `keepsOpen` action, and non-dismissible pinned toast."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/toast.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/toast/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/toast/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/toast/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/toast/+page.svelte"
 			]
 		},
 		{
@@ -1748,6 +4123,226 @@
 				"packages/fractalsvelte-ui/src/lib/components/tooltip/demos.md",
 				"packages/fractalsvelte-ui/src/lib/components/tooltip/comments.md",
 				"packages/fractalsvelte-ui/src/routes/components/tooltip/+page.svelte"
+			]
+		},
+		{
+			"slug": "top-nav",
+			"title": "TopNav",
+			"parts": [
+				"TopNav.Root",
+				"TopNav.Link"
+			],
+			"demos": [
+				{
+					"id": "underline",
+					"description": "default bar with brand and actions slots, an underline-styled current link and a badge."
+				},
+				{
+					"id": "pills",
+					"description": "pill variant with bound `activeId` readout, uppercase labels and leading icons."
+				},
+				{
+					"id": "keyboard",
+					"description": "roving focus contract demo next to a `roving={false}` bar with natural per-link tab stops."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/top-nav.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/top-nav/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/top-nav/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/top-nav/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/top-nav/+page.svelte"
+			]
+		},
+		{
+			"slug": "tree",
+			"title": "Tree",
+			"parts": [
+				"Tree.Root",
+				"Tree.Item",
+				"Tree.Empty"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "single-select directory tree with roving focus, arrow-key expand and collapse, and a live value readout."
+				},
+				{
+					"id": "multiple",
+					"description": "multi-select tree using Ctrl or Cmd click, Shift click range select and Ctrl+A."
+				},
+				{
+					"id": "indent-rungs",
+					"description": "the same four-level tree rendered at each `pl-*` indent rung side by side."
+				},
+				{
+					"id": "rows-and-icons",
+					"description": "`leading` and `trailing` slots for folder and file glyphs, counts and branch badges."
+				},
+				{
+					"id": "states",
+					"description": "disabled tree, disabled node, `defaultExpanded` seeding and the `Tree.Empty` row."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/tree.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/tree/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/tree/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/tree/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/tree/+page.svelte"
+			]
+		},
+		{
+			"slug": "video",
+			"title": "Video",
+			"parts": [
+				"Video.Root",
+				"Video.Controls",
+				"Video.PlayButton",
+				"Video.MuteButton",
+				"Video.SeekBar",
+				"Video.Time"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "a 16-9 player with the built-in overlay control bar (play, time, seek, mute)."
+				},
+				{
+					"id": "frames",
+					"description": "the same source shown through the 4-3, 1-1, and 3-4 aspect frames."
+				},
+				{
+					"id": "cards",
+					"description": "title and caption framing around a square video with a poster."
+				},
+				{
+					"id": "native",
+					"description": "the browser's native controls via `controls` with the overlay disabled."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/video.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/video/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/video/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/video/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/video/+page.svelte"
+			]
+		},
+		{
+			"slug": "waterfall",
+			"title": "Waterfall",
+			"parts": [
+				"Waterfall.Root",
+				"Waterfall.Level",
+				"Waterfall.Header"
+			],
+			"demos": [
+				{
+					"id": "book",
+					"description": "a full depth book with bid and ask ladders sized against the shared volume axis."
+				},
+				{
+					"id": "single",
+					"description": "a one-sided ladder via `side` with custom price precision."
+				},
+				{
+					"id": "live",
+					"description": "an animated ladder with `animate` shimmer fills and staggered `reveal` row entrances."
+				},
+				{
+					"id": "manual",
+					"description": "a custom body composed from `Waterfall.Header` and manual `Waterfall.Level` rows."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/waterfall.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/waterfall/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/waterfall/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/waterfall/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/waterfall/+page.svelte"
+			]
+		},
+		{
+			"slug": "waveform",
+			"title": "Waveform",
+			"parts": [
+				"Waveform.Root",
+				"Waveform.Bars",
+				"Waveform.Time"
+			],
+			"demos": [
+				{
+					"id": "static",
+					"description": "an amplitude array rendered as bottom-aligned bars quantised to the height rungs."
+				},
+				{
+					"id": "live",
+					"description": "equal bars pulsing with the `anim-stretch` wave, each phased by its own `--i` index."
+				},
+				{
+					"id": "seek",
+					"description": "an interactive waveform with a bindable playhead, colour split, and a `Waveform.Time` readout."
+				},
+				{
+					"id": "tones",
+					"description": "several tones and shapes of the same peaks side by side."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/waveform.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/waveform/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/waveform/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/waveform/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/waveform/+page.svelte"
+			]
+		},
+		{
+			"slug": "xypad",
+			"title": "XYPad",
+			"parts": [
+				"XYPad.Root",
+				"XYPad.Grid",
+				"XYPad.Crosshair",
+				"XYPad.Thumb",
+				"XYPad.Readout"
+			],
+			"demos": [
+				{
+					"id": "basic",
+					"description": "free-drag pad with crosshair, point, live readout and arrow-key stepping."
+				},
+				{
+					"id": "grid-snapping",
+					"description": "a 4 x 4 division grid that also snaps the released point."
+				},
+				{
+					"id": "origins",
+					"description": "the same position drawn with a bottom and a top `yOrigin`."
+				},
+				{
+					"id": "sizes",
+					"description": "the six edge-length presets plus an explicit pixel length."
+				},
+				{
+					"id": "tones",
+					"description": "all five status tones on the point fill."
+				},
+				{
+					"id": "composed-parts",
+					"description": "pad surface rebuilt from `XYPad.Grid`, `.Crosshair`, `.Thumb` and `.Readout`."
+				},
+				{
+					"id": "disabled",
+					"description": "interactive pad alongside a locked, non-focusable pad."
+				}
+			],
+			"page": "fractalsvelte-ui/pages/xypad.svelte",
+			"sources": [
+				"packages/fractalsvelte-ui/src/lib/components/xypad/api.md",
+				"packages/fractalsvelte-ui/src/lib/components/xypad/demos.md",
+				"packages/fractalsvelte-ui/src/lib/components/xypad/comments.md",
+				"packages/fractalsvelte-ui/src/routes/components/xypad/+page.svelte"
 			]
 		}
 	],

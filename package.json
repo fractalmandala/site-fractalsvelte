@@ -45,7 +45,7 @@
 	},
 	"dependencies": {
 		"@fractaldesign/fractalsvelte-shadcn": "^0.0.2",
-		"@fractaldesign/fractalsvelte-ui": "^3.0.0",
+		"@fractaldesign/fractalsvelte-ui": "^3.1.0",
 		"@fractaldesign/icons": "^0.1.1",
 		"@fractaldesign/icons-animated": "^0.2.0",
 		"@fractaldesign/negentropy-ui": "^0.2.0",

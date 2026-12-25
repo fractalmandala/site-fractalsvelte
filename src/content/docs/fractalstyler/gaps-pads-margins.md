@@ -55,6 +55,8 @@ Padding classes are `pad-*`, `px-*`, `py-*`, `pl-*`, `pt-*`, `pr-*`, `pb-*`, wit
 
 Margins work in the same way as padding, using the classes `mar-*`, `mx-*`, `my-*`, `ml-*`, `mt-*`, `mr-*`, `mb-*`. 7 class groups x 8 size steps = 56 classes.
 
+`.push-left`, `.push-right`, `.push-top`, `.push-bottom`, `.push-inline`, `.push-block` are the same axes set to `auto` - they swallow the leftover space. `.push-left` on a trailing item (a menu shortcut, a count, a close affordance) parks it at the end of the row without an absolute position or a `grow` on a sibling; `.push-right` parks it at the start and lets everything after it drift.
+
 ## Using Tokens Directly
 
 When defining classes, to set the properties covered by these classes, use the `--space-*` tokens directly, ex -

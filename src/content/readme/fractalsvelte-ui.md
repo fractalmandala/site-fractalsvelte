@@ -1,6 +1,6 @@
 ---
 title: "@fractaldesign/fractalsvelte-ui"
-source: "@fractaldesign/fractalsvelte-ui@3.0.0 README, from npm"
+source: "@fractaldesign/fractalsvelte-ui@3.1.0 README, from npm"
 ---
 # @fractaldesign/fractalsvelte-ui
 

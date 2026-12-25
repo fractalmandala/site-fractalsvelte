@@ -7,6 +7,7 @@
 	import PreviewStage from '../workbench/PreviewStage.svelte';
 	import api from '../docs/collapsible/api.md?raw';
 	import comments from '../docs/collapsible/comments.md?raw';
+	import demos from '../docs/collapsible/demos.md?raw';
 
 	let open = $state(false);
 	let disabled = $state(false);
@@ -37,6 +38,7 @@
 <article class="page-content">
 	<PreviewStage
 		demo="interactive"
+		demos={demos}
 		title="Interactive Collapsible"
 		description="Click the trigger button or toggle Open and Disabled controls above."
 		align="top"
@@ -82,6 +84,7 @@
 
 	<PreviewStage
 		demo="disabled"
+		demos={demos}
 		title="Disabled"
 		description="Disabled collapsible shown locked both closed and open."
 		align="top"

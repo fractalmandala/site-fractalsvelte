@@ -50,12 +50,13 @@ All of `.grid` and `.grid-2` through `.grid-7` accept the same alignment compani
 - `.relative`, `.absolute`, `.cover` (absolute, `inset: 0`, fills the containing block), `.fixed`, `.sticky`
 - `.z-sticky`, `.z-raised`, `.z-modal`, `.z-toast` - consume the z-index tokens
 - `.pin-tl`, `.pin-tr`, `.pin-bl`, `.pin-br` - absolutely positioned at `--z-raised`, `--space-sm` in from that corner of the nearest positioned parent (corner badges, ribbons, stamps)
+- `.pin-tm`, `.pin-bm`, `.pin-lm`, `.pin-rm` - the same, centred on that edge (`left`/`top: 50%` plus the matching `translate`). The in-field affordances - a clear button, a chevron, a unit suffix - sit on the right edge, not in a corner
 
 ## Scrolling
 
 - `.scroll-y` / `.scroll-x` - one-axis auto scroll with `overscroll-behavior: contain`
 - `.reel` - horizontal scroll-snap carousel; children snap to start and never shrink
-- `.scroll-menu` - a list that scrolls past `16rem` (dropdown and combobox option lists)
+- `.scroll-menu` - a list that scrolls past `--menu-max` (16rem) - a per-list `--menu-max` re-points it for a taller menu (dropdown and combobox option lists)
 - `.scroll-thin` - a thin scrollbar in the border-strong colour
 - `.scroll-hidden` - hides the scrollbar (`scrollbar-width: none`)
 
@@ -86,6 +87,7 @@ Overflow and stacking:
 Interaction and accessibility:
 
 - `.pointer` - `cursor: pointer`, for clickable rows and labels that are not buttons
+- `.cursor-default` / `-text` / `-move` / `-grab` / `-grabbing` / `-crosshair` / `-none` / `-wait` / `-progress` / `-help` / `-not-allowed` / `-zoom-in` / `-zoom-out` - the rest of the cursor vocabulary. `.grab` on a drag handle, `.grabbing` while it moves, `.ew-resize`/`.ns-resize`/`.nesw-resize`/`.nwse-resize`/`.col-resize`/`.row-resize` on a resize surface or divider, `.crosshair` on a pad or canvas, `.zoom-in`/`.zoom-out` on an image viewer. The state axes already set `not-allowed`, `progress` and `default` for `[data-disabled]`, `[data-pending]` and `[data-readonly]`
 - `.pointer-none` / `.pointer-auto` - ignore or restore pointer events
 - `.select-none` - disable text selection
 - `.dim` - fade the surface to half opacity

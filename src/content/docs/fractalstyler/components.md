@@ -31,7 +31,7 @@ At the small heights (`.h-xs`, `.h-sm`, `.h-md`) a button's inline padding drops
 
 - `.input` - block, `--space-md` inline padding, focus-visible gets theme border + `--ring` glow; `.fitted` makes it width: max-content
 - `.select` - same treatment plus appearance reset and an inline SVG chevron background
-- `.select-wrap` + `.select-chevron` - wrap pattern for custom chevron positioning; disables the native chevron background on the inner select
+- `.select-wrap` + `.select-chevron` - wrap pattern for custom chevron positioning; disables the native chevron background on the inner select and centres the chevron vertically in the frame, so the wrapper needs nothing beyond `.relative`
 - `.is-invalid` - forces the border to `--danger` on inputs, checkboxes and bordered elements
 - `.field` (the framed control with `:focus-within`) lives in [Borders, Elevation and Focus](https://github.com/fractalmandala/fractalstyler/blob/main/docs/06-border-elevation-focus.md)
 

@@ -3,7 +3,7 @@ title: "Layout Shell"
 description: "Explains the app shell classes - header, main, sidebars, footer and content widths - in layout-shell.css."
 source: "packages/fractalstyler/docs/07-layout-shell.md"
 ---
-This document explains `layout-shell.css`, the app/site chrome skeleton and the overlay primitives. It composes with the tokens from [Configurations](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01-configurations.md): `--header-height`, `--footer-height`, `--fit-height`, `--app-inline`, `--content-clamp`, `--sidebar-width-left/right`, `--sidebar-width-collapsed`, `--content-aside`, `--anchor`, `--offset`, `--scrim`, `--px`/`--py`, and the z-index scale. Header and footer heights are declared in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md).
+This document explains `layout-shell.css`, the app/site chrome skeleton and the overlay primitives. It composes with the tokens from [Configurations](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01-configurations.md): `--header-height`, `--footer-height`, `--fit-height`, `--app-inline`, `--content-clamp`, `--sidebar-width-left/right`, `--content-aside`, `--anchor`, `--offset`, `--scrim`, `--px`/`--py`, and the z-index scale. Header and footer heights are declared in [Configurations](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01-configurations.md); the width presets the content sections clamp to come from the measure ladder in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md).
 
 There are Svelte components that render exactly this markup — see [Layout](https://github.com/fractalmandala/fractalstyler/blob/main/docs/16-layout.md).
 

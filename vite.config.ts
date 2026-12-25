@@ -26,8 +26,8 @@ export default defineConfig({
 			adapter: adapter({ runtime: 'nodejs22.x' }),
 			prerender: {
 				handleHttpError: ({ path, message }) => {
-					// fractalsvelte-ui's avatar demo loads an image that doesn't exist, to show its fallback.
-					if (path === '/missing-avatar.png') return;
+					// fractalsvelte-ui's avatar and image demos load an image that doesn't exist, to show their fallback.
+					if (path === '/missing-avatar.png' || path === '/missing-photo.png') return;
 					throw new Error(message);
 				},
 				handleMissingId: ({ path, message }) => {

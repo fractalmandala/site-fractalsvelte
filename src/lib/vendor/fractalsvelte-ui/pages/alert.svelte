@@ -6,6 +6,7 @@
 	import PreviewStage from '../workbench/PreviewStage.svelte';
 	import api from '../docs/alert/api.md?raw';
 	import comments from '../docs/alert/comments.md?raw';
+	import demos from '../docs/alert/demos.md?raw';
 </script>
 
 <header class="page-header">
@@ -14,7 +15,7 @@
 </header>
 
 <article class="page-content">
-	<PreviewStage demo="tones" title="Tones" description="All five semantic status tones." align="top">
+	<PreviewStage demo="tones" demos={demos} title="Tones" description="All five semantic status tones." align="top">
 		<div class="box gap-sm wfull measure-md">
 			{#each TONES as tone (tone)}
 				<Alert.Root {tone}>

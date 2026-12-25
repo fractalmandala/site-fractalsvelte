@@ -78,6 +78,8 @@ Set class `prose-content` on containers for prose text/documentation text in app
 
 `.tabular-nums` gives digits a fixed width, so numbers that change (counters, timers, prices in a column) do not shift the layout.
 
+`.underline`, `.underline-dotted` and `.underline-none` are the decoration utilities. The base reset takes underlines off `a`, and `.link` puts its own back, so these are for text that is not a link: `.underline-dotted` is the preview affordance (an abbreviation, a hover-card trigger - a rule that says "there is more here", not "click to navigate"), `.underline-none` clears a decoration a parent recipe brings.
+
 For the centered/left prose *containers* (max-width clamp, gap), see the `prose` and `prose-left` classes in [Containers](https://github.com/fractalmandala/fractalstyler/blob/main/docs/04-containers.md).
 
 ## Modifiers

@@ -33,6 +33,9 @@ for (const file of files) {
 	const route = '/' + file.replace(/\.html$/, '').replace(/^index$/, '');
 	// shadcn's live examples render alone inside an iframe and are noindex by design.
 	if (route.startsWith('/fractalsvelte-shadcn/demo/')) continue;
+	// The Heading page demos every level, so its stage really does contain an <h1>
+	// next to the page title's. One h1 is still the rule for every other page.
+	const heading = route === '/fractalsvelte-ui/heading';
 	const html = fs.readFileSync(path.join(dir, file), 'utf8');
 	const fail = (msg: string) => problems.push(`${route}: ${msg}`);
 
@@ -71,7 +74,7 @@ for (const file of files) {
 	}
 
 	const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
-	if (h1 !== 1) fail(`${h1} <h1> elements`);
+	if (h1 !== (heading ? 2 : 1)) fail(`${h1} <h1> elements`);
 }
 
 if (problems.length) {

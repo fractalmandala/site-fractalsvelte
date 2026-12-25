@@ -3,22 +3,21 @@ title: "Configurations"
 description: "Explains the global configuration tokens (layout dimensions, z-index, fonts, motion channels and the theme axes) and the base resets in configurations.css."
 source: "packages/fractalstyler/docs/01-configurations.md"
 ---
-This document explains `configurations.css`, which sets the app-level configuration tokens everything else reads, plus a base reset layer. The spring easings themselves live in [Springs](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01b-springs.md); the radius and height ladders, and the header/footer heights, live in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md).
+This document explains `configurations.css`, which sets the app-level configuration tokens everything else reads, plus a base reset layer. The spring easings themselves live in [Springs](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01b-springs.md); the radius, measure and height ladders live in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md).
 
 ## Tokens
 
 Layout dimensions:
 
 - `--prose-clamp` (65ch) - max-width for prose containers
-- `--measure-xs` … `--measure-4xl` (14rem, 20rem, 28rem, 36rem, 48rem, 64rem, 80rem, 100rem) - the width ladder for panels, dialogs, popovers and the shell. `.measure-*` and `.max-h-*` in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md) read them
 - `--content-clamp` (`var(--measure-4xl)`, 100rem) - max-width for clamped headers/main areas
 - `--content-aside` (7.5rem) - reserved right gutter on `.content-section.narrow-half` at large breakpoints
 - `--app-inline` (`var(--space-lg)`) - inline padding for the app shell chrome
 - `--card-min` (15rem) - min column width for `.card-grid`
-- `--sidebar-width`, `--sidebar-width-left`, `--sidebar-width-right` (16rem each) - the left/right rails
-- `--sidebar-width-collapsed` (3.5rem) - the icon-only rail width
+- `--menu-max` (16rem) - the height a dropdown option list scrolls past, read by `.scroll-menu`. An attachment can re-point it per list
+- `--sidebar-width`, `--sidebar-width-left`, `--sidebar-width-right` (280px each) - the left/right rails
 
-`--header-height` (4rem), `--footer-height` (2rem) and `--fit-height` are declared in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md), next to the height ladder they sit with.
+`--measure-xs` … `--measure-4xl` — the width ladder the shell, panels and `.clamp-*` read — is declared in [Shapes and Sizes](https://github.com/fractalmandala/fractalstyler/blob/main/docs/03-shapes-sizes.md), next to the radius ladder it pairs with, and `--content-clamp` above is the only token here that reads it. `--header-height` (64px), `--footer-height` (0px) and `--fit-height` are declared in this file: the rails and the header in [Layout Shell](https://github.com/fractalmandala/fractalstyler/blob/main/docs/07-layout-shell.md) read them as `top` and `height`.
 
 Z-index scale:
 

@@ -8,7 +8,7 @@ source: "packages/fractalstyler/registry.md"
 > GENERATED FILE — do not edit. Emitted by `scripts/update-registry.ts` from the
 > stylesheets in `src/lib/styles`.
 
-**673 classes** across **13 stylesheets**, riding **483 tokens**.
+**731 classes** across **13 stylesheets**, riding **485 tokens**.
 
 These classes are the entire public API. There is no authoring mixin and no
 styling function — `+stack`, `+surface`, `space()` and their friends do not
@@ -195,6 +195,12 @@ The space ladder. Every family runs the eight steps xs sm md bs lg xl 2xl 3xl an
 | `.ml-xl` | utility | `margin-left: var(--space-xl)` | Left margin at the xl step — rides --space-xl |
 | `.ml-2xl` | utility | `margin-left: var(--space-2xl)` | Left margin at the 2xl step — rides --space-2xl |
 | `.ml-3xl` | utility | `margin-left: var(--space-3xl)` | Left margin at the 3xl step — rides --space-3xl |
+| `.push-left` | utility | `margin-left: auto` | margin-left: auto |
+| `.push-right` | utility | `margin-right: auto` | margin-right: auto |
+| `.push-top` | utility | `margin-top: auto` | margin-top: auto |
+| `.push-bottom` | utility | `margin-bottom: auto` | margin-bottom: auto |
+| `.push-inline` | utility | `margin-inline: auto` | margin-inline: auto |
+| `.push-block` | utility | `margin-block: auto` | margin-block: auto |
 
 ---
 
@@ -241,6 +247,12 @@ Radius and control-height ladders, the measures and clamps, plus the sizing util
 | `.width-2xl` | utility | `width: 100%; max-width: var(--measure-2xl)` | width: 100% |
 | `.width-3xl` | utility | `width: 100%; max-width: var(--measure-3xl)` | width: 100% |
 | `.width-4xl` | utility | `width: 100%; max-width: var(--measure-4xl)` | width: 100% |
+| `.wmin-xs` | utility | `min-width: var(--measure-xs)` | min-width: var(--measure-xs) |
+| `.wmin-sm` | utility | `min-width: var(--measure-sm)` | min-width: var(--measure-sm) |
+| `.wmin-md` | utility | `min-width: var(--measure-md)` | min-width: var(--measure-md) |
+| `.wmin-bs` | utility | `min-width: var(--measure-bs)` | min-width: var(--measure-bs) |
+| `.wmin-lg` | utility | `min-width: var(--measure-lg)` | min-width: var(--measure-lg) |
+| `.wmin-xl` | utility | `min-width: var(--measure-xl)` | min-width: var(--measure-xl) |
 | `.max-h-xs` | utility | `max-height: var(--measure-xs)` | max-height: var(--measure-xs) |
 | `.max-h-sm` | utility | `max-height: var(--measure-sm)` | max-height: var(--measure-sm) |
 | `.max-h-md` | utility | `max-height: var(--measure-md)` | max-height: var(--measure-md) |
@@ -338,11 +350,30 @@ The structural foundations — .box, .row and .grid with their axis modifiers �
 | `.z-toast` | utility | `z-index: var(--z-toast)` | z-index: var(--z-toast) |
 | `.scroll-y` | utility | `overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain` | Scroll vertically |
 | `.scroll-x` | utility | `overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain` | Scroll horizontally |
-| `.scroll-menu` | utility | `max-height: 16rem; overflow-y: auto; overscroll-behavior: contain` | A list that scrolls past 16rem — dropdown and option lists |
+| `.scroll-menu` | utility | `max-height: var(--menu-max); overflow-y: auto; overscroll-behavior: contain` | A list that scrolls past 16rem — dropdown and option lists |
 | `.scroll-pad` | utility | `scroll-padding-block: var(--space-xl)` | scroll-padding-block: var(--space-xl) |
 | `.scroll-thin` | utility | `scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent` | A thin scrollbar in the border colour |
 | `.scroll-hidden` | utility | `scrollbar-width: none` | Hide the scrollbar |
 | `.pointer` | utility | `cursor: pointer` | Pointer cursor for clickable rows and labels that are not buttons |
+| `.cursor-default` | utility | `cursor: default` | cursor: default |
+| `.cursor-text` | utility | `cursor: text` | cursor: text |
+| `.cursor-move` | utility | `cursor: move` | cursor: move |
+| `.cursor-grab` | utility | `cursor: grab` | cursor: grab |
+| `.cursor-grabbing` | utility | `cursor: grabbing` | cursor: grabbing |
+| `.cursor-crosshair` | utility | `cursor: crosshair` | cursor: crosshair |
+| `.cursor-none` | utility | `cursor: none` | cursor: none |
+| `.cursor-wait` | utility | `cursor: wait` | cursor: wait |
+| `.cursor-progress` | utility | `cursor: progress` | cursor: progress |
+| `.cursor-help` | utility | `cursor: help` | cursor: help |
+| `.cursor-not-allowed` | utility | `cursor: not-allowed` | cursor: not-allowed |
+| `.cursor-zoom-in` | utility | `cursor: zoom-in` | cursor: zoom-in |
+| `.cursor-zoom-out` | utility | `cursor: zoom-out` | cursor: zoom-out |
+| `.cursor-ew-resize` | utility | `cursor: ew-resize` | cursor: ew-resize |
+| `.cursor-ns-resize` | utility | `cursor: ns-resize` | cursor: ns-resize |
+| `.cursor-nesw-resize` | utility | `cursor: nesw-resize` | cursor: nesw-resize |
+| `.cursor-nwse-resize` | utility | `cursor: nwse-resize` | cursor: nwse-resize |
+| `.cursor-col-resize` | utility | `cursor: col-resize` | cursor: col-resize |
+| `.cursor-row-resize` | utility | `cursor: row-resize` | cursor: row-resize |
 | `.pointer-none` | utility | `pointer-events: none` | Ignore pointer events |
 | `.pointer-auto` | utility | `pointer-events: auto` | Restore pointer events |
 | `.select-none` | utility | `user-select: none; -webkit-user-select: none` | Disable text selection |
@@ -357,6 +388,10 @@ The structural foundations — .box, .row and .grid with their axis modifiers �
 | `.pin-tr` | utility | `position: absolute; z-index: var(--z-raised)` | Pinned to the top-right corner of the nearest positioned parent |
 | `.pin-bl` | utility | `position: absolute; z-index: var(--z-raised)` | Pinned to the bottom-left corner of the nearest positioned parent |
 | `.pin-br` | utility | `position: absolute; z-index: var(--z-raised)` | Pinned to the bottom-right corner of the nearest positioned parent |
+| `.pin-tm` | utility | `position: absolute; z-index: var(--z-raised)` | position: absolute |
+| `.pin-bm` | utility | `position: absolute; z-index: var(--z-raised)` | position: absolute |
+| `.pin-lm` | utility | `position: absolute; z-index: var(--z-raised)` | position: absolute |
+| `.pin-rm` | utility | `position: absolute; z-index: var(--z-raised)` | position: absolute |
 | `.sr-only` | utility | `position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0` | Visually hidden, still focusable and read by screen readers |
 | `.prose` | components | `max-width: var(--prose-clamp); margin-inline: auto; display: flex; flex-direction: column; gap: var(--space-bs)` | Reading measure — a clamped content width |
 | `.prose-left` | components | `max-width: var(--prose-clamp); margin-right: auto; display: flex; flex-direction: column; gap: var(--space-sm)` | Reading measure, aligned to the start edge |
@@ -444,6 +479,9 @@ Type scale, semantic text roles, weight, line height, letter spacing and alignme
 | `.truncate` | utility | `overflow: hidden; white-space: nowrap; text-overflow: ellipsis` | One-line ellipsis truncation |
 | `.font-sans` | utility | `font-family: var(--font-sans)` | The sans font stack |
 | `.font-mono` | utility | `font-family: var(--font-mono)` | The monospace font stack |
+| `.underline` | utility | `text-decoration-line: underline` | text-decoration-line: underline |
+| `.underline-dotted` | utility | `text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--text-muted); text-underline-offset: 2px` | text-decoration-line: underline |
+| `.underline-none` | utility | `text-decoration-line: none` | text-decoration-line: none |
 | `.doc-element` | components | `margin-bottom: 1.5rem` | An element inside prose content |
 | `.prose-content` | components | — | Prose content — the reading measure of a long text |
 | `.tabular-nums` | utility | `font-variant-numeric: tabular-nums` | font-variant-numeric: tabular-nums |
@@ -527,8 +565,8 @@ Application chrome — header, main, sidebars, footer, the content widths and th
 | `.app-main` | components | `flex: 1 1 0%; min-width: 0; min-height: calc(100dvh - var(--fit-height)); display: flex; flex-direction: row` | Main region between header and footer — flex row, fitted to the viewport |
 | `.main-section` | components | `flex: 1 1 0%; min-width: 0` | Primary content column inside .app-main |
 | `.solo` | components | `padding-inline: var(--app-inline)` | The main section is the only column |
-| `.sidebar-left` | components | `display: none; position: sticky; top: var(--header-height); height: calc(100dvh - var(--fit-height)); overflow-y: auto; scrollbar-color: oklch(0.95 0.001 50) var(--bg)` | Left rail — nav role; off-canvas drawer on narrow screens |
-| `.sidebar-right` | components | `display: none; position: sticky; top: var(--header-height); height: calc(100dvh - var(--fit-height)); overflow-y: auto; scrollbar-color: oklch(0.95 0.001 50) var(--bg)` | Right rail — table of contents |
+| `.sidebar-left` | components | `display: none; position: sticky; top: var(--header-height); height: calc(100dvh - var(--fit-height)); overflow-y: auto; scrollbar-color: var(--border-strong) var(--bg)` | Left rail — nav role; off-canvas drawer on narrow screens |
+| `.sidebar-right` | components | `display: none; position: sticky; top: var(--header-height); height: calc(100dvh - var(--fit-height)); overflow-y: auto; scrollbar-color: var(--border-strong) var(--bg)` | Right rail — table of contents |
 | `.open` | components | — | Open state |
 | `.app-footer` | components | `display: flex; flex-direction: row; align-items: center; padding-inline: var(--app-inline); min-height: var(--footer-height); justify-content: space-between; gap: va…` | Application footer |
 | `.content-section` | components | `width: 100%; display: flex; flex-direction: column; gap: var(--space-bs)` | Page content block — responsive padding and narrow width modes |
@@ -621,13 +659,33 @@ Motion language — easings, durations, the spring tokens, the keyframe animatio
 | `.anim-pulse` | utility | `animation: pulse 2s ease-in-out infinite` | Pulse — a fade in and out |
 | `.anim-fade-in` | utility | `animation: fade-in var(--speed3) var(--transout3)` | Fade in |
 | `.anim-fade-out` | utility | `animation: fade-out var(--speed3) var(--transout3)` | Fade out |
-| `.anim-in` | utility | `animation: none` | animation: none |
-| `.anim-ping` | utility | `animation: none` | animation: none |
-| `.anim-blink` | utility | `animation: none` | animation: none |
-| `.anim-shimmer` | utility | `animation: none` | animation: none |
-| `.anim-wave` | utility | `animation: none` | animation: none |
-| `.anim-stretch` | utility | `animation: none` | animation: none |
-| `.anim-slide` | utility | `animation: none` | animation: none |
+| `.pop` | utility | `opacity: 0; scale: var(--enter-scale, 0.96); translate: var(--enter-x, 0) var(--enter-y, 0); filter: blur(var(--enter-blur, 0)); transition: opacity calc(var(--speed…` | opacity: 0 |
+| `.enter-scale` | utility | — | .enter-scale rule |
+| `.enter-fade` | utility | — | .enter-fade rule |
+| `.enter-up` | utility | — | .enter-up rule |
+| `.enter-down` | utility | — | .enter-down rule |
+| `.enter-left` | utility | — | .enter-left rule |
+| `.enter-right` | utility | — | .enter-right rule |
+| `.enter-blur` | utility | — | .enter-blur rule |
+| `.enter-edge-top` | utility | — | .enter-edge-top rule |
+| `.enter-edge-right` | utility | — | .enter-edge-right rule |
+| `.enter-edge-bottom` | utility | — | .enter-edge-bottom rule |
+| `.enter-edge-left` | utility | — | .enter-edge-left rule |
+| `.anim-in` | utility | `animation: anim-in calc(var(--spring-ms) * var(--motion-scale)) var(--spring) both; animation-delay: calc(var(--i, 0) * var(--stagger) * var(--motion-scale))` | animation: anim-in calc(var(--spring-ms) * var(--motion-scale)) var(--spring) both |
+| `.anim-ping` | utility | `animation: ping 1.4s var(--transout2) infinite` | animation: ping 1.4s var(--transout2) infinite |
+| `.anim-blink` | utility | `animation: blink 1s steps(1) infinite` | animation: blink 1s steps(1) infinite |
+| `.anim-shimmer` | utility | `background-image: linear-gradient(100deg, transparent 30%, var(--state-hover) 50%, transparent 70%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite` | background-image: linear-gradient(100deg, transparent 30%, var(--state-hover) 50%, transparent 70%) |
+| `.anim-wave` | utility | `animation: wave 1.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.15s)` | animation: wave 1.2s ease-in-out infinite |
+| `.anim-stretch` | utility | `animation: stretch 1.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.15s)` | animation: stretch 1.2s ease-in-out infinite |
+| `.anim-slide` | utility | `animation: slide 1.4s var(--transout2) infinite` | animation: slide 1.4s var(--transout2) infinite |
+| `.reveal` | utility | `opacity: 0; translate: var(--enter-x, 0) var(--enter-y, var(--space-bs)); scale: var(--enter-scale, 1); transition: opacity calc(var(--speed3) * 2 * var(--motion-sca…` | opacity: 0 |
+| `.in` | utility | `opacity: 1; translate: 0 0; scale: 1` | opacity: 1 — modifier of .reveal |
+| `.rot-45` | utility | `rotate: 45deg` | rotate: 45deg |
+| `.rot-90` | utility | `rotate: 90deg` | rotate: 90deg |
+| `.rot-135` | utility | `rotate: 135deg` | rotate: 135deg |
+| `.rot-180` | utility | `rotate: 180deg` | rotate: 180deg |
+| `.rot-270` | utility | `rotate: 270deg` | rotate: 270deg |
+| `.rot` | utility | `rotate: calc(var(--rot, 0) * 1deg)` | rotate: calc(var(--rot, 0) * 1deg) |
 | `.spring` | utility | `transition-property: translate, scale, rotate, transform, opacity, background-color, border-color, color, box-shadow, filter, width, height, grid-template-rows, grid…` | transition-property: translate, scale, rotate, transform, opacity, background-color, border-color, color, box-shadow, filter, width, height, grid-template-rows, grid… |
 | `.spring-gentle` | utility | — | .spring-gentle rule |
 | `.spring-snappy` | utility | — | .spring-snappy rule |
@@ -673,7 +731,7 @@ Components — buttons, inputs, selects, links, tags, badges, avatars, switches,
 | `.disabled` | components | `cursor: not-allowed; opacity: 0.6` | Disabled state |
 | `.select` | components | `background-image: none; padding-right: calc(var(--space-sm) + 1.25em)` | Select dropdown — themed field with a chevron |
 | `.select-wrap` | components | — | The frame around a select and its chevron |
-| `.select-chevron` | components | `position: absolute; right: var(--space-sm); pointer-events: none` | The chevron inside a select frame |
+| `.select-chevron` | components | `position: absolute; top: 50%; right: var(--space-sm); translate: 0 -50%; pointer-events: none` | The chevron inside a select frame |
 | `.fitted` | components | `width: max-content` | The input is fitted to its container |
 | `.link-plain` | components | `color: var(--text-primary); text-decoration: none; transition: color var(--motionin1)` | Plain link — inherits the ink, theme colour on hover |
 | `.link-parent` | components | `color: var(--text-primary); text-decoration: none` | Link block — hovers the colour of its .link-title child |

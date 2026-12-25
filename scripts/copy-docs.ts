@@ -364,12 +364,13 @@ await vendorDir('fractalsvelte-ui/src/workbench', 'fractalsvelte-ui/workbench');
 			const source = (await read(route))
 				.replaceAll(`'../../../workbench/`, `'../workbench/`)
 				.replace(
-					/'\.\.\/\.\.\/\.\.\/lib\/components\/([a-z-]+)\/(api|comments)\.md\?raw'/g,
+					/'\.\.\/\.\.\/\.\.\/lib\/components\/([a-z-]+)\/(api|comments|demos)\.md\?raw'/g,
 					`'../docs/$1/$2.md?raw'`
 				);
 			vendor(page, source, route);
 		} else if (demoList.length) problems.push(`missing source: packages/${route}`);
 		vendor(`fractalsvelte-ui/docs/${slug}/api.md`, api, files[0]);
+		vendor(`fractalsvelte-ui/docs/${slug}/demos.md`, demos, files[1]);
 		vendor(`fractalsvelte-ui/docs/${slug}/comments.md`, await read(files[2]), files[2]);
 		components['fractalsvelte-ui'].push({
 			slug,

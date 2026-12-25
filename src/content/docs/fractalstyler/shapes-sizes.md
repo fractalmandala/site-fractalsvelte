@@ -66,17 +66,19 @@ A typical app shell or site layout can have a central area with a header on top 
 
 For configurations that have only a header, set `--footer-height` to 0. For configurations without header and footer, set even `--header-height` to 0. This way the `hfull-fitted` class always fits perfectly.
 
-`--header-height` (4rem), `--footer-height` (2rem) and `--fit-height` (`calc(var(--header-height) + var(--footer-height))`) are declared in this file, with the height ladder.
+`--header-height` (64px), `--footer-height` (0px) and `--fit-height` (`calc(var(--header-height) + var(--footer-height))`) are declared in [Configurations](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01-configurations.md), above the other app-level dimensions.
 
 ## Measure and max-height
 
-The measure ladder is declared in [Configurations](https://github.com/fractalmandala/fractalstyler/blob/main/docs/01-configurations.md): `--measure-xs` … `--measure-4xl` (14rem, 20rem, 28rem, 36rem, 48rem, 64rem, 80rem, 100rem). This file turns those tokens into width and max-height classes.
+The measure ladder is declared in this file, alongside the radius and height ladders: `--measure-xs` … `--measure-4xl` (14rem, 20rem, 28rem, 32rem, 36rem, 48rem, 64rem, 80rem, 100rem). This file turns those tokens into width, min-width and max-height classes.
 
 ```css
 .measure-xs { width: 100%; max-width: var(--measure-xs); }
 /* … through .measure-4xl */
 .max-h-xs { max-height: var(--measure-xs); }
 /* … through .max-h-4xl */
+.wmin-xs { min-width: var(--measure-xs); }
+/* … through .wmin-xl */
 ```
 
-`.measure-*` is a width that fills up to a readable limit — panels, dialogs, popovers, and the shell's narrow presets. `.max-h-*` is the same cap as a max-height, for scrolling regions.
+`.measure-*` is a width that fills up to a readable limit — panels, dialogs, popovers, and the shell's narrow presets. `.max-h-*` is the same cap as a max-height, for scrolling regions. `.wmin-*` is the same ladder as a floor, for a menu and its submenu that should share a width rather than each hugging its own longest item.
